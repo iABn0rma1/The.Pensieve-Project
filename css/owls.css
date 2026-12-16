@@ -54,4 +54,6 @@
 .letter__send:hover img, .letter__send:focus-visible img { transform: translateY(-6px) rotate(-6deg) scale(1.06); filter: drop-shadow(0 10px 20px rgba(217, 179, 108, .35)); }
 .letter__send:hover { color: var(--ink); }
 .letter.is-sending .letter__send img { animation: fly 1s var(--ease-out) forwards; }
+.letter__status { margin: .75rem 0 0; min-height: 1.4em; text-align: center; font-size: .9rem; color: #f0b4a8; }
+.letter__status:empty { display: none; }
 @keyframes fly { to { transform: translate(60vw, -60vh) rotate(-20deg) scale(.4); opacity: 0; } }

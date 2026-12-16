@@ -1,5 +1,5 @@
 // The letter: inline fields grow with what is typed, the message box grows
-// with its text, and the owl flies off before the form is sent.
+// with its text, and the owl flies off while the letter is sent.
 
 const form = document.querySelector('#contact-form');
 
@@ -22,10 +22,31 @@ if (form) {
   const grow = () => { area.style.height = 'auto'; area.style.height = `${area.scrollHeight}px`; };
   area?.addEventListener('input', grow);
 
-  form.addEventListener('submit', (e) => {
-    if (form.classList.contains('is-sending') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Send the letter to Formspree in the background so visitors land on our own
+  // success page. Without JavaScript the form still posts to Formspree directly.
+  const status = form.querySelector('.letter__status');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (form.classList.contains('is-sending')) return;
+    if (form.action.includes('YOUR_FORM_ID')) {
+      status.textContent = 'The owlery is not set up yet: add your Formspree form ID to owls.html.';
+      return;
+    }
+    status.textContent = '';
     form.classList.add('is-sending');
-    setTimeout(() => form.submit(), 650);
+    try {
+      const [res] = await Promise.all([
+        fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }),
+        wait(still.matches ? 0 : 650),
+      ]);
+      if (!res.ok) throw new Error(res.status);
+      location.href = 'success.html';
+    } catch {
+      form.classList.remove('is-sending');
+      status.textContent = 'Your owl could not get through. Please try again in a moment.';
+    }
   });
 }

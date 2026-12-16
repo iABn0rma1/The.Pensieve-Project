@@ -31,6 +31,10 @@ npm run dev        # serves the site at http://localhost:5173
 
 Originals live in `raw-assets/` and are not loaded by the site. `npm run optimize` (needs [ffmpeg](https://ffmpeg.org) on your PATH) turns them into the WebP images, short preview clips and placeholders in `assets/`. Run it again after adding or replacing an original, then commit the files it writes.
 
+### Send an Owl form
+
+Letters are delivered by [Formspree](https://formspree.io) (the free plan allows 50 a month). Create a form there, then replace `YOUR_FORM_ID` in the form's `action` in `owls.html` with its ID. Until then, the form shows a message saying the owlery is not set up. The page sends the letter in the background and then opens `success.html`.
+
 ### Character and book pages
 
 The Order of Merlin portraits (`characters/*.html`) and the spell pages for each book (`books/*.html`) are generated from `data/characters.mjs` and `data/books.mjs`. `npm run pages` writes those pages and refreshes the house sections in `alumni.html` and the book grids in `library.html`. To change a character card, edit its entry in `data/characters.mjs` (for example `card.cover`), then run `npm run optimize && npm run pages`.

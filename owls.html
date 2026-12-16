@@ -65,29 +65,31 @@
     </header>
 
     <main id="main" class="letter-wrap">
-        <form class="letter" id="contact-form" name="contact" method="POST" action="success.html" data-netlify="true" data-netlify-honeypot="bot-field" data-reveal>
-            <input type="hidden" name="form-name" value="contact">
-            <p class="visually-hidden"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <!-- Letters go to Formspree. Replace YOUR_FORM_ID with the ID from your Formspree form. -->
+        <form class="letter" id="contact-form" method="POST" action="https://formspree.io/f/YOUR_FORM_ID" data-reveal>
+            <input type="hidden" name="_subject" value="A new owl from The Pensieve Project">
+            <p class="visually-hidden"><label>Leave this empty: <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
 
             <p class="letter__greeting">Dear Ministry of Magic,</p>
             <p>
                 My <label for="wizard-name">name</label> is
-                <input type="text" name="wizard-name" id="wizard-name" minlength="3" placeholder="(your name here)" autocomplete="name" required>,
+                <input type="text" name="name" id="wizard-name" minlength="3" placeholder="(your name here)" autocomplete="name" required>,
                 a Muggle-born currently residing in
-                <input type="text" name="wizard-location" id="wizard-location" minlength="3" placeholder="(your location)" autocomplete="address-level2" required>.
+                <input type="text" name="location" id="wizard-location" minlength="3" placeholder="(your location)" autocomplete="address-level2" required>.
             </p>
             <p>
                 My <label for="wizard-email">email address</label> is
-                <input type="email" name="wizard-email" id="wizard-email" placeholder="(your email address)" autocomplete="email" required>.
+                <input type="email" name="email" id="wizard-email" placeholder="(your email address)" autocomplete="email" required>.
                 I eagerly await your response.
             </p>
             <p>I have the following <label for="wizard-message">inquiry</label> that I hope you can assist with:</p>
-            <p><textarea name="wizard-message" id="wizard-message" rows="3" placeholder="(your message here)" required></textarea></p>
+            <p><textarea name="message" id="wizard-message" rows="3" placeholder="(your message here)" required></textarea></p>
 
             <button type="submit" class="letter__send">
                 <img src="assets/img/owl-letter-200.webp" width="200" height="200" alt="" loading="lazy" decoding="async">
                 <span>Send</span>
             </button>
+            <p class="letter__status" role="status" aria-live="polite"></p>
         </form>
     </main>
 </body>
