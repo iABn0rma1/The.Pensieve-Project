@@ -1,6 +1,6 @@
 // Characters shown in the Order of Merlin, four per house.
 // scripts/build-pages.mjs turns this into characters/<id>.html and the house
-// sections of alumni.html. Edit here, then run:  npm run pages
+// sections of order-of-merlin.html. Edit here, then run:  npm run pages
 //
 // card: the Order of Merlin card. `cover` and `figure` name images in
 //   assets/img without the -<width>.webp suffix. Without a figure the card

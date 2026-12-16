@@ -32,7 +32,7 @@ if (form) {
     e.preventDefault();
     if (form.classList.contains('is-sending')) return;
     if (form.elements.access_key?.value === 'YOUR_ACCESS_KEY') {
-      status.textContent = 'The owlery is not set up yet: add your Web3Forms access key to owls.html.';
+      status.textContent = 'The owlery is not set up yet: add your Web3Forms access key to send-an-owl.html.';
       return;
     }
     status.textContent = '';
@@ -44,7 +44,7 @@ if (form) {
       ]);
       const reply = await res.json().catch(() => ({}));
       if (!res.ok || !reply.success) throw new Error(reply.message || res.status);
-      location.href = 'success.html';
+      location.href = 'owl-sent';
     } catch {
       form.classList.remove('is-sending');
       status.textContent = 'Your owl could not get through. Please try again in a moment.';
