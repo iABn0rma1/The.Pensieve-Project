@@ -23,7 +23,7 @@ const pages = [
 // Where a page's lead image is too small, use a specific file from that page instead.
 const overrides = {
   harry: 'Harry_Potter_HBPF_promo_2.jpg',
-  ron: 'Ron-Weasley-harry-potter-and-the-deathly-hallows-movies-17179892-1919-2560.jpg',
+  ron: 'DH1_Ron_Weasley_promo_01.jpg', // head and shoulders; the lead image is a tight close-up
 };
 
 const UA = { 'User-Agent': 'The-Pensieve-Project/2.0 (fan site asset script)' };
@@ -49,13 +49,16 @@ for (const [name, title] of pages) {
   if (page && overrides[name]) page.original = await fileUrl(overrides[name]);
   const src = page?.original?.source;
   if (!src) { console.warn('no image for', title); continue; }
-  const ext = (/\.(png|jpe?g|webp)/i.exec(src)?.[1] || 'jpg').toLowerCase();
-  const file = join(OUT, `${name}.${ext}`);
-  sources[name] = { page: `https://harrypotter.fandom.com/wiki/${encodeURIComponent(page.title.replaceAll(' ', '_'))}`, image: src, file: `${name}.${ext}` };
-  if (existsSync(file)) continue;
+  const pageUrl = `https://harrypotter.fandom.com/wiki/${encodeURIComponent(page.title.replaceAll(' ', '_'))}`;
+  // The wiki can serve a .jpg URL as WebP, so name files by what they contain.
+  const have = ['jpg', 'jpeg', 'png', 'webp'].map((e) => `${name}.${e}`).find((f) => existsSync(join(OUT, f)));
+  if (have) { sources[name] = { page: pageUrl, image: src, file: have }; continue; }
   const img = await fetch(src, { headers: UA });
   if (!img.ok) { console.warn('download failed', title, img.status); continue; }
-  writeFileSync(file, Buffer.from(await img.arrayBuffer()));
+  const buf = Buffer.from(await img.arrayBuffer());
+  const ext = buf.subarray(8, 12).toString() === 'WEBP' ? 'webp' : buf[0] === 0x89 ? 'png' : 'jpg';
+  writeFileSync(join(OUT, `${name}.${ext}`), buf);
+  sources[name] = { page: pageUrl, image: src, file: `${name}.${ext}` };
   console.log('saved', `${name}.${ext}`, `${page.original.width}x${page.original.height}`);
 }
 writeFileSync(join(OUT, 'sources.json'), JSON.stringify(sources, null, 2));

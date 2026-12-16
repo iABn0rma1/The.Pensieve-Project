@@ -39,6 +39,8 @@ Letters are delivered by [Formspree](https://formspree.io) (the free plan allows
 
 The Order of Merlin portraits (`characters/*.html`) and the spell pages for each book (`books/*.html`) are generated from `data/characters.mjs` and `data/books.mjs`. `npm run pages` writes those pages and refreshes the house sections in `alumni.html` and the book grids in `library.html`. To change a character card, edit its entry in `data/characters.mjs` (for example `card.cover`), then run `npm run optimize && npm run pages`.
 
+The Order of Merlin card covers for all four houses are made from those portraits by `npm run covers` (`scripts/make-covers.mjs`): sepia with the house colour, the common room behind and a handwritten tagline, so every house matches. It writes masters to `raw-assets/covers/`; then run `npm run optimize && npm run pages`. Taglines and crops are set at the top of the script. It needs ffmpeg and the Segoe Script font that comes with Windows (or set `COVER_FONT` to another script font).
+
 The portraits and common-room images in `raw-assets/web/` came from the Harry Potter Fandom wiki via `npm run fetch-images`. `raw-assets/web/sources.json` lists where each one came from. They are promotional film stills and are not covered by this project's licence.
 
 ```
@@ -50,7 +52,7 @@ css/       shared styles (base.css) and one file per page
 js/        main.js on every page, plus one module per page
 assets/    optimized images, video, fonts, favicons (served)
 raw-assets/ original images, video and fonts (not served)
-scripts/   optimize-assets.mjs, build-pages.mjs, fetch-web-images.mjs, serve.mjs
+scripts/   optimize-assets.mjs, build-pages.mjs, fetch-web-images.mjs, make-covers.mjs, serve.mjs
 ```
 
 ## Contributing
