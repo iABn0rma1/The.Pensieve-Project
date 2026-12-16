@@ -36,8 +36,9 @@
   padding-bottom: clamp(3rem, 8vw, 6rem);
   display: flex; flex-direction: column; align-items: center; text-align: center;
 }
+.welcome__film { position: relative; width: 100%; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
 .welcome__video {
-  width: 100%; aspect-ratio: 16 / 9; margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  width: 100%; aspect-ratio: 16 / 9;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--overlap), #000 82%, transparent 100%);
           mask-image: linear-gradient(to bottom, transparent 0, #000 var(--overlap), #000 82%, transparent 100%);
 }
@@ -45,6 +46,34 @@
 .welcome__text { max-width: 60rem; padding: 0 clamp(1rem, 4vw, 3rem); }
 .welcome__text h2 { font-size: clamp(1.5rem, 2.8vw, 2.2rem); line-height: 1.25; margin-bottom: 1rem; }
 .welcome__text p { color: var(--ink-dim); font-size: clamp(1rem, 1.4vw, 1.2rem); margin: 0 auto 2.5rem; max-width: 48rem; }
+
+/* Sound toggle, bottom left of the film above its faded edge. It sits outside
+   the masked element so the fade does not dim it. Shown on hover, on touch
+   screens, and whenever the sound is on. */
+.film-sound {
+  position: absolute; left: clamp(1rem, 3vw, 2.5rem); bottom: calc(18% + .75rem); z-index: 2;
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .3); color: #fff; background: rgba(5, 6, 13, .55);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  opacity: 0; transform: scale(.85);
+  transition: opacity .25s ease, transform .3s var(--ease-out), background-color .25s ease;
+}
+.film-sound svg { width: 20px; height: 20px; }
+.film-sound .icon-on { display: none; }
+.film-sound[aria-pressed='true'] .icon-on { display: block; }
+.film-sound[aria-pressed='true'] .icon-off { display: none; }
+.film-sound[aria-pressed='true'] { border-color: transparent; }
+.welcome__film:hover .film-sound, .film-sound:focus-visible, .film-sound[aria-pressed='true'] { opacity: 1; transform: none; }
+.film-sound:hover { transform: scale(1.08); }
+@media (hover: none) { .film-sound { opacity: 1; transform: none; } }
+/* While the sound is on the button all but disappears (6.9%); pointing at it
+   or focusing it brings it back. */
+.welcome__film .film-sound[aria-pressed='true'] {
+  opacity: .069; transform: none;
+  background: rgba(255, 255, 255, .85); color: #05060d;
+}
+.welcome__film .film-sound[aria-pressed='true']:hover,
+.welcome__film .film-sound[aria-pressed='true']:focus-visible { opacity: 1; }
 
 /* The scroll cue floats above the film at the foot of the screen and fades
    once the page is scrolled (main.js marks the nav). */
