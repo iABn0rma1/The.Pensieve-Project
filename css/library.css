@@ -149,7 +149,7 @@
 .movie-card__sound[aria-pressed='true'] .icon-on { display: block; }
 .movie-card__sound[aria-pressed='true'] .icon-off { display: none; }
 .movie-card__sound[aria-pressed='true'] { background: rgba(217, 179, 108, .85); color: var(--bg); border-color: transparent; }
-.movie-card:hover .movie-card__sound, .movie-card:focus-within .movie-card__sound, .movie-card.is-playing .movie-card__sound {
+.movie-card:hover .movie-card__sound, .movie-card:focus-visible .movie-card__sound, .movie-card:has(:focus-visible) .movie-card__sound, .movie-card.is-playing .movie-card__sound {
   opacity: 1; transform: none; pointer-events: auto;
 }
 .movie-card__sound:hover { transform: scale(1.08); }
