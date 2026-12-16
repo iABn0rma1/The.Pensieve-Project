@@ -9,5 +9,8 @@
     "optimize": "node scripts/optimize-assets.mjs",
     "pages": "node scripts/build-pages.mjs",
     "fetch-images": "node scripts/fetch-web-images.mjs"
+  },
+  "engines": {
+    "node": "26.x"
   }
 }
