@@ -1,5 +1,7 @@
 /* Landing page: layered Hogwarts parallax, then the welcome section. */
 
+:root { --overlap: clamp(90px, 16vw, 300px); }
+
 .hero {
   position: relative;
   height: 100svh;
@@ -17,33 +19,37 @@
 .hero__layers > .hero-media { background-position: center bottom; }
 .hero__layers > .hero-media > img { object-position: center bottom; }
 .hero::after {
-  content: ''; position: absolute; inset: auto 0 0; height: 28%; z-index: 2; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(5, 6, 13, 0), var(--bg));
+  content: ''; position: absolute; inset: auto 0 0; height: 40%; z-index: 2; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, .55));
 }
 /* Hero layers arrive one after another: stagger their fade so the scene assembles. */
 .js .hero__layer.hero-img { transition: opacity 1.1s ease; }
 .js .hero__wizard.hero-img { transition-delay: .15s; }
 
+/* Welcome: the film runs edge to edge and loops. Its top is pulled up under the
+   hero and masked, so the bottom of the parallax and the top of the film fade
+   into each other; below the overlap the section is black. */
 .welcome {
   position: relative; z-index: 3;
-  background: var(--bg);
-  padding: clamp(3rem, 8vw, 7rem) clamp(1rem, 5vw, 4rem);
-}
-.welcome__inner {
-  max-width: 1200px; margin: 0 auto;
-  display: grid; gap: clamp(2rem, 5vw, 4rem);
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  align-items: center;
+  margin-top: calc(-1 * var(--overlap));
+  background: linear-gradient(to bottom, transparent var(--overlap), #000 var(--overlap));
+  padding-bottom: clamp(3rem, 8vw, 6rem);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
 }
 .welcome__video {
-  border-radius: var(--radius); overflow: hidden;
-  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .9), 0 0 0 1px var(--line);
-  aspect-ratio: 16 / 9; background: #0b0d18;
+  width: 100%; aspect-ratio: 16 / 9; margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--overlap), #000 82%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 var(--overlap), #000 82%, transparent 100%);
 }
-.welcome__video video { width: 100%; height: 100%; object-fit: cover; filter: saturate(.75); }
-.welcome__text h2 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.25; margin-bottom: 1.25rem; }
-.welcome__text p { color: var(--ink-dim); font-size: 1.05rem; margin-bottom: 2rem; }
+.welcome__video video { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.7); }
+.welcome__text { max-width: 60rem; padding: 0 clamp(1rem, 4vw, 3rem); }
+.welcome__text h2 { font-size: clamp(1.5rem, 2.8vw, 2.2rem); line-height: 1.25; margin-bottom: 1rem; }
+.welcome__text p { color: var(--ink-dim); font-size: clamp(1rem, 1.4vw, 1.2rem); margin: 0 auto 2.5rem; max-width: 48rem; }
 
-@media (max-width: 860px) {
-  .welcome__inner { grid-template-columns: 1fr; text-align: center; }
-}
+/* The scroll cue floats above the film at the foot of the screen and fades
+   once the page is scrolled (main.js marks the nav). */
+body > .scroll-cue { position: fixed; z-index: 5; transition: opacity .5s ease; }
+.site-nav.is-scrolled ~ .scroll-cue { opacity: 0; }
+
+/* Keep the home page black to the bottom, as in the original. */
+.welcome + .site-footer { margin-top: 0; background: #000; position: relative; z-index: 3; border-top-color: rgba(255, 255, 255, .06); }
