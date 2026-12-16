@@ -3,3 +3,4 @@ map.html
 *.ipynb
 videos/
 map.html
+node_modules/

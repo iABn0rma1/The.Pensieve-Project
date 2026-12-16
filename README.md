@@ -12,6 +12,43 @@ Welcome to The Pensieve Project! This magical initiative transports you back to 
 - **Order of Merlin**: A hall of fame showcasing the top four performers of each house, celebrating their achievements and contributions.
 - **Send an Owl**: A contact page to reach out to the "ministry" (developer) for any inquiries or assistance.
 
+## Running locally
+
+The site is plain HTML, CSS and JavaScript modules, with no framework and no build step. With [Node.js](https://nodejs.org) installed:
+
+```bash
+npm run dev        # serves the site at http://localhost:5173
+```
+
+### How it loads
+
+- The starry background and a tiny blurred version of each page's hero image are inlined in the page, so they appear at once.
+- The full hero image is preloaded first and fades in over the placeholder; everything else (covers, posters, videos, decorative fonts) loads lazily as you scroll.
+- Film previews download only when you hover over (or tap) a film.
+- Pages switch with a cross-fade (View Transitions) and are prefetched when you hover a link.
+
+### Images and video
+
+Originals live in `raw-assets/` and are not loaded by the site. `npm run optimize` (needs [ffmpeg](https://ffmpeg.org) on your PATH) turns them into the WebP images, short preview clips and placeholders in `assets/`. Run it again after adding or replacing an original, then commit the files it writes.
+
+### Character and book pages
+
+The Order of Merlin portraits (`characters/*.html`) and the spell pages for each book (`books/*.html`) are generated from `data/characters.mjs` and `data/books.mjs`. `npm run pages` writes those pages and refreshes the house sections in `alumni.html` and the book grids in `library.html`. To change a character card, edit its entry in `data/characters.mjs` (for example `card.cover`), then run `npm run optimize && npm run pages`.
+
+The portraits and common-room images in `raw-assets/web/` came from the Harry Potter Fandom wiki via `npm run fetch-images`. `raw-assets/web/sources.json` lists where each one came from. They are promotional film stills and are not covered by this project's licence.
+
+```
+index.html, library.html, alumni.html, owls.html, success.html
+characters/ one generated page per Order of Merlin character
+books/     one generated spell page per book
+data/      characters.mjs and books.mjs, the source for those pages
+css/       shared styles (base.css) and one file per page
+js/        main.js on every page, plus one module per page
+assets/    optimized images, video, fonts, favicons (served)
+raw-assets/ original images, video and fonts (not served)
+scripts/   optimize-assets.mjs, build-pages.mjs, fetch-web-images.mjs, serve.mjs
+```
+
 ## Contributing
 
 Contributions are welcome to enhance The Pensieve Project! To contribute, please follow these steps:

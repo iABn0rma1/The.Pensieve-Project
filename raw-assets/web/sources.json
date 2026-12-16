@@ -1,0 +1,102 @@
+{
+  "harry": {
+    "page": "https://harrypotter.fandom.com/wiki/Harry_Potter",
+    "image": "https://static.wikia.nocookie.net/harrypotter/images/3/3a/Harry_Potter_HBPF_promo_2.jpg/revision/latest?cb=20221213132921",
+    "file": "harry.jpg"
+  },
+  "hermione": {
+    "page": "https://harrypotter.fandom.com/wiki/Hermione_Granger",
+    "image": "https://static.wikia.nocookie.net/harrypotter/images/3/34/Hermione_Granger.jpg/revision/latest?cb=20251206062840",
+    "file": "hermione.jpg"
+  },
+  "ron": {
+    "page": "https://harrypotter.fandom.com/wiki/Ronald_Weasley",
+    "image": "https://static.wikia.nocookie.net/harrypotter/images/4/46/Ron-Weasley-harry-potter-and-the-deathly-hallows-movies-17179892-1919-2560.jpg/revision/latest?cb=20140602175711",
+    "file": "ron.jpg"
+  },
+  "neville": {
+    "page": "https://harrypotter.fandom.com/wiki/Neville_Longbottom",
+    "image": "https://static.wikia.nocookie.net/harrypotter/images/b/ba/Neville_Longbottom_DHF2_promo_2.jpg/revision/latest?cb=20230923173442",
+    "file": "neville.jpg"
+  },
+  "draco": {
+    "page": "https://harrypotter.fandom.com/wiki/Draco_Malfoy",
+    "image": "https://static.wikia.nocookie.net/harrypotter/images/7/7e/Draco_Malfoy_TDH.png/revision/latest?cb=20180116013508",
+    "file": "draco.png"
+  },
+  "snape": {
+    "page": "https://harrypotter.fandom.com/wiki/Severus_Snape",
+    "image": "https://static.wikia.nocookie.net/harrypotter/images/a/a3/Severus_Snape.jpg/revision/latest?cb=20150307193047",
+    "file": "snape.jpg"
+  },
+  "bellatrix": {
+    "page": "https://harrypotter.fandom.com/wiki/Bellatrix_Lestrange",
+    "image": "https://static.wikia.nocookie.net/harrypotter/images/1/14/BellatrixLestrange.png/revision/latest?cb=20171101034243",
+    "file": "bellatrix.png"
+  },
+  "slughorn": {
+    "page": "https://harrypotter.fandom.com/wiki/Horace_Slughorn",
+    "image": "https://static.wikia.nocookie.net/harrypotter/images/a/a1/Horace_Slughorn_%28HBP_promo%29_1-1.jpg/revision/latest?cb=20100706114608",
+    "file": "slughorn.jpg"
+  },
+  "luna": {
+    "page": "https://harrypotter.fandom.com/wiki/Luna_Lovegood",
+    "image": "https://static.wikia.nocookie.net/harrypotter/images/e/ed/Luna_Lovegood.jpg/revision/latest?cb=20160902165706",
+    "file": "luna.jpg"
+  },
+  "cho": {
+    "page": "https://harrypotter.fandom.com/wiki/Cho_Chang",
+    "image": "https://static.wikia.nocookie.net/harrypotter/images/1/1e/Cho_Chang.jpg/revision/latest?cb=20180322164130",
+    "file": "cho.jpg"
+  },
+  "flitwick": {
+    "page": "https://harrypotter.fandom.com/wiki/Filius_Flitwick",
+    "image": "https://static.wikia.nocookie.net/harrypotter/images/4/4b/Flitwickarmourbattle.png/revision/latest?cb=20110628141204",
+    "file": "flitwick.png"
+  },
+  "lockhart": {
+    "page": "https://harrypotter.fandom.com/wiki/Gilderoy_Lockhart",
+    "image": "https://static.wikia.nocookie.net/harrypotter/images/7/7b/Gilderoy_Lockhart_promotional_image_COSF.jpg/revision/latest?cb=20221104114009",
+    "file": "lockhart.jpg"
+  },
+  "cedric": {
+    "page": "https://harrypotter.fandom.com/wiki/Cedric_Diggory",
+    "image": "https://static.wikia.nocookie.net/harrypotter/images/9/90/Cedric_Diggory_Profile.png/revision/latest?cb=20161123045136",
+    "file": "cedric.png"
+  },
+  "newt": {
+    "page": "https://harrypotter.fandom.com/wiki/Newton_Scamander",
+    "image": "https://static.wikia.nocookie.net/harrypotter/images/3/36/Newton_Scamander_Profile_crop.png/revision/latest?cb=20190609204955",
+    "file": "newt.png"
+  },
+  "tonks": {
+    "page": "https://harrypotter.fandom.com/wiki/Nymphadora_Tonks",
+    "image": "https://static.wikia.nocookie.net/harrypotter/images/c/c8/Nymphadora_Tonks_DH_promo_headshot_.jpg/revision/latest?cb=20161119222048",
+    "file": "tonks.jpg"
+  },
+  "sprout": {
+    "page": "https://harrypotter.fandom.com/wiki/Pomona_Sprout",
+    "image": "https://static.wikia.nocookie.net/harrypotter/images/6/6e/Pomona_Sprout_DHF2.jpg/revision/latest?cb=20170730031333",
+    "file": "sprout.jpg"
+  },
+  "room-gryffindor": {
+    "page": "https://harrypotter.fandom.com/wiki/Gryffindor_common_room",
+    "image": "https://static.wikia.nocookie.net/harrypotter/images/4/4c/Gryffindor_common_room_HL.jpeg/revision/latest?cb=20221204211158",
+    "file": "room-gryffindor.jpeg"
+  },
+  "room-slytherin": {
+    "page": "https://harrypotter.fandom.com/wiki/Slytherin_common_room",
+    "image": "https://static.wikia.nocookie.net/harrypotter/images/d/de/Slytherin_common_room_HL.jpeg/revision/latest?cb=20221201073409",
+    "file": "room-slytherin.jpeg"
+  },
+  "room-ravenclaw": {
+    "page": "https://harrypotter.fandom.com/wiki/Ravenclaw_common_room",
+    "image": "https://static.wikia.nocookie.net/harrypotter/images/6/67/Common_room_ravenclaw.png/revision/latest?cb=20260412151717",
+    "file": "room-ravenclaw.png"
+  },
+  "room-hufflepuff": {
+    "page": "https://harrypotter.fandom.com/wiki/Hufflepuff_Basement",
+    "image": "https://static.wikia.nocookie.net/harrypotter/images/5/53/Hufflepuff_common_room.jpg/revision/latest?cb=20160809222841",
+    "file": "room-hufflepuff.jpg"
+  }
+}
