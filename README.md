@@ -33,7 +33,7 @@ Originals live in `raw-assets/` and are not loaded by the site. `npm run optimiz
 
 ### Send an Owl form
 
-Letters are delivered by [Formspree](https://formspree.io) (the free plan allows 50 a month). Create a form there, then replace `YOUR_FORM_ID` in the form's `action` in `owls.html` with its ID. Until then, the form shows a message saying the owlery is not set up. The page sends the letter in the background and then opens `success.html`.
+Letters are delivered by [Web3Forms](https://web3forms.com) (the free plan allows 250 a month). Enter the email address that should receive the letters at web3forms.com to get an access key, then replace `YOUR_ACCESS_KEY` in the `access_key` field of `owls.html` with it. The key is meant to be public, so it is fine in the page. Until then, the form shows a message saying the owlery is not set up. The page sends the letter in the background and then opens `success.html`.
 
 ### Character and book pages
 

@@ -44,7 +44,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <nav class="site-nav" aria-label="Main">
-        <a class="site-nav__logo" href="https://github.com/iABn0rma1/The.Pensieve-Project" target="_blank" rel="noopener noreferrer" aria-label="The Pensieve Project on GitHub">Gi</a>
+        <a class="site-nav__logo" href="index.html" aria-label="The Pensieve Project: home">Gi</a>
         <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span></span><span class="visually-hidden">Menu</span></button>
         <ul class="site-nav__links" id="nav-links">
             <li><a href="index.html">Platform 9¾</a></li>
@@ -65,10 +65,13 @@
     </header>
 
     <main id="main" class="letter-wrap">
-        <!-- Letters go to Formspree. Replace YOUR_FORM_ID with the ID from your Formspree form. -->
-        <form class="letter" id="contact-form" method="POST" action="https://formspree.io/f/YOUR_FORM_ID" data-reveal>
-            <input type="hidden" name="_subject" value="A new owl from The Pensieve Project">
-            <p class="visually-hidden"><label>Leave this empty: <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+        <!-- Letters go to Web3Forms. Replace YOUR_ACCESS_KEY with the access key Web3Forms emailed you
+             (it is meant to be public, so it is safe in the page). -->
+        <form class="letter" id="contact-form" method="POST" action="https://api.web3forms.com/submit" data-reveal>
+            <input type="hidden" name="access_key" value="8736e22c-08de-4ea7-abbc-4354f44f1794">
+            <input type="hidden" name="subject" value="A new owl from The Pensieve Project">
+            <input type="hidden" name="from_name" value="The Pensieve Project">
+            <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
 
             <p class="letter__greeting">Dear Ministry of Magic,</p>
             <p>
