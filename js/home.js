@@ -41,9 +41,10 @@ if (hero && layers.length && !reduceMotion) {
   request();
 }
 
-// Welcome film: a muted, looping, full-width clip. It starts only once the
-// visitor has scrolled and at least 24% of it is on screen, and pauses again
-// when it drops below that or the tab is hidden.
+// Welcome film: a looping, full-width clip. It starts only once the visitor
+// has scrolled and at least 24% of it is on screen, and pauses again when it
+// drops below that or the tab is hidden. It starts muted (browsers block sound
+// until the visitor interacts); the first click anywhere turns the sound on.
 const film = document.querySelector('.welcome__video video');
 
 if (film) {
@@ -71,6 +72,41 @@ if (film) {
     }, { threshold: [0, SHOWN, 0.5, 1] }).observe(film);
 
     if (!scrolled) addEventListener('scroll', () => { scrolled = true; sync(); }, { passive: true, once: true });
+
+    // Sound toggle, bottom left. A click is a user gesture, so the browser
+    // lets the film play with sound from then on.
+    const OFF = '<svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6"/><path d="m17 9 6 6"/></svg>';
+    const ON = '<svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
+    const sound = document.createElement('button');
+    sound.type = 'button';
+    sound.className = 'film-sound';
+    sound.innerHTML = OFF + ON;
+    const showSound = () => {
+      sound.setAttribute('aria-pressed', String(!film.muted));
+      sound.setAttribute('aria-label', film.muted ? 'Turn sound on' : 'Turn sound off');
+    };
+    let chosen = false; // set once the visitor has picked sound on or off
+    sound.addEventListener('click', () => {
+      chosen = true;
+      film.muted = !film.muted;
+      showSound();
+      scrolled = true; // they can see it, so let it play
+      sync();
+    });
+    showSound();
+    film.closest('.welcome__film').append(sound);
+
+    // The first click or tap anywhere on the page turns the sound on; the film
+    // then plays with sound whenever it is on screen. The button turns it off.
+    const firstClick = (e) => {
+      document.removeEventListener('click', firstClick);
+      if (chosen || sound.contains(e.target)) return;
+      chosen = true;
+      film.muted = false;
+      showSound();
+      sync();
+    };
+    document.addEventListener('click', firstClick);
     document.addEventListener('visibilitychange', sync);
   }
 }
