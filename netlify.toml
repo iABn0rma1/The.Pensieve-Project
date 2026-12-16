@@ -1,4 +1,5 @@
-# Cache headers only: the site is static and has no build step.
+# The site is static and has no build step: cache headers, and redirects from
+# the old page names. Netlify serves /send-an-owl from send-an-owl.html itself.
 [[headers]]
   for = "/assets/*"
   [headers.values]
@@ -13,3 +14,44 @@
   for = "/js/*"
   [headers.values]
     Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+
+# Old page names, kept working for shared links.
+[[redirects]]
+  from = "/library"
+  to = "/restricted-section"
+  status = 301
+
+[[redirects]]
+  from = "/library.html"
+  to = "/restricted-section"
+  status = 301
+
+[[redirects]]
+  from = "/alumni"
+  to = "/order-of-merlin"
+  status = 301
+
+[[redirects]]
+  from = "/alumni.html"
+  to = "/order-of-merlin"
+  status = 301
+
+[[redirects]]
+  from = "/owls"
+  to = "/send-an-owl"
+  status = 301
+
+[[redirects]]
+  from = "/owls.html"
+  to = "/send-an-owl"
+  status = 301
+
+[[redirects]]
+  from = "/success"
+  to = "/owl-sent"
+  status = 301
+
+[[redirects]]
+  from = "/success.html"
+  to = "/owl-sent"
+  status = 301

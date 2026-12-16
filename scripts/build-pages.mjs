@@ -1,7 +1,7 @@
 // Writes the generated pages from data/:
 //   characters/<id>.html   one per character (data/characters.mjs)
 //   books/<id>.html        one per book, each with its spell (data/books.mjs)
-//   alumni.html            the house sections between the houses:start/end markers
+//   order-of-merlin.html   the house sections between the houses:start/end markers
 // Run after editing data/ or after `npm run optimize`:  npm run pages
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -68,13 +68,13 @@ function head({ title, description, bg, bgWidths, css, js, preloadImg }) {
 const nav = `    <a class="skip-link" href="#main">Skip to content</a>
 
     <nav class="site-nav" aria-label="Main">
-        <a class="site-nav__logo" href="../index.html" aria-label="The Pensieve Project: home">Gi</a>
+        <a class="site-nav__logo" href="../" aria-label="The Pensieve Project: home">Gi</a>
         <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span></span><span class="visually-hidden">Menu</span></button>
         <ul class="site-nav__links" id="nav-links">
-            <li><a href="../index.html">Platform 9¾</a></li>
-            <li><a href="../library.html">The Restricted Section</a></li>
-            <li><a href="../alumni.html">Order of Merlin</a></li>
-            <li><a href="../owls.html">Send an Owl</a></li>
+            <li><a href="../">Platform 9¾</a></li>
+            <li><a href="../restricted-section">The Restricted Section</a></li>
+            <li><a href="../order-of-merlin">Order of Merlin</a></li>
+            <li><a href="../send-an-owl">Send an Owl</a></li>
         </ul>
     </nav>
 `;
@@ -136,7 +136,7 @@ ${stageBg(house.room, [960, 1600])}    <canvas class="magic-canvas" aria-hidden=
             </div>
 
             <div class="char-intro">
-                <a class="house-badge" href="../alumni.html#h-${c.house}"><span class="house-badge__dot" aria-hidden="true"></span>${house.name}</a>
+                <a class="house-badge" href="../order-of-merlin#h-${c.house}"><span class="house-badge__dot" aria-hidden="true"></span>${house.name}</a>
                 <h1 class="char-name" aria-label="${esc(c.name)}"><span aria-hidden="true">${letters(c.name)}</span></h1>
                 <p class="char-tagline">${esc(c.tagline)}</p>
 ${c.quote ? `                <blockquote class="char-quote"><p>“${esc(c.quote)}”</p></blockquote>\n` : ''}                <p class="char-actor">Played by <strong>${esc(c.actor)}</strong></p>
@@ -155,15 +155,15 @@ ${c.bio.map((p) => `                <p>${esc(p)}</p>`).join('\n')}
         <section class="housemates" aria-labelledby="mates-title">
             <h2 class="section-title" id="mates-title" data-reveal>More from ${house.name}</h2>
             <div class="mates-grid">
-${mates.filter((m) => m !== c).map((m, n) => `                <a class="mate" href="${m.id}.html" data-reveal style="--i:${n}">
+${mates.filter((m) => m !== c).map((m, n) => `                <a class="mate" href="${m.id}" data-reveal style="--i:${n}">
                     <img class="fade-img" src="${img(`portrait-${m.id}`, 480)}" width="480" height="640" alt="" loading="lazy" decoding="async">
                     <span>${esc(m.name)}</span>
                 </a>`).join('\n')}
             </div>
             <div class="char-pager">
-                <a href="${prev.id}.html" rel="prev">← ${esc(prev.name)}</a>
-                <a href="../alumni.html">Order of Merlin</a>
-                <a href="${next.id}.html" rel="next">${esc(next.name)} →</a>
+                <a href="${prev.id}" rel="prev">← ${esc(prev.name)}</a>
+                <a href="../order-of-merlin">Order of Merlin</a>
+                <a href="${next.id}" rel="next">${esc(next.name)} →</a>
             </div>
         </section>
     </main>
@@ -218,9 +218,9 @@ ${stageBg(b.scene, sceneWidths)}    <canvas class="spell-canvas" aria-hidden="tr
         </section>
 
         <nav class="book-pager" aria-label="Books">
-            <a href="${prev.id}.html" rel="prev">← ${esc(prev.title)}</a>
-            <a href="../library.html">The Restricted Section</a>
-            <a href="${next.id}.html" rel="next">${esc(next.title)} →</a>
+            <a href="${prev.id}" rel="prev">← ${esc(prev.title)}</a>
+            <a href="../restricted-section">The Restricted Section</a>
+            <a href="${next.id}" rel="next">${esc(next.title)} →</a>
         </nav>
     </main>
 
@@ -230,9 +230,9 @@ ${footer}`;
   writeFileSync(join(root, 'books', `${b.id}.html`), html);
 });
 
-// ---------------------------------------------------------------- alumni.html house sections
+// ---------------------------------------------------------------- order-of-merlin.html house sections
 {
-  const file = join(root, 'alumni.html');
+  const file = join(root, 'order-of-merlin.html');
   const page = readFileSync(file, 'utf8');
   const start = '<!-- houses:start -->';
   const end = '<!-- houses:end -->';
@@ -240,7 +240,7 @@ ${footer}`;
     const cards = characters.filter((c) => c.house === key).map((c, n) => {
       const cover = c.card.cover;
       const fig = c.card.figure;
-      return `                <a class="char-card${fig ? '' : ' char-card--flat'}" href="characters/${c.id}.html" data-reveal style="--i:${n}">
+      return `                <a class="char-card${fig ? '' : ' char-card--flat'}" href="characters/${c.id}" data-reveal style="--i:${n}">
                     <div class="char-card__cover">
                         <img class="fade-img" src="${img(cover, has(cover, 320) ? 320 : 480, '')}" srcset="${has(cover, 320) ? `${img(cover, 320, '')} 320w, ${img(cover, 500, '')} 500w` : `${img(cover, 480, '')} 480w, ${img(cover, 900, '')} 900w`}" sizes="240px" alt="" loading="lazy" decoding="async">
                     </div>
@@ -259,27 +259,27 @@ ${cards}
   }).join('');
   const a = page.indexOf(start);
   const z = page.indexOf(end);
-  if (a < 0 || z < 0) throw new Error('alumni.html is missing the houses:start / houses:end markers');
+  if (a < 0 || z < 0) throw new Error('order-of-merlin.html is missing the houses:start / houses:end markers');
   writeFileSync(file, page.slice(0, a + start.length) + '\n' + sections + '        ' + page.slice(z));
 }
 
-// ---------------------------------------------------------------- library.html book grids
+// ---------------------------------------------------------------- restricted-section.html book grids
 {
-  const file = join(root, 'library.html');
+  const file = join(root, 'restricted-section.html');
   let page = readFileSync(file, 'utf8');
   for (const [key, series] of [['hp', 'Harry Potter'], ['fb', 'Fantastic Beasts']]) {
     const start = `<!-- books:${key}:start -->`;
     const end = `<!-- books:${key}:end -->`;
-    const cards = books.filter((b) => b.series === series).map((b, n) => `                <a class="book-card" href="books/${b.id}.html" data-reveal style="--i:${n % 4}">
+    const cards = books.filter((b) => b.series === series).map((b, n) => `                <a class="book-card" href="books/${b.id}" data-reveal style="--i:${n % 4}">
                     <img class="fade-img" src="${img(b.cover, 320, '')}" srcset="${img(b.cover, 320, '')} 320w, ${img(b.cover, 600, '')} 600w" sizes="(max-width: 600px) 45vw, 280px" alt="${esc(series)}: ${esc(b.title)}" loading="lazy" decoding="async">
                     <span class="book-card__text">${esc(b.blurb)}<span class="book-card__spell">✦ ${esc(b.spell.name)}</span></span>
                 </a>`).join('\n');
     const a = page.indexOf(start);
     const z = page.indexOf(end);
-    if (a < 0 || z < 0) throw new Error(`library.html is missing the ${start} markers`);
+    if (a < 0 || z < 0) throw new Error(`restricted-section.html is missing the ${start} markers`);
     page = page.slice(0, a + start.length) + '\n' + cards + '\n                ' + page.slice(z);
   }
   writeFileSync(file, page);
 }
 
-console.log(`wrote ${characters.length} character pages, ${books.length} book pages, alumni.html houses, library.html books`);
+console.log(`wrote ${characters.length} character pages, ${books.length} book pages, order-of-merlin.html houses, restricted-section.html books`);

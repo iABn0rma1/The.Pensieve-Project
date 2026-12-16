@@ -33,18 +33,18 @@ Originals live in `raw-assets/` and are not loaded by the site. `npm run optimiz
 
 ### Send an Owl form
 
-Letters are delivered by [Web3Forms](https://web3forms.com) (the free plan allows 250 a month). Enter the email address that should receive the letters at web3forms.com to get an access key, then replace `YOUR_ACCESS_KEY` in the `access_key` field of `owls.html` with it. The key is meant to be public, so it is fine in the page. Until then, the form shows a message saying the owlery is not set up. The page sends the letter in the background and then opens `success.html`.
+Letters are delivered by [Web3Forms](https://web3forms.com) (the free plan allows 250 a month). Enter the email address that should receive the letters at web3forms.com to get an access key, then replace `YOUR_ACCESS_KEY` in the `access_key` field of `send-an-owl.html` with it. The key is meant to be public, so it is fine in the page. Until then, the form shows a message saying the owlery is not set up. The page sends the letter in the background and then opens the owl-sent page.
 
 ### Character and book pages
 
-The Order of Merlin portraits (`characters/*.html`) and the spell pages for each book (`books/*.html`) are generated from `data/characters.mjs` and `data/books.mjs`. `npm run pages` writes those pages and refreshes the house sections in `alumni.html` and the book grids in `library.html`. To change a character card, edit its entry in `data/characters.mjs` (for example `card.cover`), then run `npm run optimize && npm run pages`.
+The Order of Merlin portraits (`characters/*.html`) and the spell pages for each book (`books/*.html`) are generated from `data/characters.mjs` and `data/books.mjs`. `npm run pages` writes those pages and refreshes the house sections in `order-of-merlin.html` and the book grids in `restricted-section.html`. To change a character card, edit its entry in `data/characters.mjs` (for example `card.cover`), then run `npm run optimize && npm run pages`.
 
 The Order of Merlin card covers for all four houses are made from those portraits by `npm run covers` (`scripts/make-covers.mjs`): sepia with the house colour, the common room behind and a handwritten tagline, so every house matches. It writes masters to `raw-assets/covers/`; then run `npm run optimize && npm run pages`. Taglines and crops are set at the top of the script. It needs ffmpeg and the Segoe Script font that comes with Windows (or set `COVER_FONT` to another script font).
 
 The portraits and common-room images in `raw-assets/web/` came from the Harry Potter Fandom wiki via `npm run fetch-images`. `raw-assets/web/sources.json` lists where each one came from. They are promotional film stills and are not covered by this project's licence.
 
 ```
-index.html, library.html, alumni.html, owls.html, success.html
+index.html (home), restricted-section.html, order-of-merlin.html, send-an-owl.html, owl-sent.html
 characters/ one generated page per Order of Merlin character
 books/     one generated spell page per book
 data/      characters.mjs and books.mjs, the source for those pages

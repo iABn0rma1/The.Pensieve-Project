@@ -3,9 +3,81 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "",
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/library",
+      "destination": "/restricted-section",
+      "permanent": true
+    },
+    {
+      "source": "/library.html",
+      "destination": "/restricted-section",
+      "permanent": true
+    },
+    {
+      "source": "/alumni",
+      "destination": "/order-of-merlin",
+      "permanent": true
+    },
+    {
+      "source": "/alumni.html",
+      "destination": "/order-of-merlin",
+      "permanent": true
+    },
+    {
+      "source": "/owls",
+      "destination": "/send-an-owl",
+      "permanent": true
+    },
+    {
+      "source": "/owls.html",
+      "destination": "/send-an-owl",
+      "permanent": true
+    },
+    {
+      "source": "/success",
+      "destination": "/owl-sent",
+      "permanent": true
+    },
+    {
+      "source": "/success.html",
+      "destination": "/owl-sent",
+      "permanent": true
+    }
+  ],
   "headers": [
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }] },
-    { "source": "/css/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }] },
-    { "source": "/js/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }] }
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/css/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    }
   ]
 }

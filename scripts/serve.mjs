@@ -19,7 +19,9 @@ const types = {
 createServer((req, res) => {
   let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (path.endsWith('/')) path += 'index.html';
-  const file = normalize(join(root, path));
+  let file = normalize(join(root, path));
+  // Clean URLs, as on Vercel: /restricted-section serves restricted-section.html.
+  if (!extname(file)) { try { if (statSync(file + '.html').isFile()) file += '.html'; } catch {} }
   if (!file.startsWith(root) || file.includes('node_modules') || file.includes(`${normalize('/raw-assets/')}`)) {
     res.writeHead(403).end('Forbidden');
     return;

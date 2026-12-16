@@ -16,9 +16,12 @@ if (nav) {
   });
 
   // Mark the current page.
-  const here = location.pathname.split('/').pop() || 'index.html';
+  // Compare paths with any .html or index dropped, so /send-an-owl,
+  // /send-an-owl.html and / vs /index.html all match their nav link.
+  const page = (path) => path.replace(/\.html$/, '').replace(/\/index$/, '/');
+  const here = page(location.pathname);
   nav.querySelectorAll('.site-nav__links a').forEach((a) => {
-    if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page');
+    if (page(new URL(a.href).pathname) === here) a.setAttribute('aria-current', 'page');
   });
 
   // Solid nav once the page is scrolled. A sentinel avoids a scroll listener.
@@ -81,7 +84,8 @@ if (!HTMLScriptElement.supports?.('speculationrules')) {
     document.head.append(link);
   };
   document.addEventListener('pointerover', (e) => {
-    const a = e.target.closest?.('a[href$=".html"]');
-    if (a && a.origin === location.origin) prefetch(a.href);
+    // Our own pages only: same origin, and a page path rather than a file.
+    const a = e.target.closest?.('a[href]');
+    if (a && a.origin === location.origin && !/\.(?!html$)\w+$/.test(a.pathname)) prefetch(a.href.split('#')[0]);
   }, { passive: true });
 }
