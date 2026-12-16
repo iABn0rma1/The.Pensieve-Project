@@ -40,3 +40,37 @@ if (hero && layers.length && !reduceMotion) {
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) request(); }).observe(hero);
   request();
 }
+
+// Welcome film: a muted, looping, full-width clip. It starts only once the
+// visitor has scrolled and at least 24% of it is on screen, and pauses again
+// when it drops below that or the tab is hidden.
+const film = document.querySelector('.welcome__video video');
+
+if (film) {
+  if (reduceMotion) {
+    film.controls = true; // no autoplay: let the visitor start it
+  } else {
+    const SHOWN = 0.24;
+    let scrolled = window.scrollY > 0;
+    let inView = false;
+
+    const sync = () => {
+      const want = scrolled && inView && !document.hidden;
+      if (want && film.paused) film.play().catch(() => {});
+      else if (!want && !film.paused) film.pause();
+    };
+
+    // Start fetching a little before it is needed, so it plays straight away.
+    new IntersectionObserver(([e], io) => {
+      if (e.isIntersecting) { film.preload = 'auto'; io.disconnect(); }
+    }, { rootMargin: '0px 0px 50% 0px' }).observe(film);
+
+    new IntersectionObserver(([e]) => {
+      inView = e.intersectionRatio >= SHOWN;
+      sync();
+    }, { threshold: [0, SHOWN, 0.5, 1] }).observe(film);
+
+    if (!scrolled) addEventListener('scroll', () => { scrolled = true; sync(); }, { passive: true, once: true });
+    document.addEventListener('visibilitychange', sync);
+  }
+}
