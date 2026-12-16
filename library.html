@@ -3,392 +3,232 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>The Pensieve</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="keywords"
-        content="j k rowling, wizarding world, harry potter, fantastic beasts, hogwarts, hogwarts legacy">
-    <meta name="description"
-        content="The Pensieve Project is designed to immerse you in the magical world of Hogwarts.">
+    <title>The Restricted Section · The Pensieve</title>
+    <meta name="theme-color" content="#05060d">
+    <meta name="description" content="Books, films and games from the wizarding world, with preview clips on hover.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="The Restricted Section · The Pensieve Project">
+    <meta property="og:image" content="https://the-pensieve.netlify.app/assets/img/preview.jpg">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://iabn0rma1.github.io/The.Pensieve-Project/index.html" />
-    <meta property="og:title" content="The Pensive Project" />
-    <meta property="og:description"
-        content="The Pensieve Project is designed to immerse you in the magical world of Hogwarts. Whether you are a lifelong fan or a newcomer to the wizarding world, this project offers a platform to experience the magic, knowledge, and community of Hogwarts." />
-    <meta property="og:image" content="https://the-pensieve.netlify.app/assets/img/preview.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="assets/favicon/site.webmanifest">
 
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://iabn0rma1.github.io/The.Pensieve-Project/index.html" />
-    <meta property="twitter:title" content="The Pensive Project" />
-    <meta property="twitter:description"
-        content="The Pensieve Project is designed to immerse you in the magical world of Hogwarts. Whether you are a lifelong fan or a newcomer to the wizarding world, this project offers a platform to experience the magic, knowledge, and community of Hogwarts." />
-    <meta property="twitter:image" content="https://the-pensieve.netlify.app/assets/img/preview.png" />
-
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_io/favicon_io/favicon-32x32.png">
-    <link rel="icon" type="image/x-icon" href="assets/favicon_io/favicon.ico">
-    <link rel="apple-touch-icon" href="assets/favicon_io/apple-touch-icon.png">
-    <link rel="manifest" href="assets/favicon_io/site.webmanifest">
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://use.typekit.net/vaz6hxo.css">
-    <link rel="stylesheet" href="https://unpkg.com/flickity@2/dist/flickity.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css"
-        integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-
-    <script src="https://code.jquery.com/jquery-3.3.1.js"></script>
-    <script src="script.js"></script>
+    <script>document.documentElement.classList.add('js')</script>
+    <style>
+        html{background:radial-gradient(ellipse 90% 60% at 50% -10%,#16204a 0%,rgba(5,6,13,0) 70%) fixed,#05060d;color:#f4f1e8;color-scheme:dark}
+        body::before,body::after{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none}
+        body::before{opacity:.7;background-image:radial-gradient(1px 1px at 23px 41px,#fff,transparent),radial-gradient(1px 1px at 97px 13px,#fff,transparent),radial-gradient(1.4px 1.4px at 151px 103px,#fff,transparent),radial-gradient(1px 1px at 61px 139px,#cfd8ff,transparent),radial-gradient(1px 1px at 197px 67px,#fff,transparent),radial-gradient(1.2px 1.2px at 131px 187px,#ffe9c4,transparent);background-size:211px 211px,173px 173px,263px 263px,229px 229px,307px 307px,353px 353px}
+        body::after{background-image:radial-gradient(1.6px 1.6px at 41px 83px,#fff,transparent),radial-gradient(1.3px 1.3px at 167px 29px,#fff,transparent),radial-gradient(1.8px 1.8px at 113px 211px,#dfe6ff,transparent);background-size:281px 281px,331px 331px,419px 419px;animation:twinkle 4.5s ease-in-out infinite alternate}
+        @keyframes twinkle{from{opacity:.15}to{opacity:1}}
+        .page-hero{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
+        .hero-media{position:absolute;inset:0;z-index:-2;background:center/cover no-repeat}
+        .hero-media::before{content:"";position:absolute;inset:-40px;background:inherit;filter:blur(20px)}
+        .hero-media>img{position:absolute;inset:0;z-index:1;width:100%;height:100%;max-width:none;object-fit:cover}
+        .js .hero-img{opacity:0;transition:opacity .9s ease}
+        .js .hero-img.is-loaded{opacity:1}
+    </style>
+    <link rel="preload" as="image" href="assets/img/bg-library-1440.webp" imagesrcset="assets/img/bg-library-960.webp 960w, assets/img/bg-library-1440.webp 1440w, assets/img/bg-library-2000.webp 2000w" imagesizes="100vw" fetchpriority="high">
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/poppins-latin-400-normal.woff2" crossorigin>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/library.css">
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/library.js"></script>
+    <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <div>
-        <header class="library-header">
+    <nav class="site-nav" aria-label="Main">
+        <a class="site-nav__logo" href="https://github.com/iABn0rma1/The.Pensieve-Project" target="_blank" rel="noopener noreferrer" aria-label="The Pensieve Project on GitHub">Gi</a>
+        <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span></span><span class="visually-hidden">Menu</span></button>
+        <ul class="site-nav__links" id="nav-links">
+            <li><a href="index.html">Platform 9¾</a></li>
+            <li><a href="library.html">The Restricted Section</a></li>
+            <li><a href="alumni.html">Order of Merlin</a></li>
+            <li><a href="owls.html">Send an Owl</a></li>
+        </ul>
+    </nav>
 
-            <nav>
-                <div class="menu-icon">
-                    <i class=" fa fa-bars fa-2x"></i>
+    <header class="page-hero library-hero">
+        <div class="hero-media" data-lqip="bg-library" style="background-image:url(data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAADwBACdASogABYAPu1irVAppSQisBgIATAdiWIAnTKAADmpQgUG9jmKh9PV0264EUQA/uWbUeZKbBkocevh7wgfEFjc5H4YRlYwqLelsWY7/m35clm2zTSwNI7XkuvK+9+fps1RpjNhCK1DKJRx9vfSNk4z2ek1zrpZ86FD5pCyx/LVIwfgcFQ1I2bcJk498Dd32vcdwdTta7GOZeBxFbnqa1aeuxE69Wq2BVEml1O7x3mRfQ6/P3NSjaTuYywb3boLEUAA)">
+            <img class="hero-img" src="assets/img/bg-library-1440.webp"
+                srcset="assets/img/bg-library-960.webp 960w, assets/img/bg-library-1440.webp 1440w, assets/img/bg-library-2000.webp 2000w"
+                sizes="100vw" alt="" fetchpriority="high" decoding="async" onload="this.classList.add('is-loaded')">
+        </div>
+        <div class="library-hero__content">
+            <h1 class="visually-hidden">The Restricted Section</h1>
+            <img class="library-hero__logo fade-img" src="assets/img/logo-1000.webp" srcset="assets/img/logo-600.webp 600w, assets/img/logo-1000.webp 1000w"
+                sizes="(max-width: 860px) 85vw, 800px" width="1000" height="224" alt="Harry Potter" decoding="async">
+            <div class="flipbook" aria-hidden="true"
+                data-pages="assets/img/page-1-400.webp,assets/img/book-hp1-320.webp,assets/img/page-2-400.webp,assets/img/book-hp4-320.webp,assets/img/page-3-400.webp,assets/img/book-fb2-320.webp">
+                <div class="flipbook__page flipbook__page--left"></div>
+                <div class="flipbook__page flipbook__page--right"></div>
+                <div class="flipbook__leaf">
+                    <div class="flipbook__face flipbook__face--front"></div>
+                    <div class="flipbook__face flipbook__face--back"></div>
                 </div>
+            </div>
+        </div>
+        <div class="scroll-cue" aria-hidden="true"></div>
+    </header>
 
-                <div class="logo">
-                    <a href="https://github.com/iABn0rma1/The.Pensieve-Project" target="_blank"
-                        rel="noopener noreferrer">
-                        Gi
-                    </a>
+    <main id="main">
+
+        <section class="section" aria-labelledby="hp-books">
+            <h2 class="section-title title-hp" id="hp-books" data-reveal>Harry Potter</h2>
+            <div class="book-grid">
+                <!-- books:hp:start -->
+                <a class="book-card" href="books/hp1.html" data-reveal style="--i:0">
+                    <img class="fade-img" src="assets/img/book-hp1-320.webp" srcset="assets/img/book-hp1-320.webp 320w, assets/img/book-hp1-600.webp 600w" sizes="(max-width: 600px) 45vw, 280px" alt="Harry Potter: The Philosopher’s Stone" loading="lazy" decoding="async">
+                    <span class="book-card__text">A young boy discovers his magical heritage and faces the dark wizard who killed his parents.<span class="book-card__spell">✦ Wingardium Leviosa</span></span>
+                </a>
+                <a class="book-card" href="books/hp2.html" data-reveal style="--i:1">
+                    <img class="fade-img" src="assets/img/book-hp2-320.webp" srcset="assets/img/book-hp2-320.webp 320w, assets/img/book-hp2-600.webp 600w" sizes="(max-width: 600px) 45vw, 280px" alt="Harry Potter: The Chamber of Secrets" loading="lazy" decoding="async">
+                    <span class="book-card__text">Harry investigates a mysterious threat lurking beneath Hogwarts and confronts a dark secret from the past.<span class="book-card__spell">✦ Lumos</span></span>
+                </a>
+                <a class="book-card" href="books/hp3.html" data-reveal style="--i:2">
+                    <img class="fade-img" src="assets/img/book-hp3-320.webp" srcset="assets/img/book-hp3-320.webp 320w, assets/img/book-hp3-600.webp 600w" sizes="(max-width: 600px) 45vw, 280px" alt="Harry Potter: The Prisoner of Azkaban" loading="lazy" decoding="async">
+                    <span class="book-card__text">A dangerous escapee from Azkaban prison threatens Harry while he learns the truth about his parents’ betrayal.<span class="book-card__spell">✦ Expecto Patronum</span></span>
+                </a>
+                <a class="book-card" href="books/hp4.html" data-reveal style="--i:3">
+                    <img class="fade-img" src="assets/img/book-hp4-320.webp" srcset="assets/img/book-hp4-320.webp 320w, assets/img/book-hp4-600.webp 600w" sizes="(max-width: 600px) 45vw, 280px" alt="Harry Potter: The Goblet of Fire" loading="lazy" decoding="async">
+                    <span class="book-card__text">Harry competes in a dangerous tournament and uncovers a plot to bring back Voldemort.<span class="book-card__spell">✦ Accio</span></span>
+                </a>
+                <a class="book-card" href="books/hp5.html" data-reveal style="--i:0">
+                    <img class="fade-img" src="assets/img/book-hp5-320.webp" srcset="assets/img/book-hp5-320.webp 320w, assets/img/book-hp5-600.webp 600w" sizes="(max-width: 600px) 45vw, 280px" alt="Harry Potter: The Order of the Phoenix" loading="lazy" decoding="async">
+                    <span class="book-card__text">Harry trains to fight Voldemort while battling the Ministry of Magic’s denial of the Dark Lord’s return.<span class="book-card__spell">✦ Stupefy</span></span>
+                </a>
+                <a class="book-card" href="books/hp6.html" data-reveal style="--i:1">
+                    <img class="fade-img" src="assets/img/book-hp6-320.webp" srcset="assets/img/book-hp6-320.webp 320w, assets/img/book-hp6-600.webp 600w" sizes="(max-width: 600px) 45vw, 280px" alt="Harry Potter: The Half-Blood Prince" loading="lazy" decoding="async">
+                    <span class="book-card__text">Harry learns Voldemort’s secrets while battling the temptations of a mysterious potions book.<span class="book-card__spell">✦ Sectumsempra</span></span>
+                </a>
+                <a class="book-card" href="books/hp7.html" data-reveal style="--i:2">
+                    <img class="fade-img" src="assets/img/book-hp7-320.webp" srcset="assets/img/book-hp7-320.webp 320w, assets/img/book-hp7-600.webp 600w" sizes="(max-width: 600px) 45vw, 280px" alt="Harry Potter: The Deathly Hallows" loading="lazy" decoding="async">
+                    <span class="book-card__text">Harry embarks on a quest to destroy Voldemort’s Horcruxes and face his final destiny.<span class="book-card__spell">✦ Expelliarmus</span></span>
+                </a>
+                <a class="book-card" href="books/hp8.html" data-reveal style="--i:3">
+                    <img class="fade-img" src="assets/img/book-hp8-320.webp" srcset="assets/img/book-hp8-320.webp 320w, assets/img/book-hp8-600.webp 600w" sizes="(max-width: 600px) 45vw, 280px" alt="Harry Potter: The Cursed Child" loading="lazy" decoding="async">
+                    <span class="book-card__text">Years later, Harry’s son Albus struggles with his legacy and meddles with time, altering the course of history.<span class="book-card__spell">✦ Time-Turner</span></span>
+                </a>
+                <!-- books:hp:end -->
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="fb-books">
+            <h2 class="section-title title-fb" id="fb-books" data-reveal>Fantastic Beasts</h2>
+            <div class="book-grid book-grid--three">
+                <!-- books:fb:start -->
+                <a class="book-card" href="books/fb1.html" data-reveal style="--i:0">
+                    <img class="fade-img" src="assets/img/book-fb1-320.webp" srcset="assets/img/book-fb1-320.webp 320w, assets/img/book-fb1-600.webp 600w" sizes="(max-width: 600px) 45vw, 280px" alt="Fantastic Beasts: Fantastic Beasts and Where to Find Them" loading="lazy" decoding="async">
+                    <span class="book-card__text">Newt Scamander, a magizoologist, arrives in 1920s New York with a suitcase full of magical creatures, which escape and wreak havoc in the city.<span class="book-card__spell">✦ Obliviate</span></span>
+                </a>
+                <a class="book-card" href="books/fb2.html" data-reveal style="--i:1">
+                    <img class="fade-img" src="assets/img/book-fb2-320.webp" srcset="assets/img/book-fb2-320.webp 320w, assets/img/book-fb2-600.webp 600w" sizes="(max-width: 600px) 45vw, 280px" alt="Fantastic Beasts: The Crimes of Grindelwald" loading="lazy" decoding="async">
+                    <span class="book-card__text">Gellert Grindelwald, a dark wizard, escapes custody and seeks to rally pure-blood wizards to rule over all non-magical beings, while Newt is drawn into the conflict.<span class="book-card__spell">✦ Protego Diabolica</span></span>
+                </a>
+                <a class="book-card" href="books/fb3.html" data-reveal style="--i:2">
+                    <img class="fade-img" src="assets/img/book-fb3-320.webp" srcset="assets/img/book-fb3-320.webp 320w, assets/img/book-fb3-600.webp 600w" sizes="(max-width: 600px) 45vw, 280px" alt="Fantastic Beasts: The Secrets of Dumbledore" loading="lazy" decoding="async">
+                    <span class="book-card__text">Albus Dumbledore enlists Newt and his allies on a dangerous mission to thwart Grindelwald’s plans for domination and expose his secrets.<span class="book-card__spell">✦ The Blood Pact</span></span>
+                </a>
+                <!-- books:fb:end -->
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="movies">
+            <h2 class="section-title" id="movies" data-reveal>Movies</h2>
+
+            <div class="rail" data-reveal>
+                <h3 class="rail__title">Harry Potter</h3>
+                <button class="rail__btn rail__btn--prev" type="button" aria-label="Previous films">‹</button>
+                <div class="rail__track" tabindex="0" aria-label="Harry Potter films">
+                    <figure class="movie-card" data-video="assets/video/hp1.mp4">
+                        <img class="fade-img" src="assets/img/movie-hp1-400.webp" srcset="assets/img/movie-hp1-400.webp 400w, assets/img/movie-hp1-720.webp 720w" sizes="360px" width="720" height="406" alt="" loading="lazy" decoding="async">
+                        <figcaption>The Philosopher's Stone</figcaption>
+                    </figure>
+                    <figure class="movie-card" data-video="assets/video/hp2.mp4">
+                        <img class="fade-img" src="assets/img/movie-hp2-400.webp" srcset="assets/img/movie-hp2-400.webp 400w, assets/img/movie-hp2-720.webp 720w" sizes="360px" width="720" height="404" alt="" loading="lazy" decoding="async">
+                        <figcaption>The Chamber of Secrets</figcaption>
+                    </figure>
+                    <figure class="movie-card" data-video="assets/video/hp3.mp4">
+                        <img class="fade-img" src="assets/img/movie-hp3-400.webp" srcset="assets/img/movie-hp3-400.webp 400w, assets/img/movie-hp3-720.webp 720w" sizes="360px" width="720" height="406" alt="" loading="lazy" decoding="async">
+                        <figcaption>The Prisoner of Azkaban</figcaption>
+                    </figure>
+                    <figure class="movie-card" data-video="assets/video/hp4.mp4">
+                        <img class="fade-img" src="assets/img/movie-hp4-400.webp" srcset="assets/img/movie-hp4-400.webp 400w, assets/img/movie-hp4-720.webp 720w" sizes="360px" width="720" height="406" alt="" loading="lazy" decoding="async">
+                        <figcaption>The Goblet of Fire</figcaption>
+                    </figure>
+                    <figure class="movie-card" data-video="assets/video/hp5.mp4">
+                        <img class="fade-img" src="assets/img/movie-hp5-400.webp" srcset="assets/img/movie-hp5-400.webp 400w, assets/img/movie-hp5-720.webp 720w" sizes="360px" width="720" height="404" alt="" loading="lazy" decoding="async">
+                        <figcaption>The Order of the Phoenix</figcaption>
+                    </figure>
+                    <figure class="movie-card" data-video="assets/video/hp6.mp4">
+                        <img class="fade-img" src="assets/img/movie-hp6-400.webp" srcset="assets/img/movie-hp6-400.webp 400w, assets/img/movie-hp6-720.webp 720w" sizes="360px" width="720" height="406" alt="" loading="lazy" decoding="async">
+                        <figcaption>The Half-Blood Prince</figcaption>
+                    </figure>
+                    <figure class="movie-card" data-video="assets/video/hp7.mp4">
+                        <img class="fade-img" src="assets/img/movie-hp7-400.webp" srcset="assets/img/movie-hp7-400.webp 400w, assets/img/movie-hp7-720.webp 720w" sizes="360px" width="720" height="360" alt="" loading="lazy" decoding="async">
+                        <figcaption>The Deathly Hallows: Part 1</figcaption>
+                    </figure>
+                    <figure class="movie-card" data-video="assets/video/hp8.mp4">
+                        <img class="fade-img" src="assets/img/movie-hp8-400.webp" srcset="assets/img/movie-hp8-400.webp 400w, assets/img/movie-hp8-720.webp 720w" sizes="360px" width="720" height="406" alt="" loading="lazy" decoding="async">
+                        <figcaption>The Deathly Hallows: Part 2</figcaption>
+                    </figure>
                 </div>
+                <button class="rail__btn rail__btn--next" type="button" aria-label="Next films">›</button>
+            </div>
 
-                <div class="menu">
-                    <ul>
-                        <li><a href="index.html">Platform 9¾</a></li>
-                        <li><a href="library.html">The Restricted Section</a></li>
-                        <li><a href="alumni.html">Order of Merlin</a></li>
-                        <li><a href="owls.html">Send an Owl</a></li>
-                    </ul>
+            <div class="rail" data-reveal>
+                <h3 class="rail__title rail__title--fb">Fantastic Beasts</h3>
+                <button class="rail__btn rail__btn--prev" type="button" aria-label="Previous films">‹</button>
+                <div class="rail__track" tabindex="0" aria-label="Fantastic Beasts films">
+                    <figure class="movie-card" data-video="assets/video/fb1.mp4">
+                        <img class="fade-img" src="assets/img/movie-fb1-400.webp" srcset="assets/img/movie-fb1-400.webp 400w, assets/img/movie-fb1-720.webp 720w" sizes="360px" width="720" height="406" alt="" loading="lazy" decoding="async">
+                        <figcaption>Where to Find Them</figcaption>
+                    </figure>
+                    <figure class="movie-card" data-video="assets/video/fb2.mp4">
+                        <img class="fade-img" src="assets/img/movie-fb2-400.webp" srcset="assets/img/movie-fb2-400.webp 400w, assets/img/movie-fb2-720.webp 720w" sizes="360px" width="720" height="406" alt="" loading="lazy" decoding="async">
+                        <figcaption>The Crimes of Grindelwald</figcaption>
+                    </figure>
+                    <figure class="movie-card" data-video="assets/video/fb3.mp4">
+                        <img class="fade-img" src="assets/img/movie-fb3-400.webp" srcset="assets/img/movie-fb3-400.webp 400w, assets/img/movie-fb3-720.webp 720w" sizes="360px" width="720" height="360" alt="" loading="lazy" decoding="async">
+                        <figcaption>The Secrets of Dumbledore</figcaption>
+                    </figure>
                 </div>
-            </nav>
-
-            <div class="header-content">
-                <img src="assets/img/logo.png" alt="Smiley face" class="library-img" />
+                <button class="rail__btn rail__btn--next" type="button" aria-label="Next films">›</button>
             </div>
+        </section>
 
-            <br>
-
-            <div class="page-wrapper">
-                <div class="page-page"></div>
-                <div class="page-page"></div>
-                <div class="page-page"></div>
+        <section class="section" aria-labelledby="games">
+            <h2 class="section-title" id="games" data-reveal>Games</h2>
+            <div class="game-grid">
+                <a class="game-card" data-reveal style="--i:0" href="https://www.wizardingworld.com/discover-portkey-games/portkey-games/hogwarts-legacy" target="_blank" rel="noopener noreferrer">
+                    <img class="fade-img" src="assets/img/game-1-480.webp" srcset="assets/img/game-1-480.webp 480w, assets/img/game-1-800.webp 800w" sizes="(max-width: 700px) 92vw, 600px" width="800" height="450" alt="" loading="lazy" decoding="async">
+                    <span>Hogwarts Legacy</span>
+                </a>
+                <a class="game-card" data-reveal style="--i:1" href="https://www.wizardingworld.com/discover-portkey-games/portkey-games/hogwarts-mystery" target="_blank" rel="noopener noreferrer">
+                    <img class="fade-img" src="assets/img/game-2-480.webp" srcset="assets/img/game-2-480.webp 480w, assets/img/game-2-800.webp 800w" sizes="(max-width: 700px) 92vw, 600px" width="800" height="450" alt="" loading="lazy" decoding="async">
+                    <span>Hogwarts Mystery</span>
+                </a>
+                <a class="game-card" data-reveal style="--i:0" href="https://www.wizardingworld.com/discover-portkey-games/portkey-games/harry-potter-puzzles-and-spells" target="_blank" rel="noopener noreferrer">
+                    <img class="fade-img" src="assets/img/game-3-480.webp" srcset="assets/img/game-3-480.webp 480w, assets/img/game-3-800.webp 800w" sizes="(max-width: 700px) 92vw, 600px" width="800" height="398" alt="" loading="lazy" decoding="async">
+                    <span>Puzzles &amp; Spells</span>
+                </a>
+                <a class="game-card" data-reveal style="--i:1" href="https://www.wizardingworld.com/discover-portkey-games/portkey-games/harry-potter-magic-awakened" target="_blank" rel="noopener noreferrer">
+                    <img class="fade-img" src="assets/img/game-4-480.webp" srcset="assets/img/game-4-480.webp 480w, assets/img/game-4-800.webp 800w" sizes="(max-width: 700px) 92vw, 600px" width="800" height="450" alt="" loading="lazy" decoding="async">
+                    <span>Magic Awakened</span>
+                </a>
             </div>
+        </section>
+    </main>
 
-        </header>
-    </div>
-
-    <div class="book-container">
-        <hr class="solid">
-        <h1 class="HP-title1">Harry Potter</h1>
-        <hr class="solid">
-    </div>
-
-    <div class="house-section">
-
-        <div class="book-card" tabindex="0">
-            <img class="book" src="assets/img/HP-b1.png" alt="Harr Potter: Book 1">
-            <div class="text">
-                <p cass="book-description" data-splitting="">
-                    A young boy discovers his magical heritage and faces the dark wizard who killed his parents.
-                </p>
-            </div>
-        </div>
-
-        <div class="book-card" tabindex="0">
-            <img class="book" src="assets/img/HP-b2.png" alt="Harry Potter: Book 2">
-            <div class="text">
-                <p cass="book-description" data-splitting="">
-                    Harry investigates a mysterious threat lurking beneath Hogwarts and confronts a dark secret from the
-                    past.
-                </p>
-            </div>
-        </div>
-
-        <div class="book-card" tabindex="0">
-            <img class="book" src="assets/img/HP-b3.png" alt="Harry Potter: Book 3">
-            <div class="text">
-                <p cass="book-description" data-splitting="">
-                    A dangerous escapee from Azkaban prison threatens Harry while he learns the truth about his parents
-                    betrayal.
-                </p>
-            </div>
-        </div>
-
-        <div class="book-card" tabindex="0">
-            <img class="book" src="assets/img/HP-b4.png" alt="Harry Potter: Book 4">
-            <div class="text">
-                <p cass="book-description" data-splitting="">
-                    Harry competes in a dangerous tournament and uncovers a plot to bring back Voldemort.
-                </p>
-            </div>
-        </div>
-
-    </div>
-
-    <div class="book-section">
-
-        <div class="book-card" tabindex="0">
-            <img class="book" src="assets/img/HP-b5.png" alt="Harry Potter: Book 5">
-            <div class="text">
-                <p cass="book-description" data-splitting="">
-                    Harry trains to fight Voldemort while battling the Ministry of Magic's denial of the Dark Lord's
-                    return.
-                </p>
-            </div>
-        </div>
-
-        <div class="book-card" tabindex="0">
-            <img class="book" src="assets/img/HP-b6.png" alt="Harry Potter: Book 6">
-            <div class="text">
-                <p cass="book-description" data-splitting="">
-                    Harry learns Voldemort's secrets while battling the temptations of a mysterious potions book.
-                </p>
-            </div>
-        </div>
-
-        <div class="book-card" tabindex="0">
-            <img class="book" src="assets/img/HP-b7.png" alt="Harry Potter: Book 7">
-            <div class="text">
-                <p cass="book-description" data-splitting="">
-                    Harry embarks on a quest to destroy Voldemort's Horcruxes and face his final destiny.
-                </p>
-            </div>
-        </div>
-
-        <div class="book-card" tabindex="0">
-            <img class="book" src="assets/img/HP-CursedChild.png" alt="Harry Potter: Book 8" object-fit="scale-down">
-            <div class="text">
-                <p cass="book-description" data-splitting="">
-                    Years later, Harry's son Albus struggles with his legacy and meddles with time, altering the course
-                    of history.
-                </p>
-            </div>
-        </div>
-
-    </div>
-
-    <div class="book-container">
-        <hr class="solid">
-        <h1 class="FB-title1">Fantastic Beasts</h1>
-        <hr class="solid">
-    </div>
-
-    <div class="house-section">
-
-        <div class="book-card" tabindex="0">
-            <img class="book-FB" src="assets/img/FB-b1.png" alt="Fantastic Beasts and WHere to Find Them">
-            <div class="text">
-                <p cass="book-description" data-splitting="">
-                    Newt Scamander, a magizoologist, arrives in 1920s New York with a suitcase full of magical
-                    creatures,
-                    which escape and wreak havoc in the city.
-                </p>
-            </div>
-        </div>
-
-        <div class="book-card" tabindex="0">
-            <img class="book-FB" src="assets/img/FB-b2.png" alt="Fantastic Beasts: The Crimes of Grindelwad">
-            <div class="text">
-                <p cass="book-description" data-splitting="">
-                    Gellert Grindelwald, a dark wizard,
-                    escapes custody and seeks to rally pure-blood wizards to rule over all non-magical beings,
-                    while Newt is drawn into the conflict.
-                </p>
-            </div>
-        </div>
-
-        <div class="book-card" tabindex="0">
-            <img class="book-FB" src="assets/img/FB-b3.png" alt="Fantastic Beases: The Secrets of Dumbledore">
-            <div class="text">
-                <p cass="book-description" data-splitting="">
-                    Albus Dumbledore enlists Newt and his allies on a dangerous mission
-                    to thwart Grindelwald's plans for domination and expose his secrets.
-                </p>
-            </div>
-        </div>
-
-    </div>
-
-    </div>
-
-    <div class="houses-container"></div>
-
-    <div class="magical-cover">
-        <hr class="solid">
-        <h1>Movies</h1>
-        <hr class="solid">
-
-        <div class="container">
-            <div class="movie-section">
-
-                <div class="carousel-cell"></div>
-                <div class="carousel" data-flickity='{ "wrapAround": true }'>
-
-                    <div class="movie-container">
-                        <img src="assets/img/HP-m2.png" alt="Harry Potter: The Chamber of Secrets"
-                            class="thumbnail-img" />
-                        <video class="video-pre">
-                            <source src="assets/vids/HP/2/clip-001.mp4" type="video/mp4" controls preload="metadata">
-                        </video>
-                    </div>
-
-                    <div class="movie-container">
-                        <img src="assets/img/HP-m3.png" alt="Harry Potter: The Prisoner of Azkaban"
-                            class="thumbnail-img" />
-                        <video class="video-pre">
-                            <source src="assets/vids/HP/3/main/clip-004.mp4" type="video/mp4" controls
-                                preload="metadata">
-                        </video>
-                    </div>
-
-                    <div class="movie-container">
-                        <img src="assets/img/HP-m4.png" alt="Harry Potter: The Goblet of Fire" class="thumbnail-img" />
-                        <video class="video-pre">
-                            <source src="assets/vids/HP/4/main/clip-018.mp4" type="video/mp4" controls
-                                preload="metadata">
-                        </video>
-                    </div>
-
-                    <div class="movie-container">
-                        <img src="assets/img/HP-m5.png" alt="Harry Potter: The Order of Phoenix"
-                            class="thumbnail-img" />
-                        <video class="video-pre">
-                            <source src="assets/vids/HP/5/main/clip-002.mp4" type="video/mp4" controls
-                                preload="metadata">
-                        </video>
-                    </div>
-
-                    <div class="movie-container">
-                        <img src="assets/img/HP-m6.png" alt="Harry Potter: The Half Blood Prince"
-                            class="thumbnail-img" />
-                        <video class="video-pre">
-                            <source src="assets/vids/HP/6/main/clip-005.mp4" type="video/mp4" controls
-                                preload="metadata">
-                        </video>
-                    </div>
-
-                    <div class="movie-container">
-                        <img src="assets/img/HP-m7.png" alt="Harry Potter: The Dathly Hallows Part 1"
-                            class="thumbnail-img" />
-                        <video class="video-pre">
-                            <source src="assets/vids/HP/7/main/clip-003.mp4" type="video/mp4" controls
-                                preload="metadata">
-                        </video>
-                    </div>
-
-                    <div class="movie-container">
-                        <img src="assets/img/HP-m8.png" alt="Harry Potter: The Dathly Hallows Part 2"
-                            class="thumbnail-img" />
-                        <video class="video-pre">
-                            <source src="assets/vids/HP/8/main/clip-001.mp4" type="video/mp4" controls
-                                preload="metadata">
-                        </video>
-                    </div>
-
-                    <div class="movie-container">
-                        <img src="assets/img/HP-m1.png" alt="Harry Potter: The Philosopher's Stone"
-                            class="thumbnail-img" />
-                        <video class="video-pre">
-                            <source src="assets/vids/HP/1/Harry&Snape.mp4" type="video/mp4" controls preload="metadata">
-                        </video>
-                    </div>
-
-                </div>
-
-                <div class="carousel-cell"></div>
-
-                <div data-flickity='{ "wrapAround": true }'>
-
-                    <div class="movie-container">
-                        <img src="assets/img/FB-m2.png" alt="Fantastic Beasts: The Crimes of Grindelwald"
-                            class="thumbnail-img" />
-                        <video>
-                            <source src="assets/vids/FB/2/main/clip-001.mp4" type="video/mp4" preload="metadata">
-                        </video>
-                    </div>
-
-                    <div class="movie-container">
-                        <img src="assets/img/FB-m3.png" alt="Fantastic Beasts: The Secrets of Dumbledore"
-                            class="thumbnail-img" />
-                        <video>
-                            <source src="assets/vids/FB/3/main/clip-005.mp4" type="video/mp4" preload="metadata">
-                        </video>
-                    </div>
-
-                    <div class="movie-container">
-                        <img src="assets/img/FB-m1.png" alt="Fantastic Beasts: Where to Find Them"
-                            class="thumbnail-img" />
-                        <video>
-                            <source src="assets/vids/FB/1/main/clip-001.mp4" type="video/mp4" preload="metadata">
-                        </video>
-                    </div>
-
-                    <div class="movie-container">
-                        <img src="assets/img/FB-m2.png" alt="Fantastic Beasts: The Crimes of Grindelwad"
-                            class="thumbnail-img" />
-                        <video>
-                            <source src="assets/vids/FB/2/main/clip-001.mp4" type="video/mp4" preload="metadata">
-                        </video>
-                    </div>
-
-                    <div class="movie-container">
-                        <img src="assets/img/FB-m3.png" alt="Fantastic Beasts: The Secrets of Dumbledore"
-                            class="thumbnail-img" />
-                        <video>
-                            <source src="assets/vids/FB/3/main/clip-005.mp4" type="video/mp4" preload="metadata">
-                        </video>
-                    </div>
-
-                    <div class="movie-container">
-                        <img src="assets/img/FB-m1.png" alt="Fantastic Beasts and Where to Find Them"
-                            class="thumbnail-img" />
-                        <video>
-                            <source src="assets/vids/FB/1/main/clip-001.mp4" type="video/mp4" preload="metadata">
-                        </video>
-                    </div>
-
-                </div>
-
-                <div class="carousel-cell"></div>
-
-            </div>
-        </div>
-    </div>
-
-    <div class="houses-container">
-        <hr class="solid">
-        <h1>Games</h1>
-        <hr class="solid">
-    </div>
-
-    <div class="games-section">
-        <a href="https://www.wizardingworld.com/discover-portkey-games/portkey-games/hogwarts-legacy">
-            <img class="slider-item" src="assets/img/HP-g1.png" alt="hogwarts Legacy" />
-        </a>
-        <a href="https://www.wizardingworld.com/discover-portkey-games/portkey-games/hogwarts-mystery">
-            <img class="slider-item" src="assets/img/HP-g2.png" alt="hogwarts Mystery" />
-        </a>
-    </div>
-
-    <div class="games-section">
-        <a href="https://www.wizardingworld.com/discover-portkey-games/portkey-games/harry-potter-puzzles-and-spells">
-            <img class="slider-item" src="assets/img/HP-g3.png" alt="Harry Potter: Puzzles and Spells" />
-        </a>
-        <a href="https://www.wizardingworld.com/discover-portkey-games/portkey-games/harry-potter-magic-awakened">
-            <img class="slider-item" src="assets/img/HP-g4.png" alt="Harry Potter: Macgic Awakened" />
-        </a>
-    </div>
-
-    <script src="script.js"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
-    <script src="https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js"></script>
-
+    <footer class="site-footer">
+        The Pensieve Project · <a href="https://github.com/iABn0rma1/The.Pensieve-Project" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </footer>
 </body>
 
 </html>

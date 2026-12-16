@@ -3,103 +3,110 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>The Pensieve</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="keywords"
-        content="j k rowling, wizarding world, harry potter, fantastic beasts, hogwarts, hogwarts legacy">
-    <meta name="description"
-        content="The Pensieve Project is designed to immerse you in the magical world of Hogwarts.">
+    <title>The Pensieve</title>
+    <meta name="theme-color" content="#05060d">
+    <meta name="keywords" content="j k rowling, wizarding world, harry potter, fantastic beasts, hogwarts, hogwarts legacy">
+    <meta name="description" content="The Pensieve Project is designed to immerse you in the magical world of Hogwarts.">
 
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://iabn0rma1.github.io/The.Pensieve-Project/index.html" />
-    <meta property="og:title" content="The Pensive Project" />
-    <meta property="og:description"
-        content="The Pensieve Project is designed to immerse you in the magical world of Hogwarts. Whether you are a lifelong fan or a newcomer to the wizarding world, this project offers a platform to experience the magic, knowledge, and community of Hogwarts." />
-    <meta property="og:image" content="https://the-pensieve.netlify.app/assets/img/preview.png" />
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://the-pensieve.netlify.app/">
+    <meta property="og:title" content="The Pensieve Project">
+    <meta property="og:description" content="The Pensieve Project is designed to immerse you in the magical world of Hogwarts. Whether you are a lifelong fan or a newcomer to the wizarding world, this project offers a platform to experience the magic, knowledge, and community of Hogwarts.">
+    <meta property="og:image" content="https://the-pensieve.netlify.app/assets/img/preview.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Pensieve Project">
+    <meta name="twitter:description" content="The Pensieve Project is designed to immerse you in the magical world of Hogwarts.">
+    <meta name="twitter:image" content="https://the-pensieve.netlify.app/assets/img/preview.jpg">
 
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://iabn0rma1.github.io/The.Pensieve-Project/index.html" />
-    <meta property="twitter:title" content="The Pensive Project" />
-    <meta property="twitter:description"
-        content="The Pensieve Project is designed to immerse you in the magical world of Hogwarts. Whether you are a lifelong fan or a newcomer to the wizarding world, this project offers a platform to experience the magic, knowledge, and community of Hogwarts." />
-    <meta property="twitter:image" content="https://the-pensieve.netlify.app/assets/img/preview.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="assets/favicon/site.webmanifest">
 
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_io/favicon_io/favicon-32x32.png">
-    <link rel="icon" type="image/x-icon" href="assets/favicon_io/favicon.ico">
-    <link rel="apple-touch-icon" href="assets/favicon_io/apple-touch-icon.png">
-    <link rel="manifest" href="assets/favicon_io/site.webmanifest">
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://use.typekit.net/vaz6hxo.css">
-    <link rel="stylesheet" href="https://unpkg.com/flickity@2/dist/flickity.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css"
-        integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-
-    <script src="script.js"></script>
-    <script src="https://code.jquery.com/jquery-3.3.1.js"></script>
+    <!-- Background first: starfield and hero placeholder paint before anything is downloaded. -->
+    <script>document.documentElement.classList.add('js')</script>
+    <style>
+        html{background:radial-gradient(ellipse 90% 60% at 50% -10%,#16204a 0%,rgba(5,6,13,0) 70%) fixed,#05060d;color:#f4f1e8;color-scheme:dark}
+        body::before,body::after{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none}
+        body::before{opacity:.7;background-image:radial-gradient(1px 1px at 23px 41px,#fff,transparent),radial-gradient(1px 1px at 97px 13px,#fff,transparent),radial-gradient(1.4px 1.4px at 151px 103px,#fff,transparent),radial-gradient(1px 1px at 61px 139px,#cfd8ff,transparent),radial-gradient(1px 1px at 197px 67px,#fff,transparent),radial-gradient(1.2px 1.2px at 131px 187px,#ffe9c4,transparent);background-size:211px 211px,173px 173px,263px 263px,229px 229px,307px 307px,353px 353px}
+        body::after{background-image:radial-gradient(1.6px 1.6px at 41px 83px,#fff,transparent),radial-gradient(1.3px 1.3px at 167px 29px,#fff,transparent),radial-gradient(1.8px 1.8px at 113px 211px,#dfe6ff,transparent);background-size:281px 281px,331px 331px,419px 419px;animation:twinkle 4.5s ease-in-out infinite alternate}
+        @keyframes twinkle{from{opacity:.15}to{opacity:1}}
+        .hero-media::before{content:"";position:absolute;inset:-40px;background:inherit;filter:blur(20px)}
+        .js .hero-img{opacity:0;transition:opacity .9s ease}
+        .js .hero-img.is-loaded{opacity:1}
+    </style>
+    <link rel="preload" as="image" href="assets/img/hero-backdrop-1440.webp" imagesrcset="assets/img/hero-backdrop-960.webp 960w, assets/img/hero-backdrop-1440.webp 1440w, assets/img/hero-backdrop-2000.webp 2000w" imagesizes="100vw" fetchpriority="high">
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/poppins-latin-400-normal.woff2" crossorigin>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/home.css">
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/home.js"></script>
+    <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <div>
-        <nav>
+    <nav class="site-nav" aria-label="Main">
+        <a class="site-nav__logo" href="https://github.com/iABn0rma1/The.Pensieve-Project" target="_blank" rel="noopener noreferrer" aria-label="The Pensieve Project on GitHub">Gi</a>
+        <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span></span><span class="visually-hidden">Menu</span></button>
+        <ul class="site-nav__links" id="nav-links">
+            <li><a href="index.html">Platform 9¾</a></li>
+            <li><a href="library.html">The Restricted Section</a></li>
+            <li><a href="alumni.html">Order of Merlin</a></li>
+            <li><a href="owls.html">Send an Owl</a></li>
+        </ul>
+    </nav>
 
-            <div class="logo">
-                <a href="https://github.com/iABn0rma1/The.Pensieve-Project" target="_blank" rel="noopener noreferrer">
-                    Gi
-                </a>
+    <header class="hero" aria-label="Hogwarts">
+        <div class="hero__layers" aria-hidden="true">
+            <div class="hero-media hero__layer" data-depth="0.7" data-lqip="hero-backdrop" style="background-image:url(data:image/webp;base64,UklGRrAAAABXRUJQVlA4WAoAAAAQAAAAHwAAEQAAQUxQSBIAAAABD9D/iAgIZJOj578AIvof6AFWUDggeAAAAJAEAJ0BKiAAEgA+5V6lTaklI6IwDAEgHIlnALbIGPRBZiPy6VanXQ+0BTPXQAD+7NWmAMUqsVH1OH68qJm82hRMUSsjpe58ibtdp/Rn7XD5MgnFsO9w5Jff+xCwwqozE4I5gcLNHi72esMMcHzxCFN+RIhOSFkAAA==)">
+                <img class="hero-img" src="assets/img/hero-backdrop-1440.webp"
+                    srcset="assets/img/hero-backdrop-960.webp 960w, assets/img/hero-backdrop-1440.webp 1440w, assets/img/hero-backdrop-2000.webp 2000w"
+                    sizes="100vw" alt="" fetchpriority="high" decoding="async" onload="this.classList.add('is-loaded')">
             </div>
+            <img class="hero__layer hero-img" data-depth="0.55" src="assets/img/hero-bushes-r-1440.webp"
+                srcset="assets/img/hero-bushes-r-960.webp 960w, assets/img/hero-bushes-r-1440.webp 1440w, assets/img/hero-bushes-r-2000.webp 2000w"
+                sizes="100vw" alt="" decoding="async" onload="this.classList.add('is-loaded')">
+            <img class="hero__layer hero-img" data-depth="0.42" src="assets/img/hero-bushes-l-1440.webp"
+                srcset="assets/img/hero-bushes-l-960.webp 960w, assets/img/hero-bushes-l-1440.webp 1440w, assets/img/hero-bushes-l-2000.webp 2000w"
+                sizes="100vw" alt="" decoding="async" onload="this.classList.add('is-loaded')">
+            <img class="hero__layer hero-img" data-depth="0.28" src="assets/img/hero-bushes-r-1440.webp"
+                srcset="assets/img/hero-bushes-r-960.webp 960w, assets/img/hero-bushes-r-1440.webp 1440w, assets/img/hero-bushes-r-2000.webp 2000w"
+                sizes="100vw" alt="" decoding="async" onload="this.classList.add('is-loaded')">
+            <img class="hero__layer hero-img" data-depth="0.15" src="assets/img/hero-bushes-l-1440.webp"
+                srcset="assets/img/hero-bushes-l-960.webp 960w, assets/img/hero-bushes-l-1440.webp 1440w, assets/img/hero-bushes-l-2000.webp 2000w"
+                sizes="100vw" alt="" decoding="async" onload="this.classList.add('is-loaded')">
+            <img class="hero__layer hero-img hero__wizard" data-depth="0" src="assets/img/hero-wizard-1440.webp"
+                srcset="assets/img/hero-wizard-960.webp 960w, assets/img/hero-wizard-1440.webp 1440w, assets/img/hero-wizard-2000.webp 2000w"
+                sizes="100vw" alt="" decoding="async" onload="this.classList.add('is-loaded')">
+        </div>
+        <div class="scroll-cue" aria-hidden="true"></div>
+    </header>
 
-            <div class="menu">
-                <ul>
-                    <li><a href="index.html">Platform 9¾</a></li>
-                    <li><a href="library.html">The Restricted Section</a></li>
-                    <li><a href="alumni.html">Order of Merlin</a></li>
-                    <li><a href="owls.html">Send an Owl</a></li>
-                </ul>
-            </div>
-
-        </nav>
-    </div>
-
-    <main class="wrapper">
-
-
-        <div class="wrapper">
-            <div class="parallax__group hero-container">
-                <div class="parallax__layer hogwarts"></div>
-                <div class="parallax__layer bushes"></div>
-                <div class="parallax__layer cliffsMoher"></div>
-                <div class="parallax__layer bushesF"></div>
-                <div class="parallax__layer cliffsMoherF"></div>
-                <div class="parallax__layer wiz"></div>
-                <div class="parallax__layer hero-text">
-                </div>
-            </div>
-            <div class="parallax__group info-container">
-                <video controls>
-                    <source src="assets/vids/WandsReady.mp4" type="video/mp4" preload="metadata">
+    <main id="main" class="welcome">
+        <div class="welcome__inner">
+            <div class="welcome__video" data-reveal>
+                <video controls preload="none" playsinline data-poster="assets/img/wands-ready-poster.webp" aria-label="Wands ready: a scene from Hogwarts">
+                    <source src="assets/video/wands-ready.mp4" type="video/mp4">
                 </video>
-                <div class="text-container">
-                    <h2>Nitwit! Blubber! Oddment! Tweak! Thank you.</h2>
-                    <p>
-                        Dumbledore's words aren't just a random joke,
-                        he's playfully insulting and humbling each of the four houses.
-                        <br>
-                        By subtly insulting the houses, he is promoting being humble and aware of one's weak spots.
-                        Another of his cryptic bits of advice
-                    </p>
-                    <a href="owls.html" class="btn">Owl Your Application Today!</a>
-                </div>
+            </div>
+            <div class="welcome__text">
+                <h2 data-reveal>Nitwit! Blubber! Oddment! Tweak! Thank you.</h2>
+                <p data-reveal style="--i:1">
+                    Dumbledore's words aren't just a random joke, he's playfully insulting and humbling each of the four houses.
+                    By subtly insulting the houses, he is promoting being humble and aware of one's weak spots.
+                    Another of his cryptic bits of advice.
+                </p>
+                <div data-reveal style="--i:2"><a href="owls.html" class="btn">Owl Your Application Today! <span aria-hidden="true">→</span></a></div>
             </div>
         </div>
     </main>
 
-    <script src="script.js"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
-    <script src="https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js"></script>
-
+    <footer class="site-footer">
+        The Pensieve Project · <a href="https://github.com/iABn0rma1/The.Pensieve-Project" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </footer>
 </body>
 
 </html>

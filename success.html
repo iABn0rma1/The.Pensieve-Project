@@ -3,21 +3,47 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>iABnormal</title>
-    <link rel="manifest" href="favicon_io/site.webmanifest">
-    <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon_io/favicon-16x16.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Playfair+Display|Poppins" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Poppins" rel="stylesheet">
-    <link rel="stylesheet" href="sStyle.css">
+    <title>Owl Sent · The Pensieve</title>
+    <meta name="theme-color" content="#05060d">
+    <meta name="robots" content="noindex">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="assets/favicon/site.webmanifest">
+
+    <script>document.documentElement.classList.add('js')</script>
+    <style>
+        html{background:radial-gradient(ellipse 90% 60% at 50% -10%,#16204a 0%,rgba(5,6,13,0) 70%) fixed,#05060d;color:#f4f1e8;color-scheme:dark}
+        body::before,body::after{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none}
+        body::before{opacity:.7;background-image:radial-gradient(1px 1px at 23px 41px,#fff,transparent),radial-gradient(1px 1px at 97px 13px,#fff,transparent),radial-gradient(1.4px 1.4px at 151px 103px,#fff,transparent),radial-gradient(1px 1px at 61px 139px,#cfd8ff,transparent),radial-gradient(1px 1px at 197px 67px,#fff,transparent),radial-gradient(1.2px 1.2px at 131px 187px,#ffe9c4,transparent);background-size:211px 211px,173px 173px,263px 263px,229px 229px,307px 307px,353px 353px}
+        body::after{background-image:radial-gradient(1.6px 1.6px at 41px 83px,#fff,transparent),radial-gradient(1.3px 1.3px at 167px 29px,#fff,transparent),radial-gradient(1.8px 1.8px at 113px 211px,#dfe6ff,transparent);background-size:281px 281px,331px 331px,419px 419px;animation:twinkle 4.5s ease-in-out infinite alternate}
+        @keyframes twinkle{from{opacity:.15}to{opacity:1}}
+    </style>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/success.css">
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/success.js"></script>
 </head>
 
 <body>
+    <nav class="site-nav" aria-label="Main">
+        <a class="site-nav__logo" href="https://github.com/iABn0rma1/The.Pensieve-Project" target="_blank" rel="noopener noreferrer" aria-label="The Pensieve Project on GitHub">Gi</a>
+        <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span></span><span class="visually-hidden">Menu</span></button>
+        <ul class="site-nav__links" id="nav-links">
+            <li><a href="index.html">Platform 9¾</a></li>
+            <li><a href="library.html">The Restricted Section</a></li>
+            <li><a href="alumni.html">Order of Merlin</a></li>
+            <li><a href="owls.html">Send an Owl</a></li>
+        </ul>
+    </nav>
+
+    <header class="ticket-intro">
+        <h1>Your owl is on its way</h1>
+        <p>Here is your ticket. Don't miss the train.</p>
+    </header>
+
     <div class="main-content">
         <div class="ticket">
             <div class="ticket__main">
@@ -112,49 +138,11 @@
     </div>
 
     <div class="time-turner">
-        <a href="owls.html" class="tempus-revertitur-btn">
-            <div class="left">
-                <i class="fas fa-arrow-left"></i>
-            </div>
-            <div class="right">
-                <span>Tempus Revertitur</span>
-            </div>
+        <a href="owls.html" class="tempus-revertitur-btn" title="Go back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+            <span>Tempus Revertitur</span>
         </a>
-        <span class="hover-text">Go Back</span>
     </div>
-
-    <script>
-        const today = new Date();
-        let day = today.getDate();
-        let month = today.getMonth(); // Month is 0-indexed (0 = Jan, 11 = Dec)
-        let year = today.getFullYear();
-
-        const daysInMonth = (month, year) => {
-            return new Date(year, month + 1, 0).getDate(); // 0th day of the next month gives the last day of the current month
-        };
-
-        let daysToAdd = 7;
-        day += daysToAdd;
-
-        // Handle overflow to the next month(s)
-        while (day > daysInMonth(month, year)) {
-            day -= daysInMonth(month, year); // Subtract days of the current month
-            month += 1;
-
-            // If month exceeds December (11), move to January (0) of the next year
-            if (month > 11) {
-                month = 0;
-                year += 1;
-            }
-        }
-        const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-        const formattedDate = `${day} ${monthNames[month]} ${year}`;
-
-        const dateElements = document.querySelectorAll('.current-date');
-        dateElements.forEach(element => {
-            element.textContent = formattedDate;
-        });
-    </script>
 </body>
 
 </html>

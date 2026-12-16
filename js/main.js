@@ -1,0 +1,87 @@
+// Shared behaviour for every page. Loaded as a module, so it runs after
+// the HTML is parsed and never blocks the first paint.
+
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Navigation ---------- */
+const nav = document.querySelector('.site-nav');
+if (nav) {
+  const toggle = nav.querySelector('.site-nav__toggle');
+  toggle?.addEventListener('click', () => {
+    const open = nav.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  nav.addEventListener('click', (e) => {
+    if (e.target.closest('.site-nav__links a')) nav.classList.remove('is-open');
+  });
+
+  // Mark the current page.
+  const here = location.pathname.split('/').pop() || 'index.html';
+  nav.querySelectorAll('.site-nav__links a').forEach((a) => {
+    if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page');
+  });
+
+  // Solid nav once the page is scrolled. A sentinel avoids a scroll listener.
+  const sentinel = document.createElement('div');
+  sentinel.style.cssText = 'position:absolute;top:0;height:40px;width:1px;pointer-events:none';
+  document.body.prepend(sentinel);
+  new IntersectionObserver(([entry]) => nav.classList.toggle('is-scrolled', !entry.isIntersecting)).observe(sentinel);
+}
+
+/* ---------- Images fade in as they arrive ---------- */
+function markLoaded(img) {
+  if (img.complete && img.naturalWidth) img.classList.add('is-loaded');
+  else {
+    img.addEventListener('load', () => img.classList.add('is-loaded'), { once: true });
+    img.addEventListener('error', () => img.classList.add('is-loaded'), { once: true });
+  }
+}
+document.querySelectorAll('img.fade-img').forEach(markLoaded);
+
+/* ---------- Video posters load only when the video is near the viewport ---------- */
+const posterVideos = document.querySelectorAll('video[data-poster]');
+if (posterVideos.length) {
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.poster = entry.target.dataset.poster;
+      io.unobserve(entry.target);
+    }
+  }, { rootMargin: '400px 0px' });
+  posterVideos.forEach((v) => io.observe(v));
+}
+
+/* ---------- Reveal on scroll ---------- */
+const revealables = document.querySelectorAll('[data-reveal]');
+if (reduceMotion || !('IntersectionObserver' in window)) {
+  revealables.forEach((el) => el.classList.add('is-visible'));
+} else {
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    }
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  revealables.forEach((el) => io.observe(el));
+}
+
+/* ---------- Prefetch the next page ----------
+   Chromium uses the speculation rules in each page's <head>. Other browsers
+   get a plain prefetch when the pointer rests on a link. */
+if (!HTMLScriptElement.supports?.('speculationrules')) {
+  const done = new Set();
+  const prefetch = (href) => {
+    if (done.has(href)) return;
+    done.add(href);
+    const link = document.createElement('link');
+    link.rel = 'prefetch';
+    link.href = href;
+    document.head.append(link);
+  };
+  document.addEventListener('pointerover', (e) => {
+    const a = e.target.closest?.('a[href$=".html"]');
+    if (a && a.origin === location.origin) prefetch(a.href);
+  }, { passive: true });
+}

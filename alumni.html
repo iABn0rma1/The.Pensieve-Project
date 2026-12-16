@@ -3,267 +3,207 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>The Pensieve</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="keywords"
-        content="j k rowling, wizarding world, harry potter, fantastic beasts, hogwarts, hogwarts legacy">
-    <meta name="description"
-        content="The Pensieve Project is designed to immerse you in the magical world of Hogwarts.">
+    <title>Order of Merlin · The Pensieve</title>
+    <meta name="theme-color" content="#05060d">
+    <meta name="description" content="The hall of fame: the top performers of each Hogwarts house.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Order of Merlin · The Pensieve Project">
+    <meta property="og:image" content="https://the-pensieve.netlify.app/assets/img/preview.jpg">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://iabn0rma1.github.io/The.Pensieve-Project/index.html" />
-    <meta property="og:title" content="The Pensive Project" />
-    <meta property="og:description"
-        content="The Pensieve Project is designed to immerse you in the magical world of Hogwarts. Whether you are a lifelong fan or a newcomer to the wizarding world, this project offers a platform to experience the magic, knowledge, and community of Hogwarts." />
-    <meta property="og:image" content="https://the-pensieve.netlify.app/assets/img/preview.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="assets/favicon/site.webmanifest">
 
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://iabn0rma1.github.io/The.Pensieve-Project/index.html" />
-    <meta property="twitter:title" content="The Pensive Project" />
-    <meta property="twitter:description"
-        content="The Pensieve Project is designed to immerse you in the magical world of Hogwarts. Whether you are a lifelong fan or a newcomer to the wizarding world, this project offers a platform to experience the magic, knowledge, and community of Hogwarts." />
-    <meta property="twitter:image" content="https://the-pensieve.netlify.app/assets/img/preview.png" />
-
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_io/favicon_io/favicon-32x32.png">
-    <link rel="icon" type="image/x-icon" href="assets/favicon_io/favicon.ico">
-    <link rel="apple-touch-icon" href="assets/favicon_io/apple-touch-icon.png">
-    <link rel="manifest" href="assets/favicon_io/site.webmanifest">
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://use.typekit.net/vaz6hxo.css">
-    <link rel="stylesheet" href="https://unpkg.com/flickity@2/dist/flickity.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css"
-        integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-
-    <script src="https://code.jquery.com/jquery-3.3.1.js"></script>
-    <script src="script.js"></script>
+    <script>document.documentElement.classList.add('js')</script>
+    <style>
+        html{background:radial-gradient(ellipse 90% 60% at 50% -10%,#16204a 0%,rgba(5,6,13,0) 70%) fixed,#05060d;color:#f4f1e8;color-scheme:dark}
+        body::before,body::after{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none}
+        body::before{opacity:.7;background-image:radial-gradient(1px 1px at 23px 41px,#fff,transparent),radial-gradient(1px 1px at 97px 13px,#fff,transparent),radial-gradient(1.4px 1.4px at 151px 103px,#fff,transparent),radial-gradient(1px 1px at 61px 139px,#cfd8ff,transparent),radial-gradient(1px 1px at 197px 67px,#fff,transparent),radial-gradient(1.2px 1.2px at 131px 187px,#ffe9c4,transparent);background-size:211px 211px,173px 173px,263px 263px,229px 229px,307px 307px,353px 353px}
+        body::after{background-image:radial-gradient(1.6px 1.6px at 41px 83px,#fff,transparent),radial-gradient(1.3px 1.3px at 167px 29px,#fff,transparent),radial-gradient(1.8px 1.8px at 113px 211px,#dfe6ff,transparent);background-size:281px 281px,331px 331px,419px 419px;animation:twinkle 4.5s ease-in-out infinite alternate}
+        @keyframes twinkle{from{opacity:.15}to{opacity:1}}
+        .page-hero{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
+        .hero-media{position:absolute;inset:0;z-index:-2;background:center/cover no-repeat}
+        .hero-media::before{content:"";position:absolute;inset:-40px;background:inherit;filter:blur(20px)}
+        .hero-media>img{position:absolute;inset:0;z-index:1;width:100%;height:100%;max-width:none;object-fit:cover}
+        .js .hero-img{opacity:0;transition:opacity .9s ease}
+        .js .hero-img.is-loaded{opacity:1}
+    </style>
+    <link rel="preload" as="image" href="assets/img/bg-alumni-1440.webp" imagesrcset="assets/img/bg-alumni-960.webp 960w, assets/img/bg-alumni-1440.webp 1440w, assets/img/bg-alumni-2000.webp 2000w" imagesizes="100vw" fetchpriority="high">
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/poppins-latin-400-normal.woff2" crossorigin>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/alumni.css">
+    <script type="module" src="js/main.js"></script>
+    <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <div>
-        <header class="character-header">
-            <nav>
+    <nav class="site-nav" aria-label="Main">
+        <a class="site-nav__logo" href="https://github.com/iABn0rma1/The.Pensieve-Project" target="_blank" rel="noopener noreferrer" aria-label="The Pensieve Project on GitHub">Gi</a>
+        <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span></span><span class="visually-hidden">Menu</span></button>
+        <ul class="site-nav__links" id="nav-links">
+            <li><a href="index.html">Platform 9¾</a></li>
+            <li><a href="library.html">The Restricted Section</a></li>
+            <li><a href="alumni.html">Order of Merlin</a></li>
+            <li><a href="owls.html">Send an Owl</a></li>
+        </ul>
+    </nav>
 
-                <div class="menu-icon">
-                    <i class=" fa fa-bars fa-2x"></i>
-                </div>
+    <header class="page-hero alumni-hero">
+        <div class="hero-media" data-lqip="bg-alumni" style="background-image:url(data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAADwBQCdASogABYAPu1kq0+ppSOiMBgIATAdiWIAtRtofgAVr2k59elFcasVnPnZ5UGozA8YZ/kYAAD+5tCNl7LMxBKNVW7gB8P3XQ/QMefpXX7IGQ2i+QXfZpwBOhzUTYDNuc5ze4FtmDx8F8SCU2HHjBb8YI3I9PPLTJZcI7cNSCvC3r6Z7w8SqT2LQmYJN3sWmKHprGWfR4XWIfPVlvMVxLFrQQ9WpxvLnXJ8AAA=)">
+            <img class="hero-img" src="assets/img/bg-alumni-1440.webp"
+                srcset="assets/img/bg-alumni-960.webp 960w, assets/img/bg-alumni-1440.webp 1440w, assets/img/bg-alumni-2000.webp 2000w"
+                sizes="100vw" alt="" fetchpriority="high" decoding="async" onload="this.classList.add('is-loaded')">
+        </div>
+        <h1 class="alumni-hero__title">Order of Merlin</h1>
+        <div class="scroll-cue" aria-hidden="true"></div>
+    </header>
 
-                <div class="logo">
-                    <a href="https://github.com/iABn0rma1/The.Pensieve-Project" target="_blank"
-                        rel="noopener noreferrer">
-                        Gi
-                    </a>
-                </div>
+    <main id="main">
+        <section class="section" aria-labelledby="h-houses">
+            <h2 class="section-title" id="h-houses" data-reveal>Hogwarts Houses</h2>
+            <img class="houses-banner fade-img" data-reveal src="assets/img/houses-1280.webp" srcset="assets/img/houses-800.webp 800w, assets/img/houses-1280.webp 1280w" sizes="(max-width: 1320px) 94vw, 1240px" width="1280" height="370" alt="The crests of Gryffindor, Hufflepuff, Ravenclaw and Slytherin" loading="lazy" decoding="async">
+        </section>
 
-                <div class="menu">
-                    <ul>
-                        <li><a href="index.html">Platform 9¾</a></li>
-                        <li><a href="library.html">The Restricted Section</a></li>
-                        <li><a href="alumni.html">Order of Merlin</a></li>
-                        <li><a href="owls.html">Send an Owl</a></li>
-                    </ul>
-                </div>
+        <!-- houses:start -->
 
-            </nav>
-        </header>
-    </div>
-
-    <div class="houses-container">
-        <hr class="solid">
-        <h1>Hogwarts Houses</h1>
-        <hr class="solid">
-        <img src="assets/img/Houses.png" alt="houses" />
-    </div>
-
-    <div class="houses-container">
-        <hr class="solid">
-        <h1>Gryffindor</h1>
-        <hr class="solid">
-    </div>
-
-    <div class="house-section">
-
-        <a href="#" alt="Mythrill" target="_blank" target="_blank" rel="noopener noreferrer">
-            <div class="character-card">
-                <div class="card-wrapper">
-                    <img src="assets/img/Harry-Potter-cover.jpg" alt="Harry-Potter-cover" class="cover-image" />
-                </div>
-                <img src="assets/img/Harry-Potter-character.png" alt="Harry-Potter-character" class="character" />
+        <section class="section house" style="--accent:#c9302c" aria-labelledby="h-gryffindor">
+            <h2 class="section-title" id="h-gryffindor" data-reveal>Gryffindor</h2>
+            <p class="house-motto" data-reveal>Where dwell the brave at heart</p>
+            <div class="char-grid">
+                <a class="char-card" href="characters/harry.html" data-reveal style="--i:0">
+                    <div class="char-card__cover">
+                        <img class="fade-img" src="assets/img/cover-harry-320.webp" srcset="assets/img/cover-harry-320.webp 320w, assets/img/cover-harry-500.webp 500w" sizes="240px" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <img class="char-card__figure" src="assets/img/char-harry-320.webp" srcset="assets/img/char-harry-320.webp 320w, assets/img/char-harry-500.webp 500w" sizes="240px" alt="" loading="lazy" decoding="async">
+                    <h3 class="char-card__name">Harry Potter</h3>
+                </a>
+                <a class="char-card" href="characters/hermione.html" data-reveal style="--i:1">
+                    <div class="char-card__cover">
+                        <img class="fade-img" src="assets/img/cover-hermione-320.webp" srcset="assets/img/cover-hermione-320.webp 320w, assets/img/cover-hermione-500.webp 500w" sizes="240px" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <img class="char-card__figure" src="assets/img/char-hermione-320.webp" srcset="assets/img/char-hermione-320.webp 320w, assets/img/char-hermione-500.webp 500w" sizes="240px" alt="" loading="lazy" decoding="async">
+                    <h3 class="char-card__name">Hermione Granger</h3>
+                </a>
+                <a class="char-card" href="characters/ron.html" data-reveal style="--i:2">
+                    <div class="char-card__cover">
+                        <img class="fade-img" src="assets/img/cover-ron-320.webp" srcset="assets/img/cover-ron-320.webp 320w, assets/img/cover-ron-500.webp 500w" sizes="240px" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <img class="char-card__figure" src="assets/img/char-ron-320.webp" srcset="assets/img/char-ron-320.webp 320w, assets/img/char-ron-500.webp 500w" sizes="240px" alt="" loading="lazy" decoding="async">
+                    <h3 class="char-card__name">Ron Weasley</h3>
+                </a>
+                <a class="char-card" href="characters/neville.html" data-reveal style="--i:3">
+                    <div class="char-card__cover">
+                        <img class="fade-img" src="assets/img/cover-neville-320.webp" srcset="assets/img/cover-neville-320.webp 320w, assets/img/cover-neville-500.webp 500w" sizes="240px" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <img class="char-card__figure" src="assets/img/char-neville-320.webp" srcset="assets/img/char-neville-320.webp 320w, assets/img/char-neville-500.webp 500w" sizes="240px" alt="" loading="lazy" decoding="async">
+                    <h3 class="char-card__name">Neville Longbottom</h3>
+                </a>
             </div>
-        </a>
+        </section>
 
-        <a href="#" alt="Mythrill" target="_blank" target="_blank" rel="noopener noreferrer">
-            <div class="character-card">
-                <div class="card-wrapper">
-                    <img src="assets/img/Hermione-Granger-cover.jpg" class="cover-image" alt="Heromine" />
-                </div>
-                <img src="assets/img/Hermione-Granger-character.png" class="character" alt="Heromine png" />
+        <section class="section house" style="--accent:#2f8f5b" aria-labelledby="h-slytherin">
+            <h2 class="section-title" id="h-slytherin" data-reveal>Slytherin</h2>
+            <p class="house-motto" data-reveal>Those cunning folk use any means to achieve their ends</p>
+            <div class="char-grid">
+                <a class="char-card char-card--flat" href="characters/draco.html" data-reveal style="--i:0">
+                    <div class="char-card__cover">
+                        <img class="fade-img" src="assets/img/portrait-draco-480.webp" srcset="assets/img/portrait-draco-480.webp 480w, assets/img/portrait-draco-900.webp 900w" sizes="240px" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="char-card__name">Draco Malfoy</h3>
+                </a>
+                <a class="char-card char-card--flat" href="characters/snape.html" data-reveal style="--i:1">
+                    <div class="char-card__cover">
+                        <img class="fade-img" src="assets/img/portrait-snape-480.webp" srcset="assets/img/portrait-snape-480.webp 480w, assets/img/portrait-snape-900.webp 900w" sizes="240px" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="char-card__name">Severus Snape</h3>
+                </a>
+                <a class="char-card char-card--flat" href="characters/bellatrix.html" data-reveal style="--i:2">
+                    <div class="char-card__cover">
+                        <img class="fade-img" src="assets/img/portrait-bellatrix-480.webp" srcset="assets/img/portrait-bellatrix-480.webp 480w, assets/img/portrait-bellatrix-900.webp 900w" sizes="240px" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="char-card__name">Bellatrix Lestrange</h3>
+                </a>
+                <a class="char-card char-card--flat" href="characters/slughorn.html" data-reveal style="--i:3">
+                    <div class="char-card__cover">
+                        <img class="fade-img" src="assets/img/portrait-slughorn-480.webp" srcset="assets/img/portrait-slughorn-480.webp 480w, assets/img/portrait-slughorn-900.webp 900w" sizes="240px" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="char-card__name">Horace Slughorn</h3>
+                </a>
             </div>
-        </a>
+        </section>
 
-        <a href="#" alt="Mythrill" target="_blank" target="_blank" rel="noopener noreferrer">
-            <div class="character-card">
-                <div class="card-wrapper">
-                    <img src="assets/img/Ron-cover.jpg" class="cover-image" alt="Ron" />
-                </div>
-                <img src="assets/img/Ron-character.png" class="character" alt="Ron png" />
+        <section class="section house" style="--accent:#3a5cbf" aria-labelledby="h-ravenclaw">
+            <h2 class="section-title" id="h-ravenclaw" data-reveal>Ravenclaw</h2>
+            <p class="house-motto" data-reveal>Wit beyond measure is man’s greatest treasure</p>
+            <div class="char-grid">
+                <a class="char-card char-card--flat" href="characters/luna.html" data-reveal style="--i:0">
+                    <div class="char-card__cover">
+                        <img class="fade-img" src="assets/img/portrait-luna-480.webp" srcset="assets/img/portrait-luna-480.webp 480w, assets/img/portrait-luna-900.webp 900w" sizes="240px" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="char-card__name">Luna Lovegood</h3>
+                </a>
+                <a class="char-card char-card--flat" href="characters/cho.html" data-reveal style="--i:1">
+                    <div class="char-card__cover">
+                        <img class="fade-img" src="assets/img/portrait-cho-480.webp" srcset="assets/img/portrait-cho-480.webp 480w, assets/img/portrait-cho-900.webp 900w" sizes="240px" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="char-card__name">Cho Chang</h3>
+                </a>
+                <a class="char-card char-card--flat" href="characters/flitwick.html" data-reveal style="--i:2">
+                    <div class="char-card__cover">
+                        <img class="fade-img" src="assets/img/portrait-flitwick-480.webp" srcset="assets/img/portrait-flitwick-480.webp 480w, assets/img/portrait-flitwick-900.webp 900w" sizes="240px" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="char-card__name">Filius Flitwick</h3>
+                </a>
+                <a class="char-card char-card--flat" href="characters/lockhart.html" data-reveal style="--i:3">
+                    <div class="char-card__cover">
+                        <img class="fade-img" src="assets/img/portrait-lockhart-480.webp" srcset="assets/img/portrait-lockhart-480.webp 480w, assets/img/portrait-lockhart-900.webp 900w" sizes="240px" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="char-card__name">Gilderoy Lockhart</h3>
+                </a>
             </div>
-        </a>
+        </section>
 
-        <a href="#" alt="Mythrill" target="_blank" target="_blank" rel="noopener noreferrer">
-            <div class="character-card">
-                <div class="card-wrapper">
-                    <img src="assets/img/Longbottom-cover.jpg" class="cover-image" alt="character card cover" />
-                </div>
-                <img src="assets/img/Neville-Character.png" class="character" alt="character png" />
+        <section class="section house" style="--accent:#e0b432" aria-labelledby="h-hufflepuff">
+            <h2 class="section-title" id="h-hufflepuff" data-reveal>Hufflepuff</h2>
+            <p class="house-motto" data-reveal>Those patient Hufflepuffs are true and unafraid of toil</p>
+            <div class="char-grid">
+                <a class="char-card char-card--flat" href="characters/cedric.html" data-reveal style="--i:0">
+                    <div class="char-card__cover">
+                        <img class="fade-img" src="assets/img/portrait-cedric-480.webp" srcset="assets/img/portrait-cedric-480.webp 480w, assets/img/portrait-cedric-900.webp 900w" sizes="240px" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="char-card__name">Cedric Diggory</h3>
+                </a>
+                <a class="char-card char-card--flat" href="characters/newt.html" data-reveal style="--i:1">
+                    <div class="char-card__cover">
+                        <img class="fade-img" src="assets/img/portrait-newt-480.webp" srcset="assets/img/portrait-newt-480.webp 480w, assets/img/portrait-newt-900.webp 900w" sizes="240px" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="char-card__name">Newt Scamander</h3>
+                </a>
+                <a class="char-card char-card--flat" href="characters/tonks.html" data-reveal style="--i:2">
+                    <div class="char-card__cover">
+                        <img class="fade-img" src="assets/img/portrait-tonks-480.webp" srcset="assets/img/portrait-tonks-480.webp 480w, assets/img/portrait-tonks-900.webp 900w" sizes="240px" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="char-card__name">Nymphadora Tonks</h3>
+                </a>
+                <a class="char-card char-card--flat" href="characters/sprout.html" data-reveal style="--i:3">
+                    <div class="char-card__cover">
+                        <img class="fade-img" src="assets/img/portrait-sprout-480.webp" srcset="assets/img/portrait-sprout-480.webp 480w, assets/img/portrait-sprout-900.webp 900w" sizes="240px" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="char-card__name">Pomona Sprout</h3>
+                </a>
             </div>
-        </a>
+        </section>
+        <!-- houses:end -->
+    </main>
 
-    </div>
-
-    <div class="houses-container">
-        <hr class="solid">
-        <h1>Slytherin</h1>
-        <hr class="solid">
-    </div>
-
-    <div class="house-section">
-
-        <a href="#" alt="Mythrill" target="_blank" target="_blank" rel="noopener noreferrer">
-            <div class="character-card">
-                <div class="card-wrapper">
-                    <img src="assets/img/Harry-Potter-cover.jpg" class="cover-image" alt="character card cover" />
-                </div>
-                <img src="assets/img/Harry-Potter-character.png" class="character" alt="character png" />
-            </div>
-        </a>
-
-        <a href="#" alt="Mythrill" target="_blank" target="_blank" rel="noopener noreferrer">
-            <div class="character-card">
-                <div class="card-wrapper">
-                    <img src="assets/img/Hermione-Granger-cover.jpg" class="cover-image" alt="character card cover" />
-                </div>
-                <img src="assets/img/Hermione-Granger-character.png" class="character" alt="character png" />
-            </div>
-        </a>
-
-        <a href="#" alt="Mythrill" target="_blank" target="_blank" rel="noopener noreferrer">
-            <div class="character-card">
-                <div class="card-wrapper">
-                    <img src="assets/img/Ron-cover.jpg" class="cover-image" alt="character cover" />
-                </div>
-                <img src="assets/img/Ron-character.png" class="character" alt="character png" />
-            </div>
-        </a>
-
-        <a href="#" alt="Mythrill" target="_blank" target="_blank" rel="noopener noreferrer">
-            <div class="character-card">
-                <div class="card-wrapper">
-                    <img src="assets/img/Longbottom-cover.jpg" class="cover-image" alt="character cover" />
-                </div>
-                <img src="assets/img/Neville-Character.png" class="character" alt="character png" />
-            </div>
-        </a>
-
-    </div>
-
-    <div class="houses-container">
-        <hr class="solid">
-        <h1>Ravenclaw</h1>
-        <hr class="solid">
-    </div>
-
-    <div class="house-section">
-
-        <a href="#" alt="Mythrill" target="_blank" target="_blank" rel="noopener noreferrer">
-            <div class="character-card">
-                <div class="card-wrapper">
-                    <img src="assets/img/Harry-Potter-cover.jpg" class="cover-image" alt="character cover" />
-                </div>
-                <img src="assets/img/Harry-Potter-character.png" class="character" alt="character png" />
-            </div>
-        </a>
-
-        <a href="#" alt="Mythrill" target="_blank" target="_blank" rel="noopener noreferrer">
-            <div class="character-card">
-                <div class="card-wrapper">
-                    <img src="assets/img/Hermione-Granger-cover.jpg" class="cover-image" alt="character cover" />
-                </div>
-                <img src="assets/img/Hermione-Granger-character.png" class="character" alt="character png" />
-            </div>
-        </a>
-
-        <a href="#" alt="Mythrill" target="_blank" target="_blank" rel="noopener noreferrer">
-            <div class="character-card">
-                <div class="card-wrapper">
-                    <img src="assets/img/Ron-cover.jpg" class="cover-image" alt="character cover" />
-                </div>
-                <img src="assets/img/Ron-character.png" class="character" alt="character png" />
-            </div>
-        </a>
-
-        <a href="#" alt="Mythrill" target="_blank" target="_blank" rel="noopener noreferrer">
-            <div class="character-card">
-                <div class="card-wrapper">
-                    <img src="assets/img/Longbottom-cover.jpg" class="cover-image" alt="character cover" />
-                </div>
-                <img src="assets/img/Neville-Character.png" class="character" alt="character png" />
-            </div>
-        </a>
-
-    </div>
-
-
-    <div class="houses-container">
-        <hr class="solid">
-        <h1>Hufflepuff</h1>
-        <hr class="solid">
-    </div>
-
-    <div class="house-section">
-
-        <a href="#" alt="Mythrill" target="_blank" rel="noopener noreferrer">
-            <div class="character-card">
-                <div class="card-wrapper">
-                    <img src="assets/img/Harry-Potter-cover.jpg" class="cover-image" alt="character cover" />
-                </div>
-                <img src="assets/img/Harry-Potter-character.png" class="character" alt="character png" />
-            </div>
-        </a>
-
-        <a href="#" alt="Mythrill" target="_blank" rel="noopener noreferrer">
-            <div class="character-card">
-                <div class="card-wrapper">
-                    <img src="assets/img/Hermione-Granger-cover.jpg" class="cover-image" alt="character cover" />
-                </div>
-                <img src="assets/img/Hermione-Granger-character.png" class="character" alt="character png" />
-            </div>
-        </a>
-
-        <a href="#" alt="Mythrill" target="_blank" rel="noopener noreferrer">
-            <div class="character-card">
-                <div class="card-wrapper">
-                    <img src="assets/img/Ron-cover.jpg" class="cover-image" alt="character cover" />
-                </div>
-                <img src="assets/img/Ron-character.png" class="character" alt="character png" />
-            </div>
-        </a>
-
-        <a href="#" alt="Mythrill" target="_blank" rel="noopener noreferrer">
-            <div class="character-card">
-                <div class="card-wrapper">
-                    <img src="assets/img/Longbottom-cover.jpg" class="cover-image" alt="character cover" />
-                </div>
-                <img src="assets/img/Neville-Character.png" class="character" alt="character png" />
-            </div>
-        </a>
-
-    </div>
-
-    <script src="script.js"></script>
-
+    <footer class="site-footer">
+        The Pensieve Project · <a href="https://github.com/iABn0rma1/The.Pensieve-Project" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </footer>
 </body>
 
 </html>
