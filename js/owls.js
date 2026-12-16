@@ -22,8 +22,8 @@ if (form) {
   const grow = () => { area.style.height = 'auto'; area.style.height = `${area.scrollHeight}px`; };
   area?.addEventListener('input', grow);
 
-  // Send the letter to Formspree in the background so visitors land on our own
-  // success page. Without JavaScript the form still posts to Formspree directly.
+  // Send the letter to Web3Forms in the background so visitors land on our own
+  // success page. Without JavaScript the form still posts to Web3Forms directly.
   const status = form.querySelector('.letter__status');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -31,8 +31,8 @@ if (form) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (form.classList.contains('is-sending')) return;
-    if (form.action.includes('YOUR_FORM_ID')) {
-      status.textContent = 'The owlery is not set up yet: add your Formspree form ID to owls.html.';
+    if (form.elements.access_key?.value === 'YOUR_ACCESS_KEY') {
+      status.textContent = 'The owlery is not set up yet: add your Web3Forms access key to owls.html.';
       return;
     }
     status.textContent = '';
@@ -42,7 +42,8 @@ if (form) {
         fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }),
         wait(still.matches ? 0 : 650),
       ]);
-      if (!res.ok) throw new Error(res.status);
+      const reply = await res.json().catch(() => ({}));
+      if (!res.ok || !reply.success) throw new Error(reply.message || res.status);
       location.href = 'success.html';
     } catch {
       form.classList.remove('is-sending');

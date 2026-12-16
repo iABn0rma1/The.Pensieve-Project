@@ -68,7 +68,7 @@ function head({ title, description, bg, bgWidths, css, js, preloadImg }) {
 const nav = `    <a class="skip-link" href="#main">Skip to content</a>
 
     <nav class="site-nav" aria-label="Main">
-        <a class="site-nav__logo" href="https://github.com/iABn0rma1/The.Pensieve-Project" target="_blank" rel="noopener noreferrer" aria-label="The Pensieve Project on GitHub">Gi</a>
+        <a class="site-nav__logo" href="../index.html" aria-label="The Pensieve Project: home">Gi</a>
         <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span></span><span class="visually-hidden">Menu</span></button>
         <ul class="site-nav__links" id="nav-links">
             <li><a href="../index.html">Platform 9¾</a></li>
@@ -88,7 +88,7 @@ const stageBg = (bg, widths, alt = '') => `    <div class="stage-bg" aria-hidden
 `;
 
 const footer = `    <footer class="site-footer">
-        The Pensieve Project · <a href="https://github.com/iABn0rma1/The.Pensieve-Project" target="_blank" rel="noopener noreferrer">GitHub</a>
+        The Pensieve Project
     </footer>
 </body>
 
