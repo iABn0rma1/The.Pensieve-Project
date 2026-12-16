@@ -19,7 +19,7 @@ const images = [
   ['px-bushes-l.png', 'hero-bushes-l', [960, 1440, 2000], 75],
   ['px-wizF.png', 'hero-wizard', [960, 1440, 2000], 80],
   ['bgL3.png', 'bg-library', [960, 1440, 2000], 72, true],
-  ['bgC.jpeg', 'bg-alumni', [960, 1440, 2000], 72, true],
+  ['bg-alumni.png', 'bg-alumni', [960, 1536], 76, true], // 1536 is the original's full width
   ['bgO.jpg', 'bg-owls', [540], 80, true],
   // Content
   ['logo.png', 'logo', [600, 1000], 85],
@@ -34,17 +34,22 @@ const images = [
   ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => [`HP-m${n}.png`, `movie-hp${n}`, [400, 720], 76, true]),
   ...[1, 2, 3].map((n) => [`FB-m${n}.png`, `movie-fb${n}`, [400, 720], 76, true]),
   ...[1, 2, 3, 4].map((n) => [`HP-g${n}.png`, `game-${n}`, [480, 800], 78]),
-  ['Harry-Potter-cover.jpg', 'cover-harry', [320, 500], 78],
-  ['Hermione-Granger-cover.jpg', 'cover-hermione', [320, 500], 78],
-  ['Ron-cover.jpg', 'cover-ron', [320, 500], 78],
-  ['Longbottom-cover.jpg', 'cover-neville', [320, 500], 78],
   ['Harry-Potter-character.png', 'char-harry', [320, 500], 80],
   ['Hermione-Granger-character.png', 'char-hermione', [320, 500], 80],
   ['Ron-character.png', 'char-ron', [320, 500], 80],
   ['Neville-Character.png', 'char-neville', [320, 500], 80],
   // From the fandom wiki (scripts/fetch-web-images.mjs): character portraits and common rooms.
   ...webImages(),
+  // Order of Merlin card covers for every house, made by scripts/make-covers.mjs.
+  ...coverImages(),
 ];
+
+function coverImages() {
+  const dir = join(RAW, 'covers');
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((f) => f.endsWith('.png'))
+    .map((file) => [`../covers/${file}`, `cover-${file.replace(/\.png$/, '')}`, [320, 500], 78]);
+}
 
 function webImages() {
   const dir = join(RAW, 'web');

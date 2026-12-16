@@ -77,7 +77,7 @@ export const characters = [
       'Proud, sharp-tongued and raised on pure-blood prejudice, Draco was Harry’s rival from the first day at Madam Malkin’s.',
       'In his sixth year Voldemort ordered him to kill Dumbledore. He mended the Vanishing Cabinet that let Death Eaters into Hogwarts, but when the moment came on the Astronomy Tower he lowered his wand.',
     ],
-    card: { cover: 'portrait-draco' },
+    card: { cover: 'cover-draco' },
     magic: { type: 'sparks', colors: ['#c9d6cf', '#2f8f5b', '#9fe0b8', '#ffffff'] },
   },
   {
@@ -89,7 +89,7 @@ export const characters = [
       'A Potions master with a cold manner and a long memory, Snape spent years as Dumbledore’s spy inside Voldemort’s inner circle, all for love of Lily Potter.',
       'He killed Dumbledore at Dumbledore’s own request, and as he died he gave Harry his memories. In the Pensieve, Harry finally saw the truth.',
     ],
-    card: { cover: 'portrait-snape' },
+    card: { cover: 'cover-snape' },
     magic: { type: 'smoke', colors: ['#2b1d3a', '#3c2f4f', '#6b5b95', '#a8a0c0'] },
   },
   {
@@ -101,7 +101,7 @@ export const characters = [
       'The eldest of the Black sisters and Voldemort’s most fanatical follower, Bellatrix was sent to Azkaban for torturing Frank and Alice Longbottom.',
       'She broke out in the mass escape of 1996, killed her cousin Sirius at the Department of Mysteries, and was finally defeated by Molly Weasley at the Battle of Hogwarts.',
     ],
-    card: { cover: 'portrait-bellatrix' },
+    card: { cover: 'cover-bellatrix' },
     magic: { type: 'smoke', colors: ['#5b0f2e', '#8e1b4a', '#2a0a18', '#d23a75'] },
   },
   {
@@ -113,7 +113,7 @@ export const characters = [
       'A genial Potions master who loved crystallised pineapple and well-connected students, Slughorn gathered the most promising of them into his Slug Club.',
       'Decades earlier he had told a young Tom Riddle about Horcruxes, and he hid the memory in shame until Harry, lucky on Felix Felicis, persuaded him to give it up.',
     ],
-    card: { cover: 'portrait-slughorn' },
+    card: { cover: 'cover-slughorn' },
     magic: { type: 'bubbles', colors: ['#ffd700', '#ffe066', '#c9a227', '#fff7cc'] },
   },
 
@@ -127,7 +127,7 @@ export const characters = [
       'Dreamy, kind and utterly unbothered by what others think, Luna wears radish earrings and believes in Crumple-Horned Snorkacks.',
       'Because she had seen her mother die, she could see the Thestrals. She flew one to the Ministry with Harry, fought at the Department of Mysteries, and stood with Dumbledore’s Army to the end.',
     ],
-    card: { cover: 'portrait-luna' },
+    card: { cover: 'cover-luna' },
     magic: { type: 'bubbles', colors: ['#ffb3de', '#b5e8ff', '#fff4a3', '#c7b8ff', '#b8ffcf'] },
   },
   {
@@ -138,7 +138,7 @@ export const characters = [
       'A gifted Seeker for Ravenclaw, Cho went to the Yule Ball with Cedric Diggory and grieved deeply after his death in the Triwizard Tournament.',
       'She joined Dumbledore’s Army in Harry’s fifth year, learned to conjure a swan Patronus, and came back to fight at the Battle of Hogwarts.',
     ],
-    card: { cover: 'portrait-cho' },
+    card: { cover: 'cover-cho' },
     magic: { type: 'stars', colors: ['#9ec5ff', '#e3ecff', '#5f8de8', '#ffffff'] },
   },
   {
@@ -150,7 +150,7 @@ export const characters = [
       'Tiny, cheerful and a former duelling champion, Professor Flitwick taught every Hogwarts student their first Levitation Charm, standing on a pile of books to see over his desk.',
       'When Voldemort attacked the castle, he helped raise the protective enchantments around Hogwarts and duelled Death Eaters in the Great Hall.',
     ],
-    card: { cover: 'portrait-flitwick' },
+    card: { cover: 'cover-flitwick' },
     magic: { type: 'stars', colors: ['#946b2d', '#d4a857', '#3a5cbf', '#cfd8ff'] },
   },
   {
@@ -162,7 +162,7 @@ export const characters = [
       'Best-selling author and owner of a dazzling smile, Lockhart built his fame on other wizards’ deeds, wiping their memories so he could claim the credit.',
       'In the Chamber of Secrets he tried to Obliviate Harry and Ron with Ron’s broken wand. The charm backfired, and he ended up in St Mungo’s, happily signing autographs.',
     ],
-    card: { cover: 'portrait-lockhart' },
+    card: { cover: 'cover-lockhart' },
     magic: { type: 'hearts', colors: ['#c89bff', '#ffd86b', '#ff9ad5', '#ffffff'] },
   },
 
@@ -175,7 +175,7 @@ export const characters = [
       'Handsome, fair and well liked, Cedric was chosen by the Goblet of Fire as the Hogwarts champion in the Triwizard Tournament.',
       'He and Harry chose to take the cup together, and it carried them to the graveyard at Little Hangleton, where Wormtail killed him on Voldemort’s order.',
     ],
-    card: { cover: 'portrait-cedric' },
+    card: { cover: 'cover-cedric' },
     magic: { type: 'sparks', colors: ['#ecb939', '#fff1b3', '#f5d061', '#ffffff'] },
   },
   {
@@ -187,7 +187,7 @@ export const characters = [
       'Expelled from Hogwarts (Dumbledore spoke up for him), Newt devoted his life to studying and protecting magical creatures.',
       'In 1926 he arrived in New York with a suitcase full of them. When a Niffler escaped, he was drawn into the fight against Gellert Grindelwald.',
     ],
-    card: { cover: 'portrait-newt' },
+    card: { cover: 'cover-newt' },
     magic: { type: 'coins', colors: ['#ffd24a', '#f2b705', '#ffe999', '#c78f00'] },
   },
   {
@@ -199,7 +199,7 @@ export const characters = [
       'Clumsy, funny and fearless, Tonks could change her appearance at will, and she usually chose bubble-gum pink hair. Just don’t call her Nymphadora.',
       'She guarded Harry for the Order of the Phoenix, married Remus Lupin, and died fighting at the Battle of Hogwarts, leaving behind their son Teddy.',
     ],
-    card: { cover: 'portrait-tonks' },
+    card: { cover: 'cover-tonks' },
     magic: { type: 'sparks', colors: ['#ff4fa3', '#ff8ac9', '#b84dff', '#6ee7ff'], cycle: true },
   },
   {
@@ -211,7 +211,7 @@ export const characters = [
       'Squat, kindly and usually covered in soil, Professor Sprout taught Herbology in the greenhouses behind the castle.',
       'In Harry’s second year she raised the Mandrakes whose draught revived the students petrified by the Basilisk, and she defended Hogwarts with her plants in the final battle.',
     ],
-    card: { cover: 'portrait-sprout' },
+    card: { cover: 'cover-sprout' },
     magic: { type: 'leaves', colors: ['#6a994e', '#a7c957', '#386641', '#f2e8cf'] },
   },
 ];
