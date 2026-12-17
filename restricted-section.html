@@ -32,12 +32,15 @@
         .js .hero-img.is-loaded{opacity:1}
     </style>
     <link rel="preload" as="image" href="assets/img/bg-library-1440.webp" imagesrcset="assets/img/bg-library-960.webp 960w, assets/img/bg-library-1440.webp 1440w, assets/img/bg-library-2000.webp 2000w" imagesizes="100vw" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/img/logo-1000.webp" imagesrcset="assets/img/logo-600.webp 600w, assets/img/logo-1000.webp 1000w" imagesizes="(max-width: 860px) 85vw, 800px" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/img/book-fb2-320.webp">
+    <link rel="preload" as="image" href="assets/img/page-1-400.webp">
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/poppins-latin-400-normal.woff2" crossorigin>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/library.css">
     <script type="module" src="js/main.js"></script>
     <script type="module" src="js/library.js"></script>
-    <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+    <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}],"prerender":[{"where":{"href_matches":"/*"},"eagerness":"conservative"}]}</script>
 </head>
 
 <body>
@@ -62,14 +65,14 @@
         </div>
         <div class="library-hero__content">
             <h1 class="visually-hidden">The Restricted Section</h1>
-            <img class="library-hero__logo fade-img" src="assets/img/logo-1000.webp" srcset="assets/img/logo-600.webp 600w, assets/img/logo-1000.webp 1000w"
-                sizes="(max-width: 860px) 85vw, 800px" width="1000" height="224" alt="Harry Potter" decoding="async">
+            <img class="library-hero__logo" src="assets/img/logo-1000.webp" srcset="assets/img/logo-600.webp 600w, assets/img/logo-1000.webp 1000w"
+                sizes="(max-width: 860px) 85vw, 800px" width="1000" height="224" alt="Harry Potter" fetchpriority="high">
             <div class="flipbook" aria-hidden="true"
                 data-pages="assets/img/page-1-400.webp,assets/img/book-hp1-320.webp,assets/img/page-2-400.webp,assets/img/book-hp4-320.webp,assets/img/page-3-400.webp,assets/img/book-fb2-320.webp">
-                <div class="flipbook__page flipbook__page--left"></div>
+                <div class="flipbook__page flipbook__page--left" style="background-image:url(assets/img/book-fb2-320.webp)"></div>
                 <div class="flipbook__page flipbook__page--right"></div>
                 <div class="flipbook__leaf">
-                    <div class="flipbook__face flipbook__face--front"></div>
+                    <div class="flipbook__face flipbook__face--front" style="background-image:url(assets/img/page-1-400.webp)"></div>
                     <div class="flipbook__face flipbook__face--back"></div>
                 </div>
             </div>
@@ -84,35 +87,35 @@
             <div class="book-grid">
                 <!-- books:hp:start -->
                 <a class="book-card" href="books/hp1" data-reveal style="--i:0">
-                    <img class="fade-img" src="assets/img/book-hp1-320.webp" srcset="assets/img/book-hp1-320.webp 320w, assets/img/book-hp1-600.webp 600w" sizes="(max-width: 600px) 45vw, 280px" alt="Harry Potter: The Philosopher’s Stone" loading="lazy" decoding="async">
+                    <img class="fade-img" src="assets/img/book-hp1-320.webp" srcset="assets/img/book-hp1-320.webp 320w, assets/img/book-hp1-600.webp 600w" sizes="(max-width: 600px) 44vw, 240px" alt="Harry Potter: The Philosopher’s Stone" loading="lazy" decoding="async">
                     <span class="book-card__text">A young boy discovers his magical heritage and faces the dark wizard who killed his parents.<span class="book-card__spell">✦ Wingardium Leviosa</span></span>
                 </a>
                 <a class="book-card" href="books/hp2" data-reveal style="--i:1">
-                    <img class="fade-img" src="assets/img/book-hp2-320.webp" srcset="assets/img/book-hp2-320.webp 320w, assets/img/book-hp2-600.webp 600w" sizes="(max-width: 600px) 45vw, 280px" alt="Harry Potter: The Chamber of Secrets" loading="lazy" decoding="async">
+                    <img class="fade-img" src="assets/img/book-hp2-320.webp" srcset="assets/img/book-hp2-320.webp 320w, assets/img/book-hp2-600.webp 600w" sizes="(max-width: 600px) 44vw, 240px" alt="Harry Potter: The Chamber of Secrets" loading="lazy" decoding="async">
                     <span class="book-card__text">Harry investigates a mysterious threat lurking beneath Hogwarts and confronts a dark secret from the past.<span class="book-card__spell">✦ Lumos</span></span>
                 </a>
                 <a class="book-card" href="books/hp3" data-reveal style="--i:2">
-                    <img class="fade-img" src="assets/img/book-hp3-320.webp" srcset="assets/img/book-hp3-320.webp 320w, assets/img/book-hp3-600.webp 600w" sizes="(max-width: 600px) 45vw, 280px" alt="Harry Potter: The Prisoner of Azkaban" loading="lazy" decoding="async">
+                    <img class="fade-img" src="assets/img/book-hp3-320.webp" srcset="assets/img/book-hp3-320.webp 320w, assets/img/book-hp3-600.webp 600w" sizes="(max-width: 600px) 44vw, 240px" alt="Harry Potter: The Prisoner of Azkaban" loading="lazy" decoding="async">
                     <span class="book-card__text">A dangerous escapee from Azkaban prison threatens Harry while he learns the truth about his parents’ betrayal.<span class="book-card__spell">✦ Expecto Patronum</span></span>
                 </a>
                 <a class="book-card" href="books/hp4" data-reveal style="--i:3">
-                    <img class="fade-img" src="assets/img/book-hp4-320.webp" srcset="assets/img/book-hp4-320.webp 320w, assets/img/book-hp4-600.webp 600w" sizes="(max-width: 600px) 45vw, 280px" alt="Harry Potter: The Goblet of Fire" loading="lazy" decoding="async">
+                    <img class="fade-img" src="assets/img/book-hp4-320.webp" srcset="assets/img/book-hp4-320.webp 320w, assets/img/book-hp4-600.webp 600w" sizes="(max-width: 600px) 44vw, 240px" alt="Harry Potter: The Goblet of Fire" loading="lazy" decoding="async">
                     <span class="book-card__text">Harry competes in a dangerous tournament and uncovers a plot to bring back Voldemort.<span class="book-card__spell">✦ Accio</span></span>
                 </a>
                 <a class="book-card" href="books/hp5" data-reveal style="--i:0">
-                    <img class="fade-img" src="assets/img/book-hp5-320.webp" srcset="assets/img/book-hp5-320.webp 320w, assets/img/book-hp5-600.webp 600w" sizes="(max-width: 600px) 45vw, 280px" alt="Harry Potter: The Order of the Phoenix" loading="lazy" decoding="async">
+                    <img class="fade-img" src="assets/img/book-hp5-320.webp" srcset="assets/img/book-hp5-320.webp 320w, assets/img/book-hp5-600.webp 600w" sizes="(max-width: 600px) 44vw, 240px" alt="Harry Potter: The Order of the Phoenix" loading="lazy" decoding="async">
                     <span class="book-card__text">Harry trains to fight Voldemort while battling the Ministry of Magic’s denial of the Dark Lord’s return.<span class="book-card__spell">✦ Stupefy</span></span>
                 </a>
                 <a class="book-card" href="books/hp6" data-reveal style="--i:1">
-                    <img class="fade-img" src="assets/img/book-hp6-320.webp" srcset="assets/img/book-hp6-320.webp 320w, assets/img/book-hp6-600.webp 600w" sizes="(max-width: 600px) 45vw, 280px" alt="Harry Potter: The Half-Blood Prince" loading="lazy" decoding="async">
+                    <img class="fade-img" src="assets/img/book-hp6-320.webp" srcset="assets/img/book-hp6-320.webp 320w, assets/img/book-hp6-600.webp 600w" sizes="(max-width: 600px) 44vw, 240px" alt="Harry Potter: The Half-Blood Prince" loading="lazy" decoding="async">
                     <span class="book-card__text">Harry learns Voldemort’s secrets while battling the temptations of a mysterious potions book.<span class="book-card__spell">✦ Sectumsempra</span></span>
                 </a>
                 <a class="book-card" href="books/hp7" data-reveal style="--i:2">
-                    <img class="fade-img" src="assets/img/book-hp7-320.webp" srcset="assets/img/book-hp7-320.webp 320w, assets/img/book-hp7-600.webp 600w" sizes="(max-width: 600px) 45vw, 280px" alt="Harry Potter: The Deathly Hallows" loading="lazy" decoding="async">
+                    <img class="fade-img" src="assets/img/book-hp7-320.webp" srcset="assets/img/book-hp7-320.webp 320w, assets/img/book-hp7-600.webp 600w" sizes="(max-width: 600px) 44vw, 240px" alt="Harry Potter: The Deathly Hallows" loading="lazy" decoding="async">
                     <span class="book-card__text">Harry embarks on a quest to destroy Voldemort’s Horcruxes and face his final destiny.<span class="book-card__spell">✦ Expelliarmus</span></span>
                 </a>
                 <a class="book-card" href="books/hp8" data-reveal style="--i:3">
-                    <img class="fade-img" src="assets/img/book-hp8-320.webp" srcset="assets/img/book-hp8-320.webp 320w, assets/img/book-hp8-600.webp 600w" sizes="(max-width: 600px) 45vw, 280px" alt="Harry Potter: The Cursed Child" loading="lazy" decoding="async">
+                    <img class="fade-img" src="assets/img/book-hp8-320.webp" srcset="assets/img/book-hp8-320.webp 320w, assets/img/book-hp8-600.webp 600w" sizes="(max-width: 600px) 44vw, 240px" alt="Harry Potter: The Cursed Child" loading="lazy" decoding="async">
                     <span class="book-card__text">Years later, Harry’s son Albus struggles with his legacy and meddles with time, altering the course of history.<span class="book-card__spell">✦ Time-Turner</span></span>
                 </a>
                 <!-- books:hp:end -->
@@ -124,15 +127,15 @@
             <div class="book-grid book-grid--three">
                 <!-- books:fb:start -->
                 <a class="book-card" href="books/fb1" data-reveal style="--i:0">
-                    <img class="fade-img" src="assets/img/book-fb1-320.webp" srcset="assets/img/book-fb1-320.webp 320w, assets/img/book-fb1-600.webp 600w" sizes="(max-width: 600px) 45vw, 280px" alt="Fantastic Beasts: Fantastic Beasts and Where to Find Them" loading="lazy" decoding="async">
+                    <img class="fade-img" src="assets/img/book-fb1-320.webp" srcset="assets/img/book-fb1-320.webp 320w, assets/img/book-fb1-600.webp 600w" sizes="(max-width: 600px) 44vw, 240px" alt="Fantastic Beasts: Fantastic Beasts and Where to Find Them" loading="lazy" decoding="async">
                     <span class="book-card__text">Newt Scamander, a magizoologist, arrives in 1920s New York with a suitcase full of magical creatures, which escape and wreak havoc in the city.<span class="book-card__spell">✦ Obliviate</span></span>
                 </a>
                 <a class="book-card" href="books/fb2" data-reveal style="--i:1">
-                    <img class="fade-img" src="assets/img/book-fb2-320.webp" srcset="assets/img/book-fb2-320.webp 320w, assets/img/book-fb2-600.webp 600w" sizes="(max-width: 600px) 45vw, 280px" alt="Fantastic Beasts: The Crimes of Grindelwald" loading="lazy" decoding="async">
+                    <img class="fade-img" src="assets/img/book-fb2-320.webp" srcset="assets/img/book-fb2-320.webp 320w, assets/img/book-fb2-600.webp 600w" sizes="(max-width: 600px) 44vw, 240px" alt="Fantastic Beasts: The Crimes of Grindelwald" loading="lazy" decoding="async">
                     <span class="book-card__text">Gellert Grindelwald, a dark wizard, escapes custody and seeks to rally pure-blood wizards to rule over all non-magical beings, while Newt is drawn into the conflict.<span class="book-card__spell">✦ Protego Diabolica</span></span>
                 </a>
                 <a class="book-card" href="books/fb3" data-reveal style="--i:2">
-                    <img class="fade-img" src="assets/img/book-fb3-320.webp" srcset="assets/img/book-fb3-320.webp 320w, assets/img/book-fb3-600.webp 600w" sizes="(max-width: 600px) 45vw, 280px" alt="Fantastic Beasts: The Secrets of Dumbledore" loading="lazy" decoding="async">
+                    <img class="fade-img" src="assets/img/book-fb3-320.webp" srcset="assets/img/book-fb3-320.webp 320w, assets/img/book-fb3-600.webp 600w" sizes="(max-width: 600px) 44vw, 240px" alt="Fantastic Beasts: The Secrets of Dumbledore" loading="lazy" decoding="async">
                     <span class="book-card__text">Albus Dumbledore enlists Newt and his allies on a dangerous mission to thwart Grindelwald’s plans for domination and expose his secrets.<span class="book-card__spell">✦ The Blood Pact</span></span>
                 </a>
                 <!-- books:fb:end -->
@@ -147,35 +150,35 @@
                 <button class="rail__btn rail__btn--prev" type="button" aria-label="Previous films">‹</button>
                 <div class="rail__track" tabindex="0" aria-label="Harry Potter films">
                     <figure class="movie-card" data-video="assets/video/hp1.mp4">
-                        <img class="fade-img" src="assets/img/movie-hp1-400.webp" srcset="assets/img/movie-hp1-400.webp 400w, assets/img/movie-hp1-720.webp 720w" sizes="360px" width="720" height="406" alt="" loading="lazy" decoding="async">
+                        <img class="fade-img" src="assets/img/movie-hp1-400.webp" srcset="assets/img/movie-hp1-400.webp 400w, assets/img/movie-hp1-480.webp 480w, assets/img/movie-hp1-720.webp 720w" sizes="clamp(240px, 30vw, 360px)" width="720" height="406" alt="" loading="lazy" decoding="async">
                         <figcaption>The Philosopher's Stone</figcaption>
                     </figure>
                     <figure class="movie-card" data-video="assets/video/hp2.mp4">
-                        <img class="fade-img" src="assets/img/movie-hp2-400.webp" srcset="assets/img/movie-hp2-400.webp 400w, assets/img/movie-hp2-720.webp 720w" sizes="360px" width="720" height="404" alt="" loading="lazy" decoding="async">
+                        <img class="fade-img" src="assets/img/movie-hp2-400.webp" srcset="assets/img/movie-hp2-400.webp 400w, assets/img/movie-hp2-480.webp 480w, assets/img/movie-hp2-720.webp 720w" sizes="clamp(240px, 30vw, 360px)" width="720" height="404" alt="" loading="lazy" decoding="async">
                         <figcaption>The Chamber of Secrets</figcaption>
                     </figure>
                     <figure class="movie-card" data-video="assets/video/hp3.mp4">
-                        <img class="fade-img" src="assets/img/movie-hp3-400.webp" srcset="assets/img/movie-hp3-400.webp 400w, assets/img/movie-hp3-720.webp 720w" sizes="360px" width="720" height="406" alt="" loading="lazy" decoding="async">
+                        <img class="fade-img" src="assets/img/movie-hp3-400.webp" srcset="assets/img/movie-hp3-400.webp 400w, assets/img/movie-hp3-480.webp 480w, assets/img/movie-hp3-720.webp 720w" sizes="clamp(240px, 30vw, 360px)" width="720" height="406" alt="" loading="lazy" decoding="async">
                         <figcaption>The Prisoner of Azkaban</figcaption>
                     </figure>
                     <figure class="movie-card" data-video="assets/video/hp4.mp4">
-                        <img class="fade-img" src="assets/img/movie-hp4-400.webp" srcset="assets/img/movie-hp4-400.webp 400w, assets/img/movie-hp4-720.webp 720w" sizes="360px" width="720" height="406" alt="" loading="lazy" decoding="async">
+                        <img class="fade-img" src="assets/img/movie-hp4-400.webp" srcset="assets/img/movie-hp4-400.webp 400w, assets/img/movie-hp4-480.webp 480w, assets/img/movie-hp4-720.webp 720w" sizes="clamp(240px, 30vw, 360px)" width="720" height="406" alt="" loading="lazy" decoding="async">
                         <figcaption>The Goblet of Fire</figcaption>
                     </figure>
                     <figure class="movie-card" data-video="assets/video/hp5.mp4">
-                        <img class="fade-img" src="assets/img/movie-hp5-400.webp" srcset="assets/img/movie-hp5-400.webp 400w, assets/img/movie-hp5-720.webp 720w" sizes="360px" width="720" height="404" alt="" loading="lazy" decoding="async">
+                        <img class="fade-img" src="assets/img/movie-hp5-400.webp" srcset="assets/img/movie-hp5-400.webp 400w, assets/img/movie-hp5-480.webp 480w, assets/img/movie-hp5-720.webp 720w" sizes="clamp(240px, 30vw, 360px)" width="720" height="404" alt="" loading="lazy" decoding="async">
                         <figcaption>The Order of the Phoenix</figcaption>
                     </figure>
                     <figure class="movie-card" data-video="assets/video/hp6.mp4">
-                        <img class="fade-img" src="assets/img/movie-hp6-400.webp" srcset="assets/img/movie-hp6-400.webp 400w, assets/img/movie-hp6-720.webp 720w" sizes="360px" width="720" height="406" alt="" loading="lazy" decoding="async">
+                        <img class="fade-img" src="assets/img/movie-hp6-400.webp" srcset="assets/img/movie-hp6-400.webp 400w, assets/img/movie-hp6-480.webp 480w, assets/img/movie-hp6-720.webp 720w" sizes="clamp(240px, 30vw, 360px)" width="720" height="406" alt="" loading="lazy" decoding="async">
                         <figcaption>The Half-Blood Prince</figcaption>
                     </figure>
                     <figure class="movie-card" data-video="assets/video/hp7.mp4">
-                        <img class="fade-img" src="assets/img/movie-hp7-400.webp" srcset="assets/img/movie-hp7-400.webp 400w, assets/img/movie-hp7-720.webp 720w" sizes="360px" width="720" height="360" alt="" loading="lazy" decoding="async">
+                        <img class="fade-img" src="assets/img/movie-hp7-400.webp" srcset="assets/img/movie-hp7-400.webp 400w, assets/img/movie-hp7-480.webp 480w, assets/img/movie-hp7-720.webp 720w" sizes="clamp(240px, 30vw, 360px)" width="720" height="360" alt="" loading="lazy" decoding="async">
                         <figcaption>The Deathly Hallows: Part 1</figcaption>
                     </figure>
                     <figure class="movie-card" data-video="assets/video/hp8.mp4">
-                        <img class="fade-img" src="assets/img/movie-hp8-400.webp" srcset="assets/img/movie-hp8-400.webp 400w, assets/img/movie-hp8-720.webp 720w" sizes="360px" width="720" height="406" alt="" loading="lazy" decoding="async">
+                        <img class="fade-img" src="assets/img/movie-hp8-400.webp" srcset="assets/img/movie-hp8-400.webp 400w, assets/img/movie-hp8-480.webp 480w, assets/img/movie-hp8-720.webp 720w" sizes="clamp(240px, 30vw, 360px)" width="720" height="406" alt="" loading="lazy" decoding="async">
                         <figcaption>The Deathly Hallows: Part 2</figcaption>
                     </figure>
                 </div>
@@ -187,15 +190,15 @@
                 <button class="rail__btn rail__btn--prev" type="button" aria-label="Previous films">‹</button>
                 <div class="rail__track" tabindex="0" aria-label="Fantastic Beasts films">
                     <figure class="movie-card" data-video="assets/video/fb1.mp4">
-                        <img class="fade-img" src="assets/img/movie-fb1-400.webp" srcset="assets/img/movie-fb1-400.webp 400w, assets/img/movie-fb1-720.webp 720w" sizes="360px" width="720" height="406" alt="" loading="lazy" decoding="async">
+                        <img class="fade-img" src="assets/img/movie-fb1-400.webp" srcset="assets/img/movie-fb1-400.webp 400w, assets/img/movie-fb1-480.webp 480w, assets/img/movie-fb1-720.webp 720w" sizes="clamp(240px, 30vw, 360px)" width="720" height="406" alt="" loading="lazy" decoding="async">
                         <figcaption>Where to Find Them</figcaption>
                     </figure>
                     <figure class="movie-card" data-video="assets/video/fb2.mp4">
-                        <img class="fade-img" src="assets/img/movie-fb2-400.webp" srcset="assets/img/movie-fb2-400.webp 400w, assets/img/movie-fb2-720.webp 720w" sizes="360px" width="720" height="406" alt="" loading="lazy" decoding="async">
+                        <img class="fade-img" src="assets/img/movie-fb2-400.webp" srcset="assets/img/movie-fb2-400.webp 400w, assets/img/movie-fb2-480.webp 480w, assets/img/movie-fb2-720.webp 720w" sizes="clamp(240px, 30vw, 360px)" width="720" height="406" alt="" loading="lazy" decoding="async">
                         <figcaption>The Crimes of Grindelwald</figcaption>
                     </figure>
                     <figure class="movie-card" data-video="assets/video/fb3.mp4">
-                        <img class="fade-img" src="assets/img/movie-fb3-400.webp" srcset="assets/img/movie-fb3-400.webp 400w, assets/img/movie-fb3-720.webp 720w" sizes="360px" width="720" height="360" alt="" loading="lazy" decoding="async">
+                        <img class="fade-img" src="assets/img/movie-fb3-400.webp" srcset="assets/img/movie-fb3-400.webp 400w, assets/img/movie-fb3-480.webp 480w, assets/img/movie-fb3-720.webp 720w" sizes="clamp(240px, 30vw, 360px)" width="720" height="360" alt="" loading="lazy" decoding="async">
                         <figcaption>The Secrets of Dumbledore</figcaption>
                     </figure>
                 </div>

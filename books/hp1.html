@@ -38,7 +38,7 @@
     <link rel="stylesheet" href="../css/book.css">
     <script type="module" src="../js/main.js"></script>
     <script type="module" src="../js/spells.js"></script>
-    <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+    <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}],"prerender":[{"where":{"href_matches":"/*"},"eagerness":"conservative"}]}</script>
 </head>
 
 <body class="book-page fx-levitate series-hp" style="--s1:#fff6d8;--s2:#ffe39a;--s3:#cfe8ff" data-spell="{&quot;effect&quot;:&quot;levitate&quot;,&quot;colors&quot;:[&quot;#fff6d8&quot;,&quot;#ffe39a&quot;,&quot;#cfe8ff&quot;]}">
@@ -67,8 +67,8 @@
         <section class="spell-hero">
             <div class="book3d" data-book>
                 <div class="book3d__inner">
-                    <img class="book3d__cover fade-img" src="../assets/img/book-hp1-600.webp" srcset="../assets/img/book-hp1-320.webp 320w, ../assets/img/book-hp1-600.webp 600w"
-                        sizes="(max-width: 860px) 56vw, 340px" alt="Harry Potter: The Philosopher’s Stone" fetchpriority="high" decoding="async">
+                    <img class="book3d__cover fade-img" src="../assets/img/book-hp1-600.webp" srcset="../assets/img/book-hp1-320.webp 320w, ../assets/img/book-hp1-440.webp 440w, ../assets/img/book-hp1-600.webp 600w"
+                        sizes="(max-width: 860px) min(56vw, 280px), 340px" width="600" height="920" alt="Harry Potter: The Philosopher’s Stone" fetchpriority="high" decoding="async">
                     <span class="book3d__spine" aria-hidden="true"></span>
                 </div>
             </div>

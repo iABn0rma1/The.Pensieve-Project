@@ -47,7 +47,11 @@ if (posterVideos.length) {
   const io = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      entry.target.poster = entry.target.dataset.poster;
+      // The small poster when the video is under ~900 device pixels wide (the
+      // film replaces it within a moment, so a little softness is fine).
+      const { poster, posterSmall } = entry.target.dataset;
+      const small = posterSmall && entry.boundingClientRect.width * devicePixelRatio <= 900;
+      entry.target.poster = small ? posterSmall : poster;
       io.unobserve(entry.target);
     }
   }, { rootMargin: '400px 0px' });

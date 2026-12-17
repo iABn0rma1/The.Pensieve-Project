@@ -38,7 +38,7 @@
     <link rel="stylesheet" href="../css/character.css">
     <script type="module" src="../js/main.js"></script>
     <script type="module" src="../js/character.js"></script>
-    <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+    <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}],"prerender":[{"where":{"href_matches":"/*"},"eagerness":"conservative"}]}</script>
 </head>
 
 <body class="char-page house-ravenclaw" style="--c1:#3a5cbf;--c2:#946b2d;--accent:#3a5cbf;--glow:#946b2d" data-magic="{&quot;type&quot;:&quot;stars&quot;,&quot;colors&quot;:[&quot;#946b2d&quot;,&quot;#d4a857&quot;,&quot;#3a5cbf&quot;,&quot;#cfd8ff&quot;]}">
@@ -68,8 +68,8 @@
         <section class="char-hero">
             <div class="portrait" data-tilt>
                 <div class="portrait__frame">
-                    <img class="portrait__img fade-img" src="../assets/img/portrait-flitwick-900.webp" srcset="../assets/img/portrait-flitwick-480.webp 480w, ../assets/img/portrait-flitwick-900.webp 900w"
-                        sizes="(max-width: 860px) 78vw, 440px" alt="Filius Flitwick, played by Warwick Davis" fetchpriority="high" decoding="async">
+                    <img class="portrait__img fade-img" src="../assets/img/portrait-flitwick-900.webp" srcset="../assets/img/portrait-flitwick-480.webp 480w, ../assets/img/portrait-flitwick-640.webp 640w, ../assets/img/portrait-flitwick-900.webp 900w"
+                        sizes="(max-width: 860px) min(72vw, 314px), 470px" alt="Filius Flitwick, played by Warwick Davis" fetchpriority="high" decoding="async">
                     <div class="portrait__glare" aria-hidden="true"></div>
                 </div>
                 <span class="portrait__plate">Filius Flitwick</span>
@@ -100,15 +100,15 @@
             <h2 class="section-title" id="mates-title" data-reveal>More from Ravenclaw</h2>
             <div class="mates-grid">
                 <a class="mate" href="luna" data-reveal style="--i:0">
-                    <img class="fade-img" src="../assets/img/portrait-luna-480.webp" width="480" height="640" alt="" loading="lazy" decoding="async">
+                    <img class="fade-img" src="../assets/img/portrait-luna-480.webp" srcset="../assets/img/portrait-luna-240.webp 240w, ../assets/img/portrait-luna-480.webp 480w" sizes="(max-width: 860px) 30vw, 260px" width="480" height="640" alt="" loading="lazy" decoding="async">
                     <span>Luna Lovegood</span>
                 </a>
                 <a class="mate" href="cho" data-reveal style="--i:1">
-                    <img class="fade-img" src="../assets/img/portrait-cho-480.webp" width="480" height="640" alt="" loading="lazy" decoding="async">
+                    <img class="fade-img" src="../assets/img/portrait-cho-480.webp" srcset="../assets/img/portrait-cho-240.webp 240w, ../assets/img/portrait-cho-480.webp 480w" sizes="(max-width: 860px) 30vw, 260px" width="480" height="640" alt="" loading="lazy" decoding="async">
                     <span>Cho Chang</span>
                 </a>
                 <a class="mate" href="lockhart" data-reveal style="--i:2">
-                    <img class="fade-img" src="../assets/img/portrait-lockhart-480.webp" width="480" height="640" alt="" loading="lazy" decoding="async">
+                    <img class="fade-img" src="../assets/img/portrait-lockhart-480.webp" srcset="../assets/img/portrait-lockhart-240.webp 240w, ../assets/img/portrait-lockhart-480.webp 480w" sizes="(max-width: 860px) 30vw, 260px" width="480" height="640" alt="" loading="lazy" decoding="async">
                     <span>Gilderoy Lockhart</span>
                 </a>
             </div>

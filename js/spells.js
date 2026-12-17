@@ -21,8 +21,10 @@ function resize() {
   canvas.width = w * dpr; canvas.height = h * dpr;
   canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
 }
-resize();
-addEventListener('resize', resize, { passive: true });
+// The canvas is sized, and the animation started, once the page has loaded
+// (or on the first touch, if that comes sooner), so it never delays the first paint.
+let ready = false;
+addEventListener('resize', () => { if (ready) resize(); }, { passive: true });
 
 // Pre-rendered glow sprites, one per colour: far cheaper than gradients per particle.
 const sprites = new Map();
@@ -499,9 +501,19 @@ function tick(now) {
   raf = busy && running ? requestAnimationFrame(tick) : 0;
   if (!raf) last = 0;
 }
-const wake = () => { if (!raf && running) raf = requestAnimationFrame(tick); };
+function wake() {
+  if (!ready) {
+    ready = true;
+    resize();
+    // Default resting point for the effects, unless the pointer already moved.
+    if (!ptr.x && !ptr.y) { ptr.x = w * 0.62; ptr.y = h * 0.45; }
+    ptr.sx = ptr.x; ptr.sy = ptr.y;
+  }
+  if (!raf && running) raf = requestAnimationFrame(tick);
+}
 
 addEventListener('pointermove', (e) => {
+  if (!ready) wake();
   const dx = e.clientX - ptr.x, dy = e.clientY - ptr.y;
   ptr.x = e.clientX; ptr.y = e.clientY;
   spell.move?.(e.clientX, e.clientY, dx, dy);
@@ -510,6 +522,7 @@ addEventListener('pointermove', (e) => {
 
 addEventListener('pointerdown', (e) => {
   if (e.target.closest('a, button, .site-nav, input')) return;
+  if (!ready) wake();
   ptr.x = e.clientX; ptr.y = e.clientY; ptr.down = true;
   spell.down?.(e.clientX, e.clientY);
   wake();
@@ -526,5 +539,7 @@ document.querySelector('.cast-btn')?.addEventListener('click', () => {
   wake();
 });
 
-document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) wake(); });
-wake();
+document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running && ready) wake(); });
+const startIdle = () => (window.requestIdleCallback ? requestIdleCallback(wake, { timeout: 1500 }) : setTimeout(wake, 300));
+if (document.readyState === 'complete') startIdle();
+else addEventListener('load', startIdle, { once: true });

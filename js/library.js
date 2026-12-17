@@ -116,9 +116,16 @@ function play(card) {
 }
 
 function stop(card) {
+  clearTimeout(card._intent);
   card.classList.remove('is-playing');
   const video = card.querySelector('video');
-  if (video) { video.pause(); video.currentTime = 0; }
+  if (video) {
+    video.pause();
+    // A clip that never got going is still downloading: drop it so it does
+    // not compete with the one the visitor moves on to.
+    if (video.readyState < 3) { video.removeAttribute('src'); video.load(); video.remove(); }
+    else video.currentTime = 0;
+  }
   if (current === card) current = null;
 }
 
@@ -148,7 +155,9 @@ document.querySelectorAll('.movie-card').forEach((card) => {
   });
 
   if (canHover) {
-    card.addEventListener('pointerenter', () => play(card));
+    // A short pause before playing, so sweeping across the rail does not
+    // start downloading every clip the pointer passes over.
+    card.addEventListener('pointerenter', () => { clearTimeout(card._intent); card._intent = setTimeout(() => play(card), 160); });
     card.addEventListener('pointerleave', () => stop(card));
   } else {
     card.addEventListener('click', () => (current === card ? stop(card) : play(card)));
@@ -170,8 +179,8 @@ document.querySelectorAll('.rail').forEach((rail) => {
   const prev = rail.querySelector('.rail__btn--prev');
   const next = rail.querySelector('.rail__btn--next');
   const step = () => track.clientWidth * 0.85;
-  prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
-  next.addEventListener('click', () => track.scrollBy({ left: step() }));
+  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
 
   let frame = 0;
   const update = () => {

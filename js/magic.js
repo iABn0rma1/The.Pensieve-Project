@@ -30,15 +30,17 @@ export function createMagic(canvas, config) {
   let dpr = 1, w = 0, h = 0, raf = 0, last = 0, hue = 0;
 
   const resize = () => {
-    dpr = Math.min(devicePixelRatio || 1, 1.75);
+    dpr = Math.min(devicePixelRatio || 1, 1.5);
     w = innerWidth; h = innerHeight;
     canvas.width = w * dpr; canvas.height = h * dpr;
     canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
   };
-  resize();
-  addEventListener('resize', resize, { passive: true });
+  // Sized on first use, not at start-up: reading the window size before the
+  // page has been laid out forces an early layout.
+  addEventListener('resize', () => { if (w) resize(); }, { passive: true });
 
   function spawn(x, y, vx = 0, vy = 0, speed = spec.speed) {
+    if (!w) resize();
     if (parts.length >= MAX) parts.shift();
     const a = rand(0, TAU);
     const s = rand(0.2, 1) * speed;
@@ -52,6 +54,55 @@ export function createMagic(canvas, config) {
     if (!raf) raf = requestAnimationFrame(tick);
   }
 
+  // Glows and blurred shapes are drawn once per colour (and letter) into a
+  // small sprite, then stamped with drawImage: far cheaper than building a
+  // gradient or a shadow blur for every particle on every frame.
+  const sprites = new Map();
+  function sprite(kind, color, ch = '') {
+    const key = kind + color + ch;
+    let s = sprites.get(key);
+    if (s) return s;
+    const size = kind === 'glow' || kind === 'puff' ? 64 : 96;
+    const c = document.createElement('canvas');
+    c.width = c.height = size;
+    const g = c.getContext('2d');
+    const m = size / 2;
+    g.translate(m, m);
+    g.fillStyle = color;
+    if (kind === 'glow' || kind === 'puff') {
+      const grad = g.createRadialGradient(0, 0, 0, 0, 0, m);
+      if (kind === 'glow') { grad.addColorStop(0, '#fff'); grad.addColorStop(0.25, color); } else grad.addColorStop(0, color);
+      grad.addColorStop(1, 'transparent');
+      g.fillStyle = grad;
+      g.fillRect(-m, -m, size, size);
+    } else {
+      g.shadowColor = color; g.shadowBlur = 18;
+      if (kind === 'star') {
+        g.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const rr = i % 2 ? 16 * 0.28 : 16;
+          g.lineTo(Math.cos((i * TAU) / 8) * rr, Math.sin((i * TAU) / 8) * rr);
+        }
+        g.closePath(); g.fill();
+      } else if (kind === 'heart') {
+        g.scale(1.6, 1.6);
+        g.beginPath();
+        g.moveTo(0, 3);
+        g.bezierCurveTo(-10, -4, -5, -12, 0, -6);
+        g.bezierCurveTo(5, -12, 10, -4, 0, 3);
+        g.fill();
+      } else {
+        g.font = `40px Georgia, 'Times New Roman', serif`;
+        g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText(ch, 0, 0);
+      }
+    }
+    sprites.set(key, c);
+    return c;
+  }
+  // Stamp a sprite centred on the origin; unit = its size at scale 1.
+  const stamp = (c, scale) => { const s = c.width * scale; ctx.drawImage(c, -s / 2, -s / 2, s, s); };
+
   function draw(p, k) {
     // k: remaining life 1 → 0
     const r = p.r * (type === 'smoke' ? 1 + (1 - k) * 1.6 : type === 'sparks' || type === 'embers' ? k : 1);
@@ -59,29 +110,19 @@ export function createMagic(canvas, config) {
     ctx.translate(p.x, p.y);
     ctx.globalAlpha = type === 'smoke' ? k * 0.28 : Math.min(1, k * 1.6);
     let color = p.color;
-    if (config.cycle) color = `hsl(${(hue + p.wob * 57) % 360} 95% 68%)`;
+    // Rainbow mode: hue in 15° steps, so the sprite cache stays small.
+    if (config.cycle) color = `hsl(${Math.round(((hue + p.wob * 57) % 360) / 15) * 15} 95% 68%)`;
     ctx.fillStyle = color;
     ctx.strokeStyle = color;
 
     switch (type) {
       case 'sparks':
-      case 'embers': {
-        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 4);
-        g.addColorStop(0, '#fff');
-        g.addColorStop(0.25, color);
-        g.addColorStop(1, 'transparent');
-        ctx.fillStyle = g;
-        ctx.beginPath(); ctx.arc(0, 0, r * 4, 0, TAU); ctx.fill();
+      case 'embers':
+        stamp(sprite('glow', color), (r * 8) / 64);
         break;
-      }
-      case 'smoke': {
-        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
-        g.addColorStop(0, color);
-        g.addColorStop(1, 'transparent');
-        ctx.fillStyle = g;
-        ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fill();
+      case 'smoke':
+        stamp(sprite('puff', color), (r * 2) / 64);
         break;
-      }
       case 'bubbles': {
         ctx.lineWidth = 1.2;
         ctx.globalAlpha *= 0.85;
@@ -100,18 +141,10 @@ export function createMagic(canvas, config) {
         ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r, 0); ctx.stroke();
         break;
       }
-      case 'stars': {
+      case 'stars':
         ctx.rotate(p.rot);
-        const s = r * (0.6 + 0.4 * Math.sin(p.age * 14 + p.wob));
-        ctx.shadowColor = color; ctx.shadowBlur = 10;
-        ctx.beginPath();
-        for (let i = 0; i < 8; i++) {
-          const rr = i % 2 ? s * 0.28 : s;
-          ctx.lineTo(Math.cos((i * TAU) / 8) * rr, Math.sin((i * TAU) / 8) * rr);
-        }
-        ctx.closePath(); ctx.fill();
+        stamp(sprite('star', color), (r * (0.6 + 0.4 * Math.sin(p.age * 14 + p.wob))) / 16);
         break;
-      }
       case 'coins': {
         ctx.rotate(p.rot * 0.2);
         ctx.scale(Math.max(0.12, Math.abs(Math.cos(p.age * 9 + p.wob))), 1);
@@ -120,26 +153,14 @@ export function createMagic(canvas, config) {
         ctx.beginPath(); ctx.arc(0, 0, r * 0.68, 0, TAU); ctx.stroke();
         break;
       }
-      case 'letters': {
+      case 'letters':
         ctx.rotate(Math.sin(p.wob + p.age * 2) * 0.4);
-        ctx.font = `${r}px Georgia, 'Times New Roman', serif`;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.shadowColor = color; ctx.shadowBlur = 12;
-        ctx.fillText(p.ch, 0, 0);
+        stamp(sprite('letter', color, p.ch), r / 40);
         break;
-      }
-      case 'hearts': {
+      case 'hearts':
         ctx.rotate(Math.sin(p.wob + p.age * 3) * 0.3);
-        ctx.shadowColor = color; ctx.shadowBlur = 12;
-        const s = r / 10;
-        ctx.scale(s, s);
-        ctx.beginPath();
-        ctx.moveTo(0, 3);
-        ctx.bezierCurveTo(-10, -4, -5, -12, 0, -6);
-        ctx.bezierCurveTo(5, -12, 10, -4, 0, 3);
-        ctx.fill();
+        stamp(sprite('heart', color), r / 16);
         break;
-      }
     }
     ctx.restore();
   }

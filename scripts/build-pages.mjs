@@ -14,6 +14,15 @@ const lqip = JSON.parse(readFileSync(join(root, 'assets/img/lqip.json'), 'utf8')
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const img = (name, w, pre = '../') => `${pre}assets/img/${name}-${w}.webp`;
 const has = (name, w) => existsSync(join(root, 'assets/img', `${name}-${w}.webp`));
+// Pixel size of a WebP, read from its header, for width/height attributes.
+function webpSize(name, w) {
+  const b = readFileSync(join(root, 'assets/img', `${name}-${w}.webp`));
+  const chunk = b.toString('ascii', 12, 16);
+  if (chunk === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  if (chunk === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  if (chunk === 'VP8L') { const v = b.readUInt32LE(21); return [1 + (v & 0x3fff), 1 + ((v >> 14) & 0x3fff)]; }
+  return [w, Math.round(w * 1.5)];
+}
 
 // ---------------------------------------------------------------- shared head
 const starfield = `html{background:radial-gradient(ellipse 90% 60% at 50% -10%,#16204a 0%,rgba(5,6,13,0) 70%) fixed,#05060d;color:#f4f1e8;color-scheme:dark}
@@ -60,7 +69,7 @@ function head({ title, description, bg, bgWidths, css, js, preloadImg }) {
     <link rel="stylesheet" href="../css/${css}">
     <script type="module" src="../js/main.js"></script>
     <script type="module" src="../js/${js}"></script>
-    <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+    <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}],"prerender":[{"where":{"href_matches":"/*"},"eagerness":"conservative"}]}</script>
 </head>
 `;
 }
@@ -128,8 +137,8 @@ ${stageBg(house.room, [960, 1600])}    <canvas class="magic-canvas" aria-hidden=
         <section class="char-hero">
             <div class="portrait" data-tilt>
                 <div class="portrait__frame">
-                    <img class="portrait__img fade-img" src="${img(portrait, 900)}" srcset="${img(portrait, 480)} 480w, ${img(portrait, 900)} 900w"
-                        sizes="(max-width: 860px) 78vw, 440px" alt="${esc(c.name)}, played by ${esc(c.actor)}" fetchpriority="high" decoding="async">
+                    <img class="portrait__img fade-img" src="${img(portrait, 900)}" srcset="${img(portrait, 480)} 480w, ${img(portrait, 640)} 640w, ${img(portrait, 900)} 900w"
+                        sizes="(max-width: 860px) min(72vw, 314px), 470px" alt="${esc(c.name)}, played by ${esc(c.actor)}" fetchpriority="high" decoding="async">
                     <div class="portrait__glare" aria-hidden="true"></div>
                 </div>
                 <span class="portrait__plate">${esc(c.name)}</span>
@@ -156,7 +165,7 @@ ${c.bio.map((p) => `                <p>${esc(p)}</p>`).join('\n')}
             <h2 class="section-title" id="mates-title" data-reveal>More from ${house.name}</h2>
             <div class="mates-grid">
 ${mates.filter((m) => m !== c).map((m, n) => `                <a class="mate" href="${m.id}" data-reveal style="--i:${n}">
-                    <img class="fade-img" src="${img(`portrait-${m.id}`, 480)}" width="480" height="640" alt="" loading="lazy" decoding="async">
+                    <img class="fade-img" src="${img(`portrait-${m.id}`, 480)}" srcset="${img(`portrait-${m.id}`, 240)} 240w, ${img(`portrait-${m.id}`, 480)} 480w" sizes="(max-width: 860px) 30vw, 260px" width="480" height="640" alt="" loading="lazy" decoding="async">
                     <span>${esc(m.name)}</span>
                 </a>`).join('\n')}
             </div>
@@ -198,8 +207,8 @@ ${stageBg(b.scene, sceneWidths)}    <canvas class="spell-canvas" aria-hidden="tr
         <section class="spell-hero">
             <div class="book3d" data-book>
                 <div class="book3d__inner">
-                    <img class="book3d__cover fade-img" src="${img(b.cover, 600)}" srcset="${img(b.cover, 320)} 320w, ${img(b.cover, 600)} 600w"
-                        sizes="(max-width: 860px) 56vw, 340px" alt="${esc(b.series)}: ${esc(b.title)}" fetchpriority="high" decoding="async">
+                    <img class="book3d__cover fade-img" src="${img(b.cover, 600)}" srcset="${img(b.cover, 320)} 320w, ${img(b.cover, 440)} 440w, ${img(b.cover, 600)} 600w"
+                        sizes="(max-width: 860px) min(56vw, 280px), 340px" width="${webpSize(b.cover, 600)[0]}" height="${webpSize(b.cover, 600)[1]}" alt="${esc(b.series)}: ${esc(b.title)}" fetchpriority="high" decoding="async">
                     <span class="book3d__spine" aria-hidden="true"></span>
                 </div>
             </div>
@@ -271,7 +280,7 @@ ${cards}
     const start = `<!-- books:${key}:start -->`;
     const end = `<!-- books:${key}:end -->`;
     const cards = books.filter((b) => b.series === series).map((b, n) => `                <a class="book-card" href="books/${b.id}" data-reveal style="--i:${n % 4}">
-                    <img class="fade-img" src="${img(b.cover, 320, '')}" srcset="${img(b.cover, 320, '')} 320w, ${img(b.cover, 600, '')} 600w" sizes="(max-width: 600px) 45vw, 280px" alt="${esc(series)}: ${esc(b.title)}" loading="lazy" decoding="async">
+                    <img class="fade-img" src="${img(b.cover, 320, '')}" srcset="${img(b.cover, 320, '')} 320w, ${img(b.cover, 600, '')} 600w" sizes="(max-width: 600px) 44vw, 240px" alt="${esc(series)}: ${esc(b.title)}" loading="lazy" decoding="async">
                     <span class="book-card__text">${esc(b.blurb)}<span class="book-card__spell">✦ ${esc(b.spell.name)}</span></span>
                 </a>`).join('\n');
     const a = page.indexOf(start);
