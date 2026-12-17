@@ -38,7 +38,7 @@
     <link rel="stylesheet" href="../css/character.css">
     <script type="module" src="../js/main.js"></script>
     <script type="module" src="../js/character.js"></script>
-    <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+    <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}],"prerender":[{"where":{"href_matches":"/*"},"eagerness":"conservative"}]}</script>
 </head>
 
 <body class="char-page house-hufflepuff" style="--c1:#ecb939;--c2:#372e29;--accent:#e0b432;--glow:#6a994e" data-magic="{&quot;type&quot;:&quot;leaves&quot;,&quot;colors&quot;:[&quot;#6a994e&quot;,&quot;#a7c957&quot;,&quot;#386641&quot;,&quot;#f2e8cf&quot;]}">
@@ -68,8 +68,8 @@
         <section class="char-hero">
             <div class="portrait" data-tilt>
                 <div class="portrait__frame">
-                    <img class="portrait__img fade-img" src="../assets/img/portrait-sprout-900.webp" srcset="../assets/img/portrait-sprout-480.webp 480w, ../assets/img/portrait-sprout-900.webp 900w"
-                        sizes="(max-width: 860px) 78vw, 440px" alt="Pomona Sprout, played by Miriam Margolyes" fetchpriority="high" decoding="async">
+                    <img class="portrait__img fade-img" src="../assets/img/portrait-sprout-900.webp" srcset="../assets/img/portrait-sprout-480.webp 480w, ../assets/img/portrait-sprout-640.webp 640w, ../assets/img/portrait-sprout-900.webp 900w"
+                        sizes="(max-width: 860px) min(72vw, 314px), 470px" alt="Pomona Sprout, played by Miriam Margolyes" fetchpriority="high" decoding="async">
                     <div class="portrait__glare" aria-hidden="true"></div>
                 </div>
                 <span class="portrait__plate">Pomona Sprout</span>
@@ -100,15 +100,15 @@
             <h2 class="section-title" id="mates-title" data-reveal>More from Hufflepuff</h2>
             <div class="mates-grid">
                 <a class="mate" href="cedric" data-reveal style="--i:0">
-                    <img class="fade-img" src="../assets/img/portrait-cedric-480.webp" width="480" height="640" alt="" loading="lazy" decoding="async">
+                    <img class="fade-img" src="../assets/img/portrait-cedric-480.webp" srcset="../assets/img/portrait-cedric-240.webp 240w, ../assets/img/portrait-cedric-480.webp 480w" sizes="(max-width: 860px) 30vw, 260px" width="480" height="640" alt="" loading="lazy" decoding="async">
                     <span>Cedric Diggory</span>
                 </a>
                 <a class="mate" href="newt" data-reveal style="--i:1">
-                    <img class="fade-img" src="../assets/img/portrait-newt-480.webp" width="480" height="640" alt="" loading="lazy" decoding="async">
+                    <img class="fade-img" src="../assets/img/portrait-newt-480.webp" srcset="../assets/img/portrait-newt-240.webp 240w, ../assets/img/portrait-newt-480.webp 480w" sizes="(max-width: 860px) 30vw, 260px" width="480" height="640" alt="" loading="lazy" decoding="async">
                     <span>Newt Scamander</span>
                 </a>
                 <a class="mate" href="tonks" data-reveal style="--i:2">
-                    <img class="fade-img" src="../assets/img/portrait-tonks-480.webp" width="480" height="640" alt="" loading="lazy" decoding="async">
+                    <img class="fade-img" src="../assets/img/portrait-tonks-480.webp" srcset="../assets/img/portrait-tonks-240.webp 240w, ../assets/img/portrait-tonks-480.webp 480w" sizes="(max-width: 860px) 30vw, 260px" width="480" height="640" alt="" loading="lazy" decoding="async">
                     <span>Nymphadora Tonks</span>
                 </a>
             </div>

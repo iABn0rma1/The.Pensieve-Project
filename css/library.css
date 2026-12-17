@@ -97,7 +97,7 @@
 .rail__track {
   display: flex; gap: clamp(.75rem, 2vw, 1.5rem);
   overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
   padding: .75rem .25rem 1.25rem; scrollbar-width: none;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);

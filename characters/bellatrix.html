@@ -38,7 +38,7 @@
     <link rel="stylesheet" href="../css/character.css">
     <script type="module" src="../js/main.js"></script>
     <script type="module" src="../js/character.js"></script>
-    <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+    <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}],"prerender":[{"where":{"href_matches":"/*"},"eagerness":"conservative"}]}</script>
 </head>
 
 <body class="char-page house-slytherin" style="--c1:#2a623d;--c2:#aaaaaa;--accent:#2f8f5b;--glow:#5b0f2e" data-magic="{&quot;type&quot;:&quot;smoke&quot;,&quot;colors&quot;:[&quot;#5b0f2e&quot;,&quot;#8e1b4a&quot;,&quot;#2a0a18&quot;,&quot;#d23a75&quot;]}">
@@ -68,8 +68,8 @@
         <section class="char-hero">
             <div class="portrait" data-tilt>
                 <div class="portrait__frame">
-                    <img class="portrait__img fade-img" src="../assets/img/portrait-bellatrix-900.webp" srcset="../assets/img/portrait-bellatrix-480.webp 480w, ../assets/img/portrait-bellatrix-900.webp 900w"
-                        sizes="(max-width: 860px) 78vw, 440px" alt="Bellatrix Lestrange, played by Helena Bonham Carter" fetchpriority="high" decoding="async">
+                    <img class="portrait__img fade-img" src="../assets/img/portrait-bellatrix-900.webp" srcset="../assets/img/portrait-bellatrix-480.webp 480w, ../assets/img/portrait-bellatrix-640.webp 640w, ../assets/img/portrait-bellatrix-900.webp 900w"
+                        sizes="(max-width: 860px) min(72vw, 314px), 470px" alt="Bellatrix Lestrange, played by Helena Bonham Carter" fetchpriority="high" decoding="async">
                     <div class="portrait__glare" aria-hidden="true"></div>
                 </div>
                 <span class="portrait__plate">Bellatrix Lestrange</span>
@@ -101,15 +101,15 @@
             <h2 class="section-title" id="mates-title" data-reveal>More from Slytherin</h2>
             <div class="mates-grid">
                 <a class="mate" href="draco" data-reveal style="--i:0">
-                    <img class="fade-img" src="../assets/img/portrait-draco-480.webp" width="480" height="640" alt="" loading="lazy" decoding="async">
+                    <img class="fade-img" src="../assets/img/portrait-draco-480.webp" srcset="../assets/img/portrait-draco-240.webp 240w, ../assets/img/portrait-draco-480.webp 480w" sizes="(max-width: 860px) 30vw, 260px" width="480" height="640" alt="" loading="lazy" decoding="async">
                     <span>Draco Malfoy</span>
                 </a>
                 <a class="mate" href="snape" data-reveal style="--i:1">
-                    <img class="fade-img" src="../assets/img/portrait-snape-480.webp" width="480" height="640" alt="" loading="lazy" decoding="async">
+                    <img class="fade-img" src="../assets/img/portrait-snape-480.webp" srcset="../assets/img/portrait-snape-240.webp 240w, ../assets/img/portrait-snape-480.webp 480w" sizes="(max-width: 860px) 30vw, 260px" width="480" height="640" alt="" loading="lazy" decoding="async">
                     <span>Severus Snape</span>
                 </a>
                 <a class="mate" href="slughorn" data-reveal style="--i:2">
-                    <img class="fade-img" src="../assets/img/portrait-slughorn-480.webp" width="480" height="640" alt="" loading="lazy" decoding="async">
+                    <img class="fade-img" src="../assets/img/portrait-slughorn-480.webp" srcset="../assets/img/portrait-slughorn-240.webp 240w, ../assets/img/portrait-slughorn-480.webp 480w" sizes="(max-width: 860px) 30vw, 260px" width="480" height="640" alt="" loading="lazy" decoding="async">
                     <span>Horace Slughorn</span>
                 </a>
             </div>

@@ -8,7 +8,6 @@ const canvas = document.querySelector('.magic-canvas');
 const portrait = document.querySelector('[data-tilt]');
 const bg = document.querySelector('.stage-bg .hero-media');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 const magic = canvas && createMagic(canvas, config);
 
@@ -22,12 +21,14 @@ function render() {
   const nx = x / innerWidth - 0.5;
   const ny = y / innerHeight - 0.5;
 
+  // Read layout before writing any style, so the browser never has to
+  // recalculate layout in the middle of a frame.
+  const r = !reduce && portrait ? portrait.getBoundingClientRect() : null;
   body.style.setProperty('--mx', `${x}px`);
   body.style.setProperty('--my', `${y}px`);
 
   if (!reduce) {
-    if (portrait) {
-      const r = portrait.getBoundingClientRect();
+    if (r) {
       const px = (x - (r.left + r.width / 2)) / innerWidth;
       const py = (y - (r.top + r.height / 2)) / innerHeight;
       portrait.style.setProperty('--ry', `${(px * 22).toFixed(2)}deg`);
@@ -58,8 +59,11 @@ addEventListener('pointerdown', (e) => {
   portrait?.classList.add('is-pulsing');
 });
 
-// A little ambient magic around the portrait until the visitor moves.
-if (magic && portrait && !reduce) {
+// A little ambient magic around the portrait for the first minute, started
+// once the page has loaded and the browser is idle so it never delays the first paint.
+const whenIdle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 600));
+const afterLoad = (fn) => (document.readyState === 'complete' ? whenIdle(fn) : addEventListener('load', () => whenIdle(fn), { once: true }));
+if (magic && portrait && !reduce) afterLoad(() => {
   let idle = 0;
   const ambient = setInterval(() => {
     if (document.hidden) return;
@@ -67,8 +71,8 @@ if (magic && portrait && !reduce) {
     if (r.bottom < 0 || r.top > innerHeight) return;
     const a = Math.random() * Math.PI * 2;
     magic.emit(r.left + r.width / 2 + Math.cos(a) * r.width * 0.55, r.top + r.height / 2 + Math.sin(a) * r.height * 0.5, 1);
-    if (fine && ++idle > 400) clearInterval(ambient);
+    if (++idle > 400) clearInterval(ambient);
   }, 140);
-}
+});
 
 request();

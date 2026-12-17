@@ -2,7 +2,7 @@
 // Needs only Node and ffmpeg (with libwebp + libx264) on PATH. Re-run after
 // adding or replacing an original:  npm run optimize   (add --force to redo all)
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync, statSync, unlinkSync, readdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync, unlinkSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -28,11 +28,11 @@ const images = [
   ['HP-p1.png', 'page-1', [400], 78],
   ['HP-p2.png', 'page-2', [400], 78],
   ['HP-p3.png', 'page-3', [400], 78],
-  ...[1, 2, 3, 4, 5, 6, 7].map((n) => [`HP-b${n}.png`, `book-hp${n}`, [320, 600], 78]),
-  ['HP-CursedChild.png', 'book-hp8', [320, 600], 78, true],
-  ...[1, 2, 3].map((n) => [`FB-b${n}.png`, `book-fb${n}`, [320, 600], 78]),
-  ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => [`HP-m${n}.png`, `movie-hp${n}`, [400, 720], 76, true]),
-  ...[1, 2, 3].map((n) => [`FB-m${n}.png`, `movie-fb${n}`, [400, 720], 76, true]),
+  ...[1, 2, 3, 4, 5, 6, 7].map((n) => [`HP-b${n}.png`, `book-hp${n}`, [320, 440, 600], 78]),
+  ['HP-CursedChild.png', 'book-hp8', [320, 440, 600], 78, true],
+  ...[1, 2, 3].map((n) => [`FB-b${n}.png`, `book-fb${n}`, [320, 440, 600], 78]),
+  ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => [`HP-m${n}.png`, `movie-hp${n}`, [400, 480, 720], 76, true]),
+  ...[1, 2, 3].map((n) => [`FB-m${n}.png`, `movie-fb${n}`, [400, 480, 720], 76, true]),
   ...[1, 2, 3, 4].map((n) => [`HP-g${n}.png`, `game-${n}`, [480, 800], 78]),
   ['Harry-Potter-character.png', 'char-harry', [320, 500], 80],
   ['Hermione-Granger-character.png', 'char-hermione', [320, 500], 80],
@@ -58,7 +58,7 @@ function webImages() {
   for (const file of readdirSync(dir).filter((f) => /\.(png|jpe?g|webp)$/i.test(f))) {
     const name = file.replace(/\.[^.]+$/, '');
     if (name.startsWith('room-')) out.push([`../web/${file}`, name, [960, 1600], 70, true]);
-    else out.push([`../web/${file}`, `portrait-${name}`, [480, 900], 80]);
+    else out.push([`../web/${file}`, `portrait-${name}`, [240, 480, 640, 900], 80]);
   }
   return out;
 }
@@ -78,14 +78,18 @@ const previews = [
   ['FB/3/main/clip-005.mp4', 'fb3'],
 ];
 
-// Decorative fonts actually used by the CSS: [source, output]
+// Decorative fonts actually used by the CSS: [source, output]. They ship as
+// WOFF2 (about half the size), converted with Python's fontTools:
+//   pip install fonttools brotli   (or set PYTHON to a Python that has them)
+// Without it the existing WOFF2 files are kept as they are.
 const fonts = [
-  ['Crimes of Grindelwald.otf', 'grindelwald.otf'],
-  ['Animales Fantastic.otf', 'beasts.otf'],
-  ['HarryPotter.ttf', 'harry-potter.ttf'],
-  ['jlrsnitch.ttf', 'snitch.ttf'],
-  ['WizardWorldSimplified-Kxr7.ttf', 'wizarding-world.ttf'],
+  ['Crimes of Grindelwald.otf', 'grindelwald.woff2'],
+  ['Animales Fantastic.otf', 'beasts.woff2'],
+  ['HarryPotter.ttf', 'harry-potter.woff2'],
+  ['jlrsnitch.ttf', 'snitch.woff2'],
+  ['WizardWorldSimplified-Kxr7.ttf', 'wizarding-world.woff2'],
 ];
+const PYTHON = process.env.PYTHON || 'python';
 
 function ff(args) {
   const r = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...args], { stdio: 'inherit' });
@@ -162,11 +166,22 @@ for (const [src, name] of previews) {
     ff(['-ss', '1', '-i', input, '-frames:v', '1', '-vf', 'scale=1280:-2', '-c:v', 'libwebp', '-quality', '70', poster]);
     console.log('img  ', 'wands-ready-poster.webp', kb(poster));
   }
+  // A smaller poster for phones (see data-poster-small in index.html).
+  const small = join(OUT, 'img', 'wands-ready-poster-640.webp');
+  if (!fresh(input, small)) {
+    ff(['-ss', '1', '-i', input, '-frames:v', '1', '-vf', 'scale=640:-2:flags=lanczos', '-c:v', 'libwebp', '-quality', '72', small]);
+    console.log('img  ', 'wands-ready-poster-640.webp', kb(small));
+  }
 }
 
 for (const [src, name] of fonts) {
   const out = join(OUT, 'fonts', name);
-  if (!fresh(join(RAW, 'fonts', src), out)) copyFileSync(join(RAW, 'fonts', src), out);
+  const input = join(RAW, 'fonts', src);
+  if (fresh(input, out)) continue;
+  const py = 'import sys\nfrom fontTools.ttLib import TTFont\nf = TTFont(sys.argv[1])\nf.flavor = "woff2"\nf.save(sys.argv[2])';
+  const res = spawnSync(PYTHON, ['-c', py, input, out], { stdio: 'inherit' });
+  if (res.status === 0) console.log('font ', name, kb(out));
+  else console.warn(`font  ${name}: skipped (needs fontTools and brotli for ${PYTHON})`);
 }
 // Inline each background's tiny placeholder into the pages that use it:
 //   <div ... data-lqip="name" style="background-image:url(...)">

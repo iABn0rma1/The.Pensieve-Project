@@ -38,7 +38,7 @@
     <link rel="stylesheet" href="../css/book.css">
     <script type="module" src="../js/main.js"></script>
     <script type="module" src="../js/spells.js"></script>
-    <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+    <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}],"prerender":[{"where":{"href_matches":"/*"},"eagerness":"conservative"}]}</script>
 </head>
 
 <body class="book-page fx-duel series-hp" style="--s1:#ff3030;--s2:#ffc2c2;--s3:#2dff6a" data-spell="{&quot;effect&quot;:&quot;duel&quot;,&quot;colors&quot;:[&quot;#ff3030&quot;,&quot;#ffc2c2&quot;,&quot;#2dff6a&quot;,&quot;#b8ffcf&quot;]}">
@@ -67,8 +67,8 @@
         <section class="spell-hero">
             <div class="book3d" data-book>
                 <div class="book3d__inner">
-                    <img class="book3d__cover fade-img" src="../assets/img/book-hp7-600.webp" srcset="../assets/img/book-hp7-320.webp 320w, ../assets/img/book-hp7-600.webp 600w"
-                        sizes="(max-width: 860px) 56vw, 340px" alt="Harry Potter: The Deathly Hallows" fetchpriority="high" decoding="async">
+                    <img class="book3d__cover fade-img" src="../assets/img/book-hp7-600.webp" srcset="../assets/img/book-hp7-320.webp 320w, ../assets/img/book-hp7-440.webp 440w, ../assets/img/book-hp7-600.webp 600w"
+                        sizes="(max-width: 860px) min(56vw, 280px), 340px" width="600" height="920" alt="Harry Potter: The Deathly Hallows" fetchpriority="high" decoding="async">
                     <span class="book3d__spine" aria-hidden="true"></span>
                 </div>
             </div>

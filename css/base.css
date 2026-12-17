@@ -7,11 +7,11 @@
 @font-face { font-family: Poppins; src: url(../assets/fonts/poppins-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: Poppins; src: url(../assets/fonts/poppins-latin-500-normal.woff2) format('woff2'); font-weight: 500; font-display: swap; }
 @font-face { font-family: Poppins; src: url(../assets/fonts/poppins-latin-600-normal.woff2) format('woff2'); font-weight: 600 900; font-display: swap; }
-@font-face { font-family: Grindelwald; src: url(../assets/fonts/grindelwald.otf) format('opentype'); font-display: swap; }
-@font-face { font-family: Beasts; src: url(../assets/fonts/beasts.otf) format('opentype'); font-display: swap; }
-@font-face { font-family: HarryPotter; src: url(../assets/fonts/harry-potter.ttf) format('truetype'); font-display: swap; }
-@font-face { font-family: Snitch; src: url(../assets/fonts/snitch.ttf) format('truetype'); font-display: swap; }
-@font-face { font-family: WizardingWorld; src: url(../assets/fonts/wizarding-world.ttf) format('truetype'); font-display: swap; }
+@font-face { font-family: Grindelwald; src: url(../assets/fonts/grindelwald.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Beasts; src: url(../assets/fonts/beasts.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: HarryPotter; src: url(../assets/fonts/harry-potter.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Snitch; src: url(../assets/fonts/snitch.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: WizardingWorld; src: url(../assets/fonts/wizarding-world.woff2) format('woff2'); font-display: swap; }
 
 :root {
   --bg: #05060d;

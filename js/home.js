@@ -52,7 +52,10 @@ if (film) {
     film.controls = true; // no autoplay: let the visitor start it
   } else {
     const SHOWN = 0.24;
-    let scrolled = window.scrollY > 0;
+    // Checked after the first frame: reading the scroll position during
+    // start-up forces an early layout.
+    let scrolled = false;
+    requestAnimationFrame(() => { if (!scrolled && window.scrollY > 0) { scrolled = true; warm(); sync(); } });
     let inView = false;
 
     const sync = () => {
@@ -61,17 +64,19 @@ if (film) {
       else if (!want && !film.paused) film.pause();
     };
 
-    // Start fetching a little before it is needed, so it plays straight away.
-    new IntersectionObserver(([e], io) => {
-      if (e.isIntersecting) { film.preload = 'auto'; io.disconnect(); }
-    }, { rootMargin: '0px 0px 50% 0px' }).observe(film);
+    // Start fetching a little before it is needed, so it plays straight away,
+    // but only once the visitor scrolls: the film overlaps the hero, so without
+    // that check every visit would download it while the hero is still loading.
+    let near = false;
+    const warm = () => { if (near && scrolled && film.preload !== 'auto') film.preload = 'auto'; };
+    new IntersectionObserver(([e]) => { near = e.isIntersecting; warm(); }, { rootMargin: '0px 0px 50% 0px' }).observe(film);
 
     new IntersectionObserver(([e]) => {
       inView = e.intersectionRatio >= SHOWN;
       sync();
     }, { threshold: [0, SHOWN, 0.5, 1] }).observe(film);
 
-    if (!scrolled) addEventListener('scroll', () => { scrolled = true; sync(); }, { passive: true, once: true });
+    addEventListener('scroll', () => { scrolled = true; warm(); sync(); }, { passive: true, once: true });
 
     // Sound toggle, bottom left. A click is a user gesture, so the browser
     // lets the film play with sound from then on.
@@ -91,6 +96,7 @@ if (film) {
       film.muted = !film.muted;
       showSound();
       scrolled = true; // they can see it, so let it play
+      near = true; warm();
       sync();
     });
     showSound();

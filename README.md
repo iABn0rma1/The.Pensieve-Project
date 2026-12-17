@@ -29,7 +29,7 @@ npm run dev        # serves the site at http://localhost:5173
 
 ### Images and video
 
-Originals live in `raw-assets/` and are not loaded by the site. `npm run optimize` (needs [ffmpeg](https://ffmpeg.org) on your PATH) turns them into the WebP images, short preview clips and placeholders in `assets/`. Run it again after adding or replacing an original, then commit the files it writes.
+Originals live in `raw-assets/` and are not loaded by the site. `npm run optimize` (needs [ffmpeg](https://ffmpeg.org) on your PATH) turns them into the WebP images, short preview clips and placeholders in `assets/`. Run it again after adding or replacing an original, then commit the files it writes. The decorative fonts are converted to WOFF2 with Python's fontTools (`pip install fonttools brotli`, or set `PYTHON` to a Python that has them); without it the existing WOFF2 files are left alone.
 
 ### Send an Owl form
 

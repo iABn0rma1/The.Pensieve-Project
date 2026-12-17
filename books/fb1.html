@@ -38,7 +38,7 @@
     <link rel="stylesheet" href="../css/book.css">
     <script type="module" src="../js/main.js"></script>
     <script type="module" src="../js/spells.js"></script>
-    <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+    <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}],"prerender":[{"where":{"href_matches":"/*"},"eagerness":"conservative"}]}</script>
 </head>
 
 <body class="book-page fx-rain series-fb" style="--s1:#bfe9ff;--s2:#7fd1ff;--s3:#e9f8ff" data-spell="{&quot;effect&quot;:&quot;rain&quot;,&quot;colors&quot;:[&quot;#bfe9ff&quot;,&quot;#7fd1ff&quot;,&quot;#e9f8ff&quot;,&quot;#9be7ff&quot;]}">
@@ -67,8 +67,8 @@
         <section class="spell-hero">
             <div class="book3d" data-book>
                 <div class="book3d__inner">
-                    <img class="book3d__cover fade-img" src="../assets/img/book-fb1-600.webp" srcset="../assets/img/book-fb1-320.webp 320w, ../assets/img/book-fb1-600.webp 600w"
-                        sizes="(max-width: 860px) 56vw, 340px" alt="Fantastic Beasts: Fantastic Beasts and Where to Find Them" fetchpriority="high" decoding="async">
+                    <img class="book3d__cover fade-img" src="../assets/img/book-fb1-600.webp" srcset="../assets/img/book-fb1-320.webp 320w, ../assets/img/book-fb1-440.webp 440w, ../assets/img/book-fb1-600.webp 600w"
+                        sizes="(max-width: 860px) min(56vw, 280px), 340px" width="585" height="956" alt="Fantastic Beasts: Fantastic Beasts and Where to Find Them" fetchpriority="high" decoding="async">
                     <span class="book3d__spine" aria-hidden="true"></span>
                 </div>
             </div>
