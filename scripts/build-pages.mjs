@@ -83,6 +83,7 @@ const nav = `    <a class="skip-link" href="#main">Skip to content</a>
             <li><a href="../">Platform 9¾</a></li>
             <li><a href="../restricted-section">The Restricted Section</a></li>
             <li><a href="../order-of-merlin">Order of Merlin</a></li>
+            <li><a href="../sorting-hat">The Sorting Hat</a></li>
             <li><a href="../send-an-owl">Send an Owl</a></li>
         </ul>
     </nav>

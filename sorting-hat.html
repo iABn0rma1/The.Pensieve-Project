@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Sorting Hat · The Pensieve</title>
+    <meta name="theme-color" content="#05060d">
+    <meta name="description" content="Get sorted into your Hogwarts house, and find your wand, your Patronus and your familiar.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="The Sorting Hat · The Pensieve Project">
+    <meta property="og:image" content="https://the-pensieve.netlify.app/assets/img/preview.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="assets/favicon/site.webmanifest">
+
+    <script>document.documentElement.classList.add('js')</script>
+    <style>
+        html{background:radial-gradient(ellipse 90% 60% at 50% -10%,#16204a 0%,rgba(5,6,13,0) 70%) fixed,#05060d;color:#f4f1e8;color-scheme:dark}
+        body::before,body::after{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none}
+        body::before{opacity:.7;background-image:radial-gradient(1px 1px at 23px 41px,#fff,transparent),radial-gradient(1px 1px at 97px 13px,#fff,transparent),radial-gradient(1.4px 1.4px at 151px 103px,#fff,transparent),radial-gradient(1px 1px at 61px 139px,#cfd8ff,transparent),radial-gradient(1px 1px at 197px 67px,#fff,transparent),radial-gradient(1.2px 1.2px at 131px 187px,#ffe9c4,transparent);background-size:211px 211px,173px 173px,263px 263px,229px 229px,307px 307px,353px 353px}
+        body::after{background-image:radial-gradient(1.6px 1.6px at 41px 83px,#fff,transparent),radial-gradient(1.3px 1.3px at 167px 29px,#fff,transparent),radial-gradient(1.8px 1.8px at 113px 211px,#dfe6ff,transparent);background-size:281px 281px,331px 331px,419px 419px;animation:twinkle 4.5s ease-in-out infinite alternate}
+        @keyframes twinkle{from{opacity:.15}to{opacity:1}}
+        .page-hero{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
+        .hero-media{position:absolute;inset:0;z-index:-2;background:center/cover no-repeat}
+        .hero-media::before{content:"";position:absolute;inset:-40px;background:inherit;filter:blur(20px)}
+        .hero-media>img{position:absolute;inset:0;z-index:1;width:100%;height:100%;max-width:none;object-fit:cover}
+        .js .hero-img{opacity:0;transition:opacity .9s ease}
+        .js .hero-img.is-loaded{opacity:1}
+    </style>
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/poppins-latin-400-normal.woff2" crossorigin>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/sorting.css">
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/sorting.js"></script>
+    <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}],"prerender":[{"where":{"href_matches":"/*"},"eagerness":"conservative"}]}</script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <nav class="site-nav" aria-label="Main">
+        <a class="site-nav__logo" href="./" aria-label="The Pensieve Project: home">Gi</a>
+        <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span></span><span class="visually-hidden">Menu</span></button>
+        <ul class="site-nav__links" id="nav-links">
+            <li><a href="./">Platform 9¾</a></li>
+            <li><a href="restricted-section">The Restricted Section</a></li>
+            <li><a href="order-of-merlin">Order of Merlin</a></li>
+            <li><a href="sorting-hat">The Sorting Hat</a></li>
+            <li><a href="send-an-owl">Send an Owl</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-hero sorting-hero">
+        <!-- The Great Hall: enchanted ceiling (the page's starfield) and floating candles. -->
+        <div class="candles" aria-hidden="true"></div>
+        <div class="sorting-hero__content">
+            <svg class="hat" viewBox="0 0 200 170" aria-hidden="true">
+                <defs>
+                    <linearGradient id="hat-cloth" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#6b5235" />
+                        <stop offset=".55" stop-color="#4a3622" />
+                        <stop offset="1" stop-color="#2b1e12" />
+                    </linearGradient>
+                </defs>
+                <path class="hat__body" fill="url(#hat-cloth)" d="M100 6c6 10 4 22 14 34 9 11 6 24 13 36 6 10 12 18 13 30 1 8 14 14 26 22 9 6 8 14-4 18-24 8-58 10-90 8-30-2-52-6-58-12-6-6 4-12 16-18 12-6 18-14 20-26 2-14 12-22 14-34 2-12-2-22 6-34 8-10 20-14 30-24z" />
+                <path class="hat__fold" d="M58 118c18 6 54 8 84 0M66 96c10 6 26 8 40 4M78 70c8 4 18 4 26 0M88 44c6 2 12 2 16-2" />
+                <path class="hat__brim" d="M30 136c30 10 110 12 142-2" />
+                <g class="hat__face">
+                    <path d="M78 92c6-5 13-5 18 0" />
+                    <path d="M108 90c6-5 13-5 18 1" />
+                    <path class="hat__mouth" d="M84 112c12 7 26 7 36-1" />
+                </g>
+            </svg>
+            <p class="sorting-hero__kicker">The Great Hall</p>
+            <h1>The Sorting Hat</h1>
+            <p class="sorting-hero__lead">Find your house, your wand, your Patronus and your familiar. Answer honestly; the Hat can tell.</p>
+            <a class="btn" href="#ceremonies">Step forward <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="scroll-cue" aria-hidden="true"></div>
+    </header>
+
+    <main id="main">
+        <section class="section" id="ceremonies" aria-labelledby="ceremonies-title">
+            <h2 class="section-title" id="ceremonies-title" data-reveal>Four Ceremonies</h2>
+            <p class="section-lead" data-reveal>Each takes a minute or two. Music plays while you choose; the speaker button turns it off.</p>
+            <div class="ceremonies" data-ceremonies></div>
+            <noscript><p class="section-lead">The ceremonies need JavaScript turned on.</p></noscript>
+        </section>
+
+        <section class="section profile" id="profile" aria-labelledby="profile-title" hidden>
+            <h2 class="section-title" id="profile-title">Your Wizarding Profile</h2>
+            <div class="profile__card" data-profile></div>
+        </section>
+
+        <section class="section" id="lore" aria-labelledby="lore-title">
+            <h2 class="section-title" id="lore-title" data-reveal>The Lore</h2>
+            <p class="section-lead" data-reveal>What the Hat, Ollivander and every Patronus charm are looking for.</p>
+            <div class="lore" data-lore></div>
+        </section>
+    </main>
+
+    <dialog class="quiz" aria-labelledby="quiz-title">
+        <div class="quiz__inner">
+            <header class="quiz__bar">
+                <p class="quiz__title" id="quiz-title"></p>
+                <button class="quiz__icon-btn quiz__sound" type="button" aria-pressed="true" aria-label="Turn music off">
+                    <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M19 5a10 10 0 0 1 0 14" /></svg>
+                    <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" /><path d="m23 9-6 6" /><path d="m17 9 6 6" /></svg>
+                </button>
+                <button class="quiz__icon-btn quiz__close" type="button" aria-label="Close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+                </button>
+            </header>
+            <div class="quiz__progress" aria-hidden="true"><span></span></div>
+            <div class="quiz__stage" data-stage aria-live="polite"></div>
+        </div>
+    </dialog>
+
+    <footer class="site-footer">
+        The Pensieve Project
+    </footer>
+</body>
+
+</html>
