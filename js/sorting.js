@@ -306,7 +306,97 @@ function swap(html, after) {
   setTimeout(apply, 220);
 }
 
+// Every ceremony has its own full-screen scene, loaded when it is first opened.
+const SCENES = {
+  house: () => import('./great-hall.js').then((m) => m.runHall),
+  wand: () => import('./wand-shop.js').then((m) => m.runShop),
+  patronus: () => import('./forest.js').then((m) => m.runForest),
+  familiar: () => import('./owlery.js').then((m) => m.runOwlery),
+};
+const AGAIN = { house: 'Sit under the Hat again', wand: 'Visit the shop again', patronus: 'Walk again', familiar: 'Climb again' };
+
+// The result as it appears over the scene.
+function sceneResult(type, r) {
+  let body;
+  if (type === 'house') {
+    const h = house(r.id);
+    const bars = Object.keys(HOUSES).sort((a, b) => r.pct[b] - r.pct[a]).map((id) => `
+      <li style="--c:${HOUSES[id].accent};--w:${r.pct[id]}%"><span>${HOUSES[id].name}</span><span class="bar"><span></span></span><span>${r.pct[id]}%</span></li>`).join('');
+    body = `
+      <img class="exp__result-crest" src="assets/img/${h.crest}-180.webp" width="180" height="180" alt="">
+      <p class="reveal__kicker">The Hat has decided</p>
+      <h2 class="exp__result-name">${h.name}</h2>
+      <p class="exp__result-text">${esc(h.blurb)}</p>
+      <ul class="exp__bars" aria-label="How the Hat weighed you">${bars}</ul>`;
+  } else if (type === 'wand') {
+    const w = wood(r.wood), c = CORES[r.core];
+    body = `
+      <p class="reveal__kicker">The wand has chosen</p>
+      <h2 class="exp__result-name">${w.name}</h2>
+      <p class="exp__result-spec">${c.name} core · ${inches(r.length)} · ${r.flex}</p>
+      <p class="exp__result-text">${esc(w.note)}</p>`;
+  } else if (type === 'patronus') {
+    const p = patronus(r.id);
+    body = `
+      <p class="reveal__kicker">Your Patronus</p>
+      <h2 class="exp__result-name">${p.name}</h2>
+      <p class="exp__result-text">${esc(p.note)}</p>`;
+  } else {
+    const f = FAMILIARS[r.id];
+    body = `
+      <p class="reveal__kicker">Your companion at Hogwarts</p>
+      <h2 class="exp__result-name">${f.name}</h2>
+      <p class="exp__result-text">${esc(f.note)}</p>`;
+  }
+  const next = ORDER.find((t) => !results[t]);
+  return `${body}
+    <div class="exp__actions">
+      ${next ? `<button type="button" class="btn" data-action="next">Next: ${QUIZZES[next].title} →</button>` : ''}
+      <button type="button" class="link-btn" data-action="again">${AGAIN[type]}</button>
+      <button type="button" class="link-btn" data-action="profile">See my profile</button>
+    </div>`;
+}
+
+let opening = false;
+async function openScene(type) {
+  if (opening) return;
+  opening = true;
+  let run;
+  try { run = await SCENES[type](); } finally { opening = false; }
+  const quiz = QUIZZES[type];
+  if (dialog.open) dialog.close();
+  music.setMuted(!musicOn);
+  run({
+    quiz, music, musicOn,
+    onMusicToggle: (on) => {
+      musicOn = on;
+      try { localStorage.setItem('pensieve-music', on ? 'on' : 'off'); } catch { /* ignore */ }
+      music.setMuted(!on);
+      showSound();
+    },
+    score: (answers) => {
+      const r = SCORERS[type](answers, quiz);
+      return type === 'patronus' ? { ...r, emoji: patronus(r.id).emoji } : r;
+    },
+    onResult: (r) => {
+      const { emoji, ...keep } = r;
+      results = { ...results, [type]: { ...keep, at: Date.now() } };
+      save(results);
+      renderCards();
+      renderProfile();
+    },
+    resultHTML: (r) => sceneResult(type, r),
+    onAction: (action, exp) => {
+      exp.close();
+      if (action === 'next') { const next = ORDER.find((t) => !results[t]); if (next) open(next); }
+      else if (action === 'again') openScene(type);
+      else profile.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    },
+  });
+}
+
 function open(type) {
+  if (SCENES[type]) { openScene(type); return; }
   const quiz = QUIZZES[type];
   stopPatronus?.();
   // Shuffle the options of every question, remembering their original index.
