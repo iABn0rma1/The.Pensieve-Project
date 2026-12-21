@@ -107,7 +107,7 @@ p { margin: 0 0 1em; }
 .site-nav.is-open .site-nav__toggle span::before { transform: translateY(7px) rotate(45deg); }
 .site-nav.is-open .site-nav__toggle span::after { transform: translateY(-7px) rotate(-45deg); }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .site-nav__toggle { display: block; }
   .site-nav__links {
     position: absolute; top: var(--nav-h); left: 0; right: 0;

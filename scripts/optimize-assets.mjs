@@ -174,6 +174,19 @@ for (const [src, name] of previews) {
   }
 }
 
+// House crests for the Sorting Hat page, cut from the houses banner:
+// [house, x, y] of a 180px square around each crest in Houses.png (1280×370).
+const crests = [['slytherin', 58, 93], ['ravenclaw', 388, 92], ['gryffindor', 708, 93], ['hufflepuff', 1035, 93]];
+{
+  const input = join(RAW, 'img', 'Houses.png');
+  for (const [house, x, y] of crests) {
+    const out = join(OUT, 'img', `crest-${house}-180.webp`);
+    if (fresh(input, out)) continue;
+    ff(['-i', input, '-vf', `crop=180:180:${x}:${y}`, '-c:v', 'libwebp', '-quality', '82', out]);
+    console.log('img  ', `crest-${house}-180.webp`, kb(out));
+  }
+}
+
 for (const [src, name] of fonts) {
   const out = join(OUT, 'fonts', name);
   const input = join(RAW, 'fonts', src);
