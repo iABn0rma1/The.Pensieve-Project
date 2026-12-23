@@ -4,6 +4,7 @@
 // visitor's profile. Music plays while a ceremony is open.
 import { HOUSES, WOODS, CORES, FLEX, PATRONUSES, FAMILIARS, QUIZZES } from './sorting-data.js';
 import { createMusic } from './sorting-music.js';
+import { SCORERS } from './sorting-score.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const STORE = 'pensieve-sorting';
@@ -60,71 +61,7 @@ const coreIcon = (id, cls = '') => `<svg class="core-icon ${cls}" viewBox="0 0 2
 const inches = (n) => { const whole = Math.floor(n), frac = n - whole; return `${whole}${['', '¼', '½', '¾'][Math.round(frac * 4)] || ''} inches`; };
 
 /* ---------------------------------------------------------------- scoring */
-function tally(answers, quiz) {
-  const sum = {};
-  answers.forEach((choice, i) => {
-    const opt = quiz.questions[i].options[choice];
-    for (const [k, v] of Object.entries(opt.score)) sum[k] = (sum[k] || 0) + v;
-  });
-  return sum;
-}
-
-// Cosine similarity between the visitor's points and a profile of traits.
-function similarity(points, traits) {
-  let dot = 0, a = 0, b = 0;
-  for (const k of new Set([...Object.keys(points), ...Object.keys(traits)])) {
-    const x = points[k] || 0, y = traits[k] || 0;
-    dot += x * y; a += x * x; b += y * y;
-  }
-  return a && b ? dot / Math.sqrt(a * b) : 0;
-}
-
-// Highest score wins; a tie goes to whichever the latest answers favoured.
-function winner(keys, sum, answers, quiz) {
-  const best = Math.max(...keys.map((k) => sum[k] || 0));
-  const tied = keys.filter((k) => (sum[k] || 0) === best);
-  for (let i = answers.length - 1; i >= 0 && tied.length > 1; i--) {
-    const s = quiz.questions[i].options[answers[i]].score;
-    const top = Math.max(...tied.map((k) => s[k] || 0));
-    if (top > 0) return tied.find((k) => (s[k] || 0) === top);
-  }
-  return tied[0];
-}
-
-const SCORERS = {
-  house(answers, quiz) {
-    const keys = Object.keys(HOUSES);
-    const sum = tally(answers, quiz);
-    const total = keys.reduce((n, k) => n + (sum[k] || 0), 0) || 1;
-    const pct = Object.fromEntries(keys.map((k) => [k, Math.round(((sum[k] || 0) / total) * 100)]));
-    return { id: winner(keys, sum, answers, quiz), pct };
-  },
-  wand(answers, quiz) {
-    const sum = tally(answers, quiz);
-    const traits = Object.fromEntries(Object.entries(sum).filter(([k]) => !k.includes(':') && k !== 'len' && k !== 'flex'));
-    const wood = WOODS.map((w) => [w.id, similarity(traits, w.traits)]).sort((a, b) => b[1] - a[1])[0][0];
-    const cores = Object.keys(CORES);
-    const best = Math.max(...cores.map((c) => sum[`core:${c}`] || 0));
-    const tied = cores.filter((c) => (sum[`core:${c}`] || 0) === best);
-    // Ties lean on temperament: fierce → dragon, curious → phoenix, otherwise unicorn.
-    const core = tied.length === 1 ? tied[0]
-      : tied.includes('dragon') && (traits.fierce || 0) >= (traits.curious || 0) && traits.fierce ? 'dragon'
-        : tied.includes('phoenix') && traits.curious ? 'phoenix' : tied.includes('unicorn') ? 'unicorn' : tied[0];
-    const raw = 11 + (sum.len || 0) * 0.75 + ((traits.fierce || 0) + (traits.ambitious || 0) - (traits.gentle || 0)) * 0.125;
-    const length = Math.min(14.5, Math.max(9, Math.round(raw * 4) / 4));
-    const flex = FLEX[Math.min(6, Math.max(0, Math.round((sum.flex || 0) / 1.4) + 3))];
-    return { wood, core, length, flex };
-  },
-  patronus(answers, quiz) {
-    const sum = tally(answers, quiz);
-    const ranked = PATRONUSES.map((p) => [p.id, similarity(sum, p.traits)]).sort((a, b) => b[1] - a[1]);
-    return { id: ranked[0][0] };
-  },
-  familiar(answers, quiz) {
-    const keys = Object.keys(FAMILIARS);
-    return { id: winner(keys, tally(answers, quiz), answers, quiz) };
-  },
-};
+// js/sorting-score.js
 
 /* -------------------------------------------------------- result markup */
 const house = (id) => HOUSES[id];
