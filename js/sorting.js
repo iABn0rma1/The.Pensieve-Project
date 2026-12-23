@@ -11,7 +11,15 @@ const ORDER = ['house', 'wand', 'patronus', 'familiar'];
 
 const load = () => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } };
 const save = (data) => { try { localStorage.setItem(STORE, JSON.stringify(data)); } catch { /* private mode */ } };
-let results = load();
+// A saved result whose house, wood or animal no longer exists is dropped,
+// so an old or edited save can't break the page.
+const VALID = {
+  house: (r) => HOUSES[r.id],
+  wand: (r) => WOODS.some((w) => w.id === r.wood) && CORES[r.core] && typeof r.length === 'number',
+  patronus: (r) => PATRONUSES.some((p) => p.id === r.id),
+  familiar: (r) => FAMILIARS[r.id],
+};
+let results = Object.fromEntries(Object.entries(load()).filter(([t, r]) => VALID[t] && r && VALID[t](r)));
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -257,22 +265,129 @@ function renderCards() {
 }
 
 const profile = document.querySelector('#profile');
+const shortInches = (n) => { const whole = Math.floor(n); return `${whole}${['', '¼', '½', '¾'][Math.round((n - whole) * 4)] || ''}″`; };
+
+// Everything the card and its shareable image show, in plain values.
+function profileData() {
+  const h = results.house && house(results.house.id);
+  const w = results.wand && wood(results.wand.wood);
+  const p = results.patronus && patronus(results.patronus.id);
+  const f = results.familiar && FAMILIARS[results.familiar.id];
+  return {
+    house: h && { id: results.house.id, name: h.name, traits: h.traits, color: h.color, color2: h.color2, accent: h.accent, crest: `assets/img/${h.crest}-180.webp` },
+    wand: w && { id: w.id, name: w.name, color: w.color, core: CORES[results.wand.core].name, spec: `${shortInches(results.wand.length)}, ${results.wand.flex}`, svg: wandIcon(w.id) },
+    patronus: p && { name: p.name, emoji: p.emoji },
+    familiar: f && { name: f.name, emoji: f.emoji },
+    host: location.host,
+    url: `${location.origin}/sorting-hat`,
+  };
+}
+
+function shareText(d) {
+  // Lower-case for the sentence, except proper names (English Oak).
+  const lower = (w) => w.split(' ').map((x) => (x === 'English' ? x : x.toLowerCase())).join(' ');
+  const an = (word) => `a${/^[aeiou]/i.test(word) ? 'n' : ''} ${lower(word)}`;
+  const bits = [
+    d.house && `I was sorted into ${d.house.name}`,
+    d.wand && `my wand is ${lower(d.wand.name)} with ${an(d.wand.core)} core`,
+    d.patronus && `my Patronus is ${an(d.patronus.name)}`,
+    d.familiar && `I'd bring ${an(d.familiar.name)} to Hogwarts`,
+  ].filter(Boolean);
+  const line = bits.length > 1 ? `${bits.slice(0, -1).join(', ')} and ${bits.at(-1)}` : bits[0];
+  return `${line[0].toUpperCase()}${line.slice(1)}. Find out yours at The Pensieve:`;
+}
+
 function renderProfile() {
   const done = ORDER.filter((t) => results[t]);
   profile.hidden = !done.length;
   if (!done.length) return;
-  const h = results.house && house(results.house.id);
+  const d = profileData();
+  const findOut = (t) => `<button class="link-btn" type="button" data-start="${t}">Find out</button>`;
+  const tile = (t, icon, name, sub) => `
+    <div class="pcard__tile${name ? '' : ' is-empty'}">
+      <span class="pcard__icon">${icon}</span>
+      <span class="pcard__label">${QUIZZES[t].title.replace('Your ', '')}</span>
+      ${name ? `<strong>${esc(name)}</strong>${sub || ''}` : findOut(t)}
+    </div>`;
+  const h = d.house;
   profile.querySelector('[data-profile]').innerHTML = `
-    <div class="profile__grid" ${h ? `style="--c:${h.color};--c2:${h.color2}"` : ''}>
-      ${ORDER.map((t) => {
-        const r = results[t];
-        if (!r) return `<div class="profile__item is-empty"><span class="profile__icon">?</span><span>${QUIZZES[t].title}</span><button class="link-btn" type="button" data-start="${t}">Find out</button></div>`;
-        const s = SUMMARY[t](r);
-        const extra = t === 'wand' ? `<span class="profile__sub">${inches(r.length)}, ${r.flex}</span>` : '';
-        return `<div class="profile__item"><span class="profile__icon">${s.icon}</span><span class="profile__label">${QUIZZES[t].title.replace('Your ', '')}</span><strong>${esc(s.label)}</strong>${extra}</div>`;
-      }).join('')}
+    <div class="pcard-frame"><article class="pcard" ${h ? `style="--c:${h.color};--c2:${h.color2};--a:${h.accent}"` : ''}>
+      <header class="pcard__top">
+        <span class="pcard__brand">The Pensieve</span>
+        <h2 class="pcard__title" id="profile-title">Wizarding Profile</h2>
+      </header>
+      <div class="pcard__house${h ? '' : ' is-empty'}">
+        ${h ? crest(h.id, 'pcard__crest') : '<span class="pcard__crest pcard__crest--empty">?</span>'}
+        <h3>${h ? h.name : 'House unknown'}</h3>
+        ${h ? `<p class="pcard__traits">${h.traits.join(' · ')}</p>` : findOut('house')}
+      </div>
+      <div class="pcard__tiles">
+        ${tile('wand', d.wand ? d.wand.svg : '?', d.wand?.name, d.wand && `<span class="pcard__sub">${d.wand.core}</span><span class="pcard__sub">${d.wand.spec}</span>`)}
+        ${tile('patronus', d.patronus ? spirit(d.patronus.emoji) : '?', d.patronus?.name)}
+        ${tile('familiar', d.familiar ? spirit(d.familiar.emoji, 'spirit--warm') : '?', d.familiar?.name)}
+      </div>
+      <footer class="pcard__foot">Get sorted at ${esc(d.host)}/sorting-hat</footer>
+    </article></div>
+    <div class="profile__actions">
+      <button class="btn" type="button" data-share>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Share
+      </button>
+      <button class="btn btn--ghost" type="button" data-save>Save image</button>
     </div>
+    <p class="profile__status" role="status" aria-live="polite"></p>
     <button class="link-btn profile__reset" type="button" data-reset>Forget my results</button>`;
+}
+
+// The shareable picture is drawn only when asked for (js/profile-share.js).
+const status = (msg) => { const el = profile.querySelector('.profile__status'); if (el) el.textContent = msg; };
+async function profileImage() {
+  const { drawProfile } = await import('./profile-share.js');
+  return drawProfile(profileData());
+}
+async function shareProfile(btn) {
+  const d = profileData();
+  const text = shareText(d);
+  // No share sheet (most desktop browsers): copy straight away, while the
+  // click still counts as permission to write to the clipboard.
+  if (!navigator.share) {
+    try {
+      await navigator.clipboard.writeText(`${text} ${d.url}`);
+      status('Copied to your clipboard: paste it anywhere to share.');
+    } catch {
+      status(`Share this link: ${d.url}`);
+    }
+    return;
+  }
+  btn.disabled = true;
+  try {
+    let file = null;
+    try { file = new File([await profileImage()], 'wizarding-profile.jpg', { type: 'image/jpeg' }); } catch { /* share without the picture */ }
+    if (file && navigator.canShare?.({ files: [file] })) {
+      // Some apps drop the url when a file is attached, so the link goes in the text too.
+      await navigator.share({ files: [file], title: 'My Wizarding Profile', text: `${text} ${d.url}` });
+    } else {
+      await navigator.share({ title: 'My Wizarding Profile', text, url: d.url });
+    }
+  } catch (err) {
+    if (err?.name !== 'AbortError') status('Sharing did not work here. Try Save image instead.');
+  } finally {
+    btn.disabled = false;
+  }
+}
+async function saveProfile(btn) {
+  btn.disabled = true;
+  try {
+    const url = URL.createObjectURL(await profileImage());
+    const a = Object.assign(document.createElement('a'), { href: url, download: 'wizarding-profile.jpg' });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    status('Saved as wizarding-profile.jpg.');
+  } catch {
+    status('The picture could not be made in this browser.');
+  } finally {
+    btn.disabled = false;
+  }
 }
 
 /* -------------------------------------------------------------- the quiz */
@@ -492,6 +607,10 @@ document.addEventListener('visibilitychange', () => (document.hidden ? music.pau
 document.addEventListener('click', (e) => {
   const start = e.target.closest('[data-start]');
   if (start) { open(start.dataset.start); return; }
+  const share = e.target.closest('[data-share]');
+  if (share) { shareProfile(share); return; }
+  const saveBtn = e.target.closest('[data-save]');
+  if (saveBtn) { saveProfile(saveBtn); return; }
   if (e.target.closest('[data-reset]')) {
     results = {};
     save(results);

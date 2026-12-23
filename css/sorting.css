@@ -74,26 +74,73 @@ button.btn { border: 0; font: inherit; font-weight: 500; cursor: pointer; }
 .link-btn { background: none; border: 0; padding: .4rem .2rem; color: var(--ink-dim); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .link-btn:hover { color: var(--ink); }
 
-/* ---------- Profile ---------- */
-.profile__card { display: grid; justify-items: center; gap: 1rem; }
-.profile__grid {
-  --c: #2a2f4a; --c2: var(--gold);
-  width: min(100%, 980px); display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1px;
-  border-radius: var(--radius); overflow: hidden; border: 1px solid color-mix(in srgb, var(--c2) 50%, transparent);
-  background: color-mix(in srgb, var(--c2) 35%, transparent);
-  box-shadow: 0 30px 80px -40px color-mix(in srgb, var(--c) 80%, #000);
+/* ---------- Profile ----------
+   One portrait card (4:5, the same shape as the picture people share) that
+   fits the screen below the nav, with Share and Save image under it. */
+.profile {
+  --card-w: min(100%, 540px, calc((100svh - var(--nav-h) - 9.5rem) * .8));
+  min-height: 100svh; padding-top: calc(var(--nav-h) + 1rem); padding-bottom: 1.5rem;
+  display: grid; align-content: center;
+  /* The nav floats over the page, so the section's own padding clears it:
+     cancel the page-wide scroll offset so the whole card lands on screen. */
+  scroll-margin-top: calc(-1 * var(--nav-h));
 }
-.profile__item {
-  display: grid; justify-items: center; align-content: center; gap: .35rem; text-align: center; min-height: 230px; padding: 1.5rem 1rem;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 30%, #070812), #070812);
+.pcard-frame { container-type: inline-size; width: max(var(--card-w), 280px); }
+.profile__card { display: grid; justify-items: center; gap: .9rem; }
+.pcard {
+  --c: #2a2f4a; --c2: var(--gold); --a: #7fb8ff;
+  position: relative; isolation: isolate;
+  width: 100%; aspect-ratio: 4 / 5;
+  display: grid; grid-template-rows: auto 1fr auto auto; justify-items: center;
+  padding: 7cqw 5cqw 5cqw; border-radius: 4cqw; overflow: hidden; text-align: center;
+  background:
+    radial-gradient(120% 70% at 50% 24%, color-mix(in srgb, var(--c) 85%, transparent), transparent 62%),
+    radial-gradient(1.2px 1.2px at 12% 18%, #fff9, transparent), radial-gradient(1px 1px at 82% 12%, #fff8, transparent),
+    radial-gradient(1.4px 1.4px at 70% 34%, #fff6, transparent), radial-gradient(1px 1px at 24% 62%, #fff7, transparent),
+    radial-gradient(1.2px 1.2px at 90% 58%, #fff6, transparent), radial-gradient(1px 1px at 8% 88%, #fff5, transparent),
+    linear-gradient(180deg, #0a0c1a, #05060d);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c2) 70%, transparent), 0 40px 100px -40px color-mix(in srgb, var(--a) 70%, #000);
 }
-.profile__icon { height: 120px; display: grid; place-items: center; font-size: 2.4rem; color: var(--ink-dim); }
-.profile__icon .crest { width: 100px; height: 100px; }
-.profile__icon .wand-icon { height: 120px; }
-.profile__label { font-size: .75rem; text-transform: uppercase; letter-spacing: .16em; color: var(--ink-dim); }
-.profile__item strong { font-family: WizardingWorld, serif; font-weight: 400; font-size: 1.35rem; }
-.profile__sub { font-size: .85rem; color: var(--ink-dim); }
-.profile__item.is-empty .profile__icon { opacity: .5; }
+.pcard::before {
+  content: ''; position: absolute; inset: 1.6cqw; border-radius: 2.6cqw; pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--c2) 35%, transparent);
+}
+.pcard__top { display: grid; gap: .6cqw; }
+.pcard__brand { font-size: 2.4cqw; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; color: var(--ink-dim); }
+.pcard__title { margin: 0; font-family: WizardingWorld, serif; font-weight: 400; font-size: 5.4cqw; line-height: 1.1; }
+.pcard__house { display: grid; justify-items: center; align-content: center; gap: 1.4cqw; }
+.pcard__crest {
+  width: 28cqw; height: 28cqw; border-radius: 50%;
+  box-shadow: 0 0 0 .5cqw var(--gold), 0 0 12cqw 2cqw color-mix(in srgb, var(--a) 45%, transparent);
+}
+.pcard__crest--empty { display: grid; place-items: center; font-family: WizardingWorld, serif; font-size: 14cqw; color: var(--ink-dim); background: #ffffff0f; }
+.pcard__house h3 {
+  margin: 1.2cqw 0 0; font-family: WizardingWorld, serif; font-weight: 400; font-size: 9.6cqw; line-height: 1;
+  text-transform: uppercase; text-shadow: 0 0 5cqw var(--a);
+}
+.pcard__traits { margin: 0; font-size: 3cqw; color: var(--ink-dim); }
+.pcard__tiles { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2cqw; margin-top: 3cqw; }
+.pcard__tile {
+  display: grid; justify-items: center; align-content: start; gap: .5cqw; padding: 3cqw 1.5cqw 3.4cqw;
+  border-radius: 2.4cqw; border: 1px solid color-mix(in srgb, var(--c2) 40%, transparent);
+  background: linear-gradient(180deg, #ffffff14, #ffffff05);
+}
+.pcard__icon { height: 19cqw; display: grid; place-items: center; font-family: WizardingWorld, serif; font-size: 9cqw; color: var(--ink-dim); }
+.pcard__icon .wand-icon { width: 3cqw; height: 18cqw; }
+.pcard__icon .spirit { font-size: 11cqw; }
+.pcard__label { font-size: 2cqw; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-dim); margin-top: 1cqw; }
+.pcard__tile strong { font-family: WizardingWorld, serif; font-weight: 400; font-size: 3.9cqw; line-height: 1.15; text-transform: uppercase; overflow-wrap: anywhere; }
+.pcard__sub { font-size: 2.3cqw; line-height: 1.3; color: var(--ink-dim); }
+.pcard__tile .link-btn, .pcard__house .link-btn { font-size: 3cqw; padding: 0; }
+.pcard__foot { margin-top: 3.4cqw; font-size: 2.5cqw; font-weight: 500; color: var(--gold); }
+.profile__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.profile__actions .btn { padding: .75rem 1.5rem; }
+.btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line, #ffffff33); }
+.btn--ghost:hover { background: #ffffff14; color: #fff; }
+.btn:disabled { opacity: .6; cursor: progress; transform: none; }
+.profile__status { margin: 0; min-height: 1.2em; font-size: .85rem; color: var(--ink-dim); text-align: center; }
+.profile__status:empty { display: none; }
+.profile__reset { font-size: .85rem; }
 
 /* ---------- Lore ---------- */
 .lore__tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 2rem; }
