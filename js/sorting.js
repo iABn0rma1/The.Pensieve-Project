@@ -4,6 +4,7 @@
 // visitor's profile. Music plays while a ceremony is open.
 import { HOUSES, WOODS, CORES, FLEX, PATRONUSES, FAMILIARS, QUIZZES } from './sorting-data.js';
 import { createMusic } from './sorting-music.js';
+import { SCORERS } from './sorting-score.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const STORE = 'pensieve-sorting';
@@ -11,7 +12,15 @@ const ORDER = ['house', 'wand', 'patronus', 'familiar'];
 
 const load = () => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } };
 const save = (data) => { try { localStorage.setItem(STORE, JSON.stringify(data)); } catch { /* private mode */ } };
-let results = load();
+// A saved result whose house, wood or animal no longer exists is dropped,
+// so an old or edited save can't break the page.
+const VALID = {
+  house: (r) => HOUSES[r.id],
+  wand: (r) => WOODS.some((w) => w.id === r.wood) && CORES[r.core] && typeof r.length === 'number',
+  patronus: (r) => PATRONUSES.some((p) => p.id === r.id),
+  familiar: (r) => FAMILIARS[r.id],
+};
+let results = Object.fromEntries(Object.entries(load()).filter(([t, r]) => VALID[t] && r && VALID[t](r)));
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -52,71 +61,7 @@ const coreIcon = (id, cls = '') => `<svg class="core-icon ${cls}" viewBox="0 0 2
 const inches = (n) => { const whole = Math.floor(n), frac = n - whole; return `${whole}${['', '¼', '½', '¾'][Math.round(frac * 4)] || ''} inches`; };
 
 /* ---------------------------------------------------------------- scoring */
-function tally(answers, quiz) {
-  const sum = {};
-  answers.forEach((choice, i) => {
-    const opt = quiz.questions[i].options[choice];
-    for (const [k, v] of Object.entries(opt.score)) sum[k] = (sum[k] || 0) + v;
-  });
-  return sum;
-}
-
-// Cosine similarity between the visitor's points and a profile of traits.
-function similarity(points, traits) {
-  let dot = 0, a = 0, b = 0;
-  for (const k of new Set([...Object.keys(points), ...Object.keys(traits)])) {
-    const x = points[k] || 0, y = traits[k] || 0;
-    dot += x * y; a += x * x; b += y * y;
-  }
-  return a && b ? dot / Math.sqrt(a * b) : 0;
-}
-
-// Highest score wins; a tie goes to whichever the latest answers favoured.
-function winner(keys, sum, answers, quiz) {
-  const best = Math.max(...keys.map((k) => sum[k] || 0));
-  const tied = keys.filter((k) => (sum[k] || 0) === best);
-  for (let i = answers.length - 1; i >= 0 && tied.length > 1; i--) {
-    const s = quiz.questions[i].options[answers[i]].score;
-    const top = Math.max(...tied.map((k) => s[k] || 0));
-    if (top > 0) return tied.find((k) => (s[k] || 0) === top);
-  }
-  return tied[0];
-}
-
-const SCORERS = {
-  house(answers, quiz) {
-    const keys = Object.keys(HOUSES);
-    const sum = tally(answers, quiz);
-    const total = keys.reduce((n, k) => n + (sum[k] || 0), 0) || 1;
-    const pct = Object.fromEntries(keys.map((k) => [k, Math.round(((sum[k] || 0) / total) * 100)]));
-    return { id: winner(keys, sum, answers, quiz), pct };
-  },
-  wand(answers, quiz) {
-    const sum = tally(answers, quiz);
-    const traits = Object.fromEntries(Object.entries(sum).filter(([k]) => !k.includes(':') && k !== 'len' && k !== 'flex'));
-    const wood = WOODS.map((w) => [w.id, similarity(traits, w.traits)]).sort((a, b) => b[1] - a[1])[0][0];
-    const cores = Object.keys(CORES);
-    const best = Math.max(...cores.map((c) => sum[`core:${c}`] || 0));
-    const tied = cores.filter((c) => (sum[`core:${c}`] || 0) === best);
-    // Ties lean on temperament: fierce → dragon, curious → phoenix, otherwise unicorn.
-    const core = tied.length === 1 ? tied[0]
-      : tied.includes('dragon') && (traits.fierce || 0) >= (traits.curious || 0) && traits.fierce ? 'dragon'
-        : tied.includes('phoenix') && traits.curious ? 'phoenix' : tied.includes('unicorn') ? 'unicorn' : tied[0];
-    const raw = 11 + (sum.len || 0) * 0.75 + ((traits.fierce || 0) + (traits.ambitious || 0) - (traits.gentle || 0)) * 0.125;
-    const length = Math.min(14.5, Math.max(9, Math.round(raw * 4) / 4));
-    const flex = FLEX[Math.min(6, Math.max(0, Math.round((sum.flex || 0) / 1.4) + 3))];
-    return { wood, core, length, flex };
-  },
-  patronus(answers, quiz) {
-    const sum = tally(answers, quiz);
-    const ranked = PATRONUSES.map((p) => [p.id, similarity(sum, p.traits)]).sort((a, b) => b[1] - a[1]);
-    return { id: ranked[0][0] };
-  },
-  familiar(answers, quiz) {
-    const keys = Object.keys(FAMILIARS);
-    return { id: winner(keys, tally(answers, quiz), answers, quiz) };
-  },
-};
+// js/sorting-score.js
 
 /* -------------------------------------------------------- result markup */
 const house = (id) => HOUSES[id];
@@ -248,7 +193,7 @@ function renderCards() {
         <div class="ceremony__icon">${s ? s.icon : PLACEHOLDER[type]}</div>
         <h3>${quiz.title}</h3>
         <p class="ceremony__lead">${s ? `<strong>${esc(s.label)}</strong>` : esc(quiz.lead)}</p>
-        <p class="ceremony__count">${quiz.questions.length} questions</p>
+        <p class="ceremony__count">${quiz.pick} questions</p>
         <button class="btn ceremony__btn" type="button" data-start="${type}">${r ? 'Try again' : 'Begin'}</button>
       </article>`;
   }).join('');
@@ -257,22 +202,129 @@ function renderCards() {
 }
 
 const profile = document.querySelector('#profile');
+const shortInches = (n) => { const whole = Math.floor(n); return `${whole}${['', '¼', '½', '¾'][Math.round((n - whole) * 4)] || ''}″`; };
+
+// Everything the card and its shareable image show, in plain values.
+function profileData() {
+  const h = results.house && house(results.house.id);
+  const w = results.wand && wood(results.wand.wood);
+  const p = results.patronus && patronus(results.patronus.id);
+  const f = results.familiar && FAMILIARS[results.familiar.id];
+  return {
+    house: h && { id: results.house.id, name: h.name, traits: h.traits, color: h.color, color2: h.color2, accent: h.accent, crest: `assets/img/${h.crest}-180.webp` },
+    wand: w && { id: w.id, name: w.name, color: w.color, core: CORES[results.wand.core].name, spec: `${shortInches(results.wand.length)}, ${results.wand.flex}`, svg: wandIcon(w.id) },
+    patronus: p && { name: p.name, emoji: p.emoji },
+    familiar: f && { name: f.name, emoji: f.emoji },
+    host: location.host,
+    url: `${location.origin}/sorting-hat`,
+  };
+}
+
+function shareText(d) {
+  // Lower-case for the sentence, except proper names (English Oak).
+  const lower = (w) => w.split(' ').map((x) => (x === 'English' ? x : x.toLowerCase())).join(' ');
+  const an = (word) => `a${/^[aeiou]/i.test(word) ? 'n' : ''} ${lower(word)}`;
+  const bits = [
+    d.house && `I was sorted into ${d.house.name}`,
+    d.wand && `my wand is ${lower(d.wand.name)} with ${an(d.wand.core)} core`,
+    d.patronus && `my Patronus is ${an(d.patronus.name)}`,
+    d.familiar && `I'd bring ${an(d.familiar.name)} to Hogwarts`,
+  ].filter(Boolean);
+  const line = bits.length > 1 ? `${bits.slice(0, -1).join(', ')} and ${bits.at(-1)}` : bits[0];
+  return `${line[0].toUpperCase()}${line.slice(1)}. Find out yours at The Pensieve:`;
+}
+
 function renderProfile() {
   const done = ORDER.filter((t) => results[t]);
   profile.hidden = !done.length;
   if (!done.length) return;
-  const h = results.house && house(results.house.id);
+  const d = profileData();
+  const findOut = (t) => `<button class="link-btn" type="button" data-start="${t}">Find out</button>`;
+  const tile = (t, icon, name, sub) => `
+    <div class="pcard__tile${name ? '' : ' is-empty'}">
+      <span class="pcard__icon">${icon}</span>
+      <span class="pcard__label">${QUIZZES[t].title.replace('Your ', '')}</span>
+      ${name ? `<strong>${esc(name)}</strong>${sub || ''}` : findOut(t)}
+    </div>`;
+  const h = d.house;
   profile.querySelector('[data-profile]').innerHTML = `
-    <div class="profile__grid" ${h ? `style="--c:${h.color};--c2:${h.color2}"` : ''}>
-      ${ORDER.map((t) => {
-        const r = results[t];
-        if (!r) return `<div class="profile__item is-empty"><span class="profile__icon">?</span><span>${QUIZZES[t].title}</span><button class="link-btn" type="button" data-start="${t}">Find out</button></div>`;
-        const s = SUMMARY[t](r);
-        const extra = t === 'wand' ? `<span class="profile__sub">${inches(r.length)}, ${r.flex}</span>` : '';
-        return `<div class="profile__item"><span class="profile__icon">${s.icon}</span><span class="profile__label">${QUIZZES[t].title.replace('Your ', '')}</span><strong>${esc(s.label)}</strong>${extra}</div>`;
-      }).join('')}
+    <div class="pcard-frame"><article class="pcard" ${h ? `style="--c:${h.color};--c2:${h.color2};--a:${h.accent}"` : ''}>
+      <header class="pcard__top">
+        <span class="pcard__brand">The Pensieve</span>
+        <h2 class="pcard__title" id="profile-title">Wizarding Profile</h2>
+      </header>
+      <div class="pcard__house${h ? '' : ' is-empty'}">
+        ${h ? crest(h.id, 'pcard__crest') : '<span class="pcard__crest pcard__crest--empty">?</span>'}
+        <h3>${h ? h.name : 'House unknown'}</h3>
+        ${h ? `<p class="pcard__traits">${h.traits.join(' · ')}</p>` : findOut('house')}
+      </div>
+      <div class="pcard__tiles">
+        ${tile('wand', d.wand ? d.wand.svg : '?', d.wand?.name, d.wand && `<span class="pcard__sub">${d.wand.core}</span><span class="pcard__sub">${d.wand.spec}</span>`)}
+        ${tile('patronus', d.patronus ? spirit(d.patronus.emoji) : '?', d.patronus?.name)}
+        ${tile('familiar', d.familiar ? spirit(d.familiar.emoji, 'spirit--warm') : '?', d.familiar?.name)}
+      </div>
+      <footer class="pcard__foot">Get sorted at ${esc(d.host)}/sorting-hat</footer>
+    </article></div>
+    <div class="profile__actions">
+      <button class="btn" type="button" data-share>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Share
+      </button>
+      <button class="btn btn--ghost" type="button" data-save>Save image</button>
     </div>
+    <p class="profile__status" role="status" aria-live="polite"></p>
     <button class="link-btn profile__reset" type="button" data-reset>Forget my results</button>`;
+}
+
+// The shareable picture is drawn only when asked for (js/profile-share.js).
+const status = (msg) => { const el = profile.querySelector('.profile__status'); if (el) el.textContent = msg; };
+async function profileImage() {
+  const { drawProfile } = await import('./profile-share.js');
+  return drawProfile(profileData());
+}
+async function shareProfile(btn) {
+  const d = profileData();
+  const text = shareText(d);
+  // No share sheet (most desktop browsers): copy straight away, while the
+  // click still counts as permission to write to the clipboard.
+  if (!navigator.share) {
+    try {
+      await navigator.clipboard.writeText(`${text} ${d.url}`);
+      status('Copied to your clipboard: paste it anywhere to share.');
+    } catch {
+      status(`Share this link: ${d.url}`);
+    }
+    return;
+  }
+  btn.disabled = true;
+  try {
+    let file = null;
+    try { file = new File([await profileImage()], 'wizarding-profile.jpg', { type: 'image/jpeg' }); } catch { /* share without the picture */ }
+    if (file && navigator.canShare?.({ files: [file] })) {
+      // Some apps drop the url when a file is attached, so the link goes in the text too.
+      await navigator.share({ files: [file], title: 'My Wizarding Profile', text: `${text} ${d.url}` });
+    } else {
+      await navigator.share({ title: 'My Wizarding Profile', text, url: d.url });
+    }
+  } catch (err) {
+    if (err?.name !== 'AbortError') status('Sharing did not work here. Try Save image instead.');
+  } finally {
+    btn.disabled = false;
+  }
+}
+async function saveProfile(btn) {
+  btn.disabled = true;
+  try {
+    const url = URL.createObjectURL(await profileImage());
+    const a = Object.assign(document.createElement('a'), { href: url, download: 'wizarding-profile.jpg' });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    status('Saved as wizarding-profile.jpg.');
+  } catch {
+    status('The picture could not be made in this browser.');
+  } finally {
+    btn.disabled = false;
+  }
 }
 
 /* -------------------------------------------------------------- the quiz */
@@ -358,12 +410,111 @@ function sceneResult(type, r) {
 }
 
 let opening = false;
+
+/* ------------------------------------------- question draws and the limit */
+// Each ceremony has a bank three times the size of one run. A run draws its
+// questions at random from those this tab has not seen yet (sessionStorage),
+// so three tries in a session never repeat a question. The wand bank is
+// drawn in groups, so every run still sets the core, length and flexibility.
+const SEEN = 'pensieve-seen';
+const readSession = (key) => { try { return JSON.parse(sessionStorage.getItem(key)) || {}; } catch { return {}; } };
+const writeSession = (key, value) => { try { sessionStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode */ } };
+
+function drawQuiz(type) {
+  const bank = QUIZZES[type];
+  const seenAll = readSession(SEEN);
+  const seen = new Set(seenAll[type] || []);
+  const byGroup = {};
+  bank.questions.forEach((q, i) => (byGroup[q.g || 'any'] ||= []).push(i));
+  const take = (ids, n) => {
+    const picked = shuffle(ids.filter((i) => !seen.has(i))).slice(0, n);
+    if (picked.length < n) {
+      // This group is used up for the session: start it again, still
+      // without repeating a question inside this run.
+      ids.forEach((i) => seen.delete(i));
+      picked.push(...shuffle(ids.filter((i) => !picked.includes(i))).slice(0, n - picked.length));
+    }
+    picked.forEach((i) => seen.add(i));
+    return picked;
+  };
+  const chosen = [];
+  for (const [g, n] of Object.entries(bank.groups || {})) chosen.push(...take(byGroup[g], n));
+  chosen.push(...take(byGroup.any, bank.pick - chosen.length));
+  writeSession(SEEN, { ...seenAll, [type]: [...seen] });
+  return { ...bank, questions: shuffle(chosen).map((i) => bank.questions[i]) };
+}
+
+// Three tries per ceremony per day. The count is kept per IP address by
+// api/attempt.js and also in this browser, so it still holds while the
+// function's memory resets or when the page runs without the function.
+const TRIES = 'pensieve-tries';
+const TRY_LIMIT = 3;
+const DAY = 24 * 60 * 60 * 1000;
+
+async function claimTry(type) {
+  const now = Date.now();
+  let log = {};
+  try { log = JSON.parse(localStorage.getItem(TRIES)) || {}; } catch { /* ignore */ }
+  const mine = (log[type] || []).filter((t) => now - t < DAY);
+  if (mine.length >= TRY_LIMIT) return { ok: false, retryAt: mine[0] + DAY };
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 3000);
+    const res = await fetch('/api/attempt', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type }),
+      cache: 'no-store', signal: ctrl.signal,
+    });
+    clearTimeout(timer);
+    if (res.status === 429) {
+      const body = await res.json().catch(() => ({}));
+      return { ok: false, retryAt: body.retryAt || now + DAY };
+    }
+  } catch { /* offline, or no function here: the browser count still applies */ }
+  mine.push(now);
+  try { localStorage.setItem(TRIES, JSON.stringify({ ...log, [type]: mine })); } catch { /* ignore */ }
+  return { ok: true };
+}
+
+function whenAgain(retryAt) {
+  const hours = (retryAt - Date.now()) / 3600000;
+  if (hours < 1) return 'in less than an hour';
+  if (hours < 1.5) return 'in about an hour';
+  return `in about ${Math.round(hours)} hours`;
+}
+
+let slowDialog = null;
+function slowDown(type, retryAt) {
+  if (!slowDialog) {
+    slowDialog = document.createElement('dialog');
+    slowDialog.className = 'slowdown';
+    slowDialog.setAttribute('aria-labelledby', 'slowdown-title');
+    slowDialog.addEventListener('click', (e) => {
+      if (e.target === slowDialog || e.target.closest('[data-slow-close]')) slowDialog.close();
+      if (e.target.closest('[data-slow-profile]')) { slowDialog.close(); profile.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); }
+    });
+    document.body.append(slowDialog);
+  }
+  const title = QUIZZES[type].title;
+  slowDialog.innerHTML = `
+    <h2 id="slowdown-title">Slow down!</h2>
+    <p class="slowdown__voice">“Hmm… I have looked into your head three times today already. Even a Hat needs to rest.”</p>
+    <p>Each ceremony can be tried ${TRY_LIMIT} times a day. Come back ${whenAgain(retryAt)} for another go at ${esc(title)}.</p>
+    <div class="slowdown__actions">
+      <button type="button" class="btn" data-slow-close>Back to the Hall</button>
+      ${profile.hidden ? '' : '<button type="button" class="btn btn--ghost" data-slow-profile>See my profile</button>'}
+    </div>`;
+  slowDialog.showModal();
+}
 async function openScene(type) {
   if (opening) return;
   opening = true;
   let run;
-  try { run = await SCENES[type](); } finally { opening = false; }
-  const quiz = QUIZZES[type];
+  try {
+    const [allowed, loaded] = await Promise.all([claimTry(type), SCENES[type]()]);
+    if (!allowed.ok) { slowDown(type, allowed.retryAt); return; }
+    run = loaded;
+  } finally { opening = false; }
+  const quiz = drawQuiz(type);
   if (dialog.open) dialog.close();
   music.setMuted(!musicOn);
   run({
@@ -397,7 +548,7 @@ async function openScene(type) {
 
 function open(type) {
   if (SCENES[type]) { openScene(type); return; }
-  const quiz = QUIZZES[type];
+  const quiz = drawQuiz(type);
   stopPatronus?.();
   // Shuffle the options of every question, remembering their original index.
   current = { type, quiz, answers: [], step: 0, order: quiz.questions.map((q) => shuffle(q.options.map((_, i) => i))) };
@@ -492,6 +643,10 @@ document.addEventListener('visibilitychange', () => (document.hidden ? music.pau
 document.addEventListener('click', (e) => {
   const start = e.target.closest('[data-start]');
   if (start) { open(start.dataset.start); return; }
+  const share = e.target.closest('[data-share]');
+  if (share) { shareProfile(share); return; }
+  const saveBtn = e.target.closest('[data-save]');
+  if (saveBtn) { saveProfile(saveBtn); return; }
   if (e.target.closest('[data-reset]')) {
     results = {};
     save(results);
@@ -544,6 +699,14 @@ const LORE = {
     </article>`).join(''),
 };
 
+// What each tab is: canon facts, or the site's own reading of a symbol.
+const LORE_INTRO = {
+  Houses: 'The heads of house are those of Harry\'s school years.',
+  'Wand woods': 'From Ollivander\'s notes. A wood describes a tendency, not a verdict: every wand is unique, and yew chooses heroes as readily as villains. The traits under each wood are our own reading, used by the quiz.',
+  'Wand cores': 'The three cores Ollivander uses, in his own judgement.',
+  Patronuses: 'The symbolism behind each animal. These readings are ours, not a rule of the charm: a Patronus is unique to its caster, and it can change after a great upheaval, as Tonks\'s did.',
+  Familiars: 'Hogwarts students bring pets rather than true familiars: the school list allows an owl, a cat or a toad, though Ron brought Scabbers, a rat passed down to him by his brother Percy. We use the word in its older, broader sense: the animal companion that suits you.',
+};
 const lore = document.querySelector('[data-lore]');
 const tabs = Object.keys(LORE);
 lore.innerHTML = `
@@ -557,7 +720,7 @@ function selectTab(i, focus) {
   tabButtons.forEach((b, n) => { b.setAttribute('aria-selected', String(n === i)); b.tabIndex = n === i ? 0 : -1; });
   panel.setAttribute('aria-labelledby', tabButtons[i].id);
   panel.dataset.kind = tabs[i];
-  panel.innerHTML = LORE[tabs[i]]();
+  panel.innerHTML = `<p class="lore__intro">${esc(LORE_INTRO[tabs[i]])}</p>${LORE[tabs[i]]()}`;
   if (focus) tabButtons[i].focus();
 }
 tabButtons.forEach((b, i) => b.addEventListener('click', () => selectTab(i)));
