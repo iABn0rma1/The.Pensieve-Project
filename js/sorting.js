@@ -703,7 +703,7 @@ const LORE = {
 const LORE_INTRO = {
   Houses: 'The heads of house are those of Harry\'s school years.',
   'Wand woods': 'From Ollivander\'s notes. A wood describes a tendency, not a verdict: every wand is unique, and yew chooses heroes as readily as villains. The traits under each wood are our own reading, used by the quiz.',
-  'Wand cores': 'The three cores Ollivander uses, in his own judgement.',
+  'Wand cores': 'Ollivander\'s three preferred wand cores, according to his own research.',
   Patronuses: 'The symbolism behind each animal. These readings are ours, not a rule of the charm: a Patronus is unique to its caster, and it can change after a great upheaval, as Tonks\'s did.',
   Familiars: 'Hogwarts students bring pets rather than true familiars: the school list allows an owl, a cat or a toad, though Ron brought Scabbers, a rat passed down to him by his brother Percy. We use the word in its older, broader sense: the animal companion that suits you.',
 };
