@@ -85,6 +85,8 @@ button.btn { border: 0; font: inherit; font-weight: 500; cursor: pointer; }
      cancel the page-wide scroll offset so the whole card lands on screen. */
   scroll-margin-top: calc(-1 * var(--nav-h));
 }
+/* display: grid would otherwise override [hidden] and leave an empty screen. */
+.profile[hidden] { display: none; }
 .pcard-frame { container-type: inline-size; width: max(var(--card-w), 280px); }
 .profile__card { display: grid; justify-items: center; gap: .9rem; }
 .pcard {
