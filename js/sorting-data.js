@@ -39,25 +39,25 @@ export const HOUSES = {
 // Wood traits score against: brave, loyal, clever, ambitious, gentle, protective, curious, fierce.
 export const WOODS = [
   { id: 'holly', name: 'Holly', color: '#e8dcc0', traits: { protective: 3, fierce: 2, brave: 1 }, note: 'Protective, and best for someone with a quick temper they are learning to master. Holly does well on dangerous, worthwhile quests.' },
-  { id: 'yew', name: 'Yew', color: '#8a3b2a', traits: { ambitious: 3, fierce: 2, protective: 1 }, note: 'Rare and strong-willed. Yew suits people who are never ordinary, for better or worse, and it is said to guard its owner fiercely.' },
+  { id: 'yew', name: 'Yew', color: '#8a3b2a', traits: { ambitious: 3, fierce: 2, protective: 1 }, note: 'Rare and formidable, said to hold the power of life and death and to excel at duelling. Yew never chooses the mediocre or timid, and it picks fierce protectors as readily as fearsome enemies.' },
   { id: 'vine', name: 'Vine', color: '#6b4f2a', traits: { curious: 3, ambitious: 2, clever: 1 }, note: 'Drawn to people with hidden depths and a larger purpose than others guess. Vine reacts strongly the moment it senses a match.' },
-  { id: 'willow', name: 'Willow', color: '#cdb98f', traits: { gentle: 3, clever: 2, curious: 1 }, note: 'A healer\'s wood. Willow favours people who doubt themselves more than they need to, and who have great potential.' },
-  { id: 'elm', name: 'Elm', color: '#7a4a30', traits: { ambitious: 3, clever: 2, brave: 1 }, note: 'Elegant and precise. Elm likes dignity and skill, and it makes fewer mistakes than most woods.' },
+  { id: 'willow', name: 'Willow', color: '#cdb98f', traits: { gentle: 3, clever: 2, curious: 1 }, note: 'A healer\'s wood. Willow favours people who hide an insecurity they needn\'t have, and those with the most to learn, and it is especially good at advanced non-verbal magic.' },
+  { id: 'elm', name: 'Elm', color: '#7a4a30', traits: { ambitious: 3, clever: 2, brave: 1 }, note: 'Elegant and capable of highly refined magic. Elm wants an owner with presence, skill and dignity, and it makes the fewest accidents and foolish errors. The old belief that it works only for pure-bloods is, Ollivander says, unfounded.' },
   { id: 'ash', name: 'Ash', color: '#d8c9a6', traits: { loyal: 3, brave: 2, fierce: 1 }, note: 'Stubbornly faithful to its first owner. Ash suits people who are steadfast and hard to talk out of their convictions.' },
   { id: 'oak', name: 'English Oak', color: '#9a7046', traits: { loyal: 3, protective: 2, brave: 1 }, note: 'Strong, steady and intuitive. Oak stands by its owner in bad weather and good, and loves magic close to nature.' },
   { id: 'rowan', name: 'Rowan', color: '#b5654a', traits: { protective: 3, gentle: 2, clever: 1 }, note: 'Famous for shields and clear heads. Rowan rarely ends up with a dark witch or wizard; it chooses the good-hearted.' },
-  { id: 'hawthorn', name: 'Hawthorn', color: '#a05c3b', traits: { curious: 3, fierce: 2, gentle: 1 }, note: 'Contradictory and complex, like the people it chooses. Hawthorn is as good at healing as at curses.' },
-  { id: 'walnut', name: 'Walnut', color: '#5a3a22', traits: { clever: 3, curious: 2, ambitious: 1 }, note: 'The wood of inventors. Walnut wants a brilliant owner, and will do almost anything that owner asks.' },
+  { id: 'hawthorn', name: 'Hawthorn', color: '#a05c3b', traits: { curious: 3, fierce: 2, gentle: 1 }, note: 'Strange and contradictory, and drawn to owners who are complicated or going through turmoil. Hawthorn is as good at healing as at curses, and it is not easy to master.' },
+  { id: 'walnut', name: 'Walnut', color: '#5a3a22', traits: { clever: 3, curious: 2, ambitious: 1 }, note: 'The wood of inventors and innovators. Walnut wants a brilliant owner and is unusually versatile: it will do almost anything that owner asks, which makes it a terrible weapon in unscrupulous hands.' },
   { id: 'blackthorn', name: 'Blackthorn', color: '#2e2420', traits: { brave: 3, fierce: 2, loyal: 1 }, note: 'A warrior\'s wood that bonds through hardship. Blackthorn is happiest when its owner has been through danger together with it.' },
-  { id: 'larch', name: 'Larch', color: '#c49a6c', traits: { brave: 3, curious: 2, clever: 1 }, note: 'Gives courage and confidence. Larch tends to find people with hidden talents who later surprise everyone.' },
+  { id: 'larch', name: 'Larch', color: '#c49a6c', traits: { brave: 3, curious: 2, clever: 1 }, note: 'Strong and warm, and known for giving its owner courage and confidence. Larch finds people with hidden talents, who often do not know their own worth until the wand draws it out.' },
   { id: 'cedar', name: 'Cedar', color: '#b0703f', traits: { loyal: 3, clever: 2, protective: 1 }, note: 'Perceptive and strong of character. Never cross someone who carries cedar: they see through you.' },
   { id: 'cherry', name: 'Cherry', color: '#7d2e2e', traits: { fierce: 3, ambitious: 2, clever: 1 }, note: 'Rare and powerful. Cherry with a dragon core needs an owner with real self-control.' },
 ];
 
 export const CORES = {
-  unicorn: { name: 'Unicorn hair', note: 'The steadiest core: faithful, hard to turn to dark magic, and slow to change owners. Its weakness is that it can be a little plain.' },
-  dragon: { name: 'Dragon heartstring', note: 'The most powerful core. It learns quickly and loves flamboyant magic, and it can be temperamental. It will change allegiance if it is won from its owner.' },
-  phoenix: { name: 'Phoenix feather', note: 'The rarest core and the choosiest. It has the widest range of magic, and it sometimes acts of its own accord.' },
+  unicorn: { name: 'Unicorn hair', note: 'The most consistent magic: faithful, the hardest core to turn to the Dark Arts, and strongly attached to its first owner. It is not the most powerful core, and if badly mishandled it can turn melancholy.' },
+  dragon: { name: 'Dragon heartstring', note: 'The most powerful core. It learns quickly and loves flamboyant magic, and it is the most temperamental and accident-prone. It will change allegiance if it is won from its owner, and it is the easiest core to turn to the Dark Arts, though it never leans that way by itself.' },
+  phoenix: { name: 'Phoenix feather', note: 'The rarest core and the choosiest. It has the widest range of magic but takes longer to show it, sometimes acts of its own accord, and is the hardest to tame. Harry\'s wand and Voldemort\'s hold feathers from the same phoenix, Fawkes.' },
 };
 
 // Flexibility, from the wand quiz's `flex` points (lowest to highest).
