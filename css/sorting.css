@@ -364,3 +364,21 @@ html.exp-open { overflow: hidden; }
   animation: shout-in 1s var(--ease-out) both;
 }
 @keyframes shout-in { from { opacity: 0; transform: scale(1.6); filter: blur(12px); } }
+
+/* ---------- "Slow down" (more than three tries a day) ---------- */
+.slowdown {
+  width: min(92vw, 440px); padding: 2rem 1.75rem 1.6rem; border: 0; border-radius: 22px; text-align: center; color: var(--ink);
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(217, 179, 108, .16), transparent 60%),
+    linear-gradient(180deg, #0d1022, #06070f);
+  box-shadow: 0 0 0 1px rgba(217, 179, 108, .45), 0 40px 120px -30px #000;
+}
+.slowdown::backdrop { background: rgba(3, 4, 10, .72); backdrop-filter: blur(4px); }
+.slowdown[open] { animation: slow-in .35s var(--ease-out, ease-out); }
+@keyframes slow-in { from { opacity: 0; transform: translateY(12px) scale(.97); } }
+.slowdown h2 { margin: 0 0 .6rem; font-family: WizardingWorld, serif; font-weight: 400; font-size: 2rem; color: var(--gold); }
+.slowdown p { margin: 0 0 .9rem; color: var(--ink-dim); }
+.slowdown .slowdown__voice { font-style: italic; color: var(--ink); }
+.slowdown__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.2rem; }
+.slowdown__actions .btn { padding: .7rem 1.4rem; }
+@media (prefers-reduced-motion: reduce) { .slowdown[open] { animation: none; } }

@@ -256,7 +256,7 @@ function renderCards() {
         <div class="ceremony__icon">${s ? s.icon : PLACEHOLDER[type]}</div>
         <h3>${quiz.title}</h3>
         <p class="ceremony__lead">${s ? `<strong>${esc(s.label)}</strong>` : esc(quiz.lead)}</p>
-        <p class="ceremony__count">${quiz.questions.length} questions</p>
+        <p class="ceremony__count">${quiz.pick} questions</p>
         <button class="btn ceremony__btn" type="button" data-start="${type}">${r ? 'Try again' : 'Begin'}</button>
       </article>`;
   }).join('');
@@ -473,12 +473,111 @@ function sceneResult(type, r) {
 }
 
 let opening = false;
+
+/* ------------------------------------------- question draws and the limit */
+// Each ceremony has a bank three times the size of one run. A run draws its
+// questions at random from those this tab has not seen yet (sessionStorage),
+// so three tries in a session never repeat a question. The wand bank is
+// drawn in groups, so every run still sets the core, length and flexibility.
+const SEEN = 'pensieve-seen';
+const readSession = (key) => { try { return JSON.parse(sessionStorage.getItem(key)) || {}; } catch { return {}; } };
+const writeSession = (key, value) => { try { sessionStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode */ } };
+
+function drawQuiz(type) {
+  const bank = QUIZZES[type];
+  const seenAll = readSession(SEEN);
+  const seen = new Set(seenAll[type] || []);
+  const byGroup = {};
+  bank.questions.forEach((q, i) => (byGroup[q.g || 'any'] ||= []).push(i));
+  const take = (ids, n) => {
+    const picked = shuffle(ids.filter((i) => !seen.has(i))).slice(0, n);
+    if (picked.length < n) {
+      // This group is used up for the session: start it again, still
+      // without repeating a question inside this run.
+      ids.forEach((i) => seen.delete(i));
+      picked.push(...shuffle(ids.filter((i) => !picked.includes(i))).slice(0, n - picked.length));
+    }
+    picked.forEach((i) => seen.add(i));
+    return picked;
+  };
+  const chosen = [];
+  for (const [g, n] of Object.entries(bank.groups || {})) chosen.push(...take(byGroup[g], n));
+  chosen.push(...take(byGroup.any, bank.pick - chosen.length));
+  writeSession(SEEN, { ...seenAll, [type]: [...seen] });
+  return { ...bank, questions: shuffle(chosen).map((i) => bank.questions[i]) };
+}
+
+// Three tries per ceremony per day. The count is kept per IP address by
+// api/attempt.js and also in this browser, so it still holds while the
+// function's memory resets or when the page runs without the function.
+const TRIES = 'pensieve-tries';
+const TRY_LIMIT = 3;
+const DAY = 24 * 60 * 60 * 1000;
+
+async function claimTry(type) {
+  const now = Date.now();
+  let log = {};
+  try { log = JSON.parse(localStorage.getItem(TRIES)) || {}; } catch { /* ignore */ }
+  const mine = (log[type] || []).filter((t) => now - t < DAY);
+  if (mine.length >= TRY_LIMIT) return { ok: false, retryAt: mine[0] + DAY };
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 3000);
+    const res = await fetch('/api/attempt', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type }),
+      cache: 'no-store', signal: ctrl.signal,
+    });
+    clearTimeout(timer);
+    if (res.status === 429) {
+      const body = await res.json().catch(() => ({}));
+      return { ok: false, retryAt: body.retryAt || now + DAY };
+    }
+  } catch { /* offline, or no function here: the browser count still applies */ }
+  mine.push(now);
+  try { localStorage.setItem(TRIES, JSON.stringify({ ...log, [type]: mine })); } catch { /* ignore */ }
+  return { ok: true };
+}
+
+function whenAgain(retryAt) {
+  const hours = (retryAt - Date.now()) / 3600000;
+  if (hours < 1) return 'in less than an hour';
+  if (hours < 1.5) return 'in about an hour';
+  return `in about ${Math.round(hours)} hours`;
+}
+
+let slowDialog = null;
+function slowDown(type, retryAt) {
+  if (!slowDialog) {
+    slowDialog = document.createElement('dialog');
+    slowDialog.className = 'slowdown';
+    slowDialog.setAttribute('aria-labelledby', 'slowdown-title');
+    slowDialog.addEventListener('click', (e) => {
+      if (e.target === slowDialog || e.target.closest('[data-slow-close]')) slowDialog.close();
+      if (e.target.closest('[data-slow-profile]')) { slowDialog.close(); profile.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); }
+    });
+    document.body.append(slowDialog);
+  }
+  const title = QUIZZES[type].title;
+  slowDialog.innerHTML = `
+    <h2 id="slowdown-title">Slow down!</h2>
+    <p class="slowdown__voice">“Hmm… I have looked into your head three times today already. Even a Hat needs to rest.”</p>
+    <p>Each ceremony can be tried ${TRY_LIMIT} times a day. Come back ${whenAgain(retryAt)} for another go at ${esc(title)}.</p>
+    <div class="slowdown__actions">
+      <button type="button" class="btn" data-slow-close>Back to the Hall</button>
+      ${profile.hidden ? '' : '<button type="button" class="btn btn--ghost" data-slow-profile>See my profile</button>'}
+    </div>`;
+  slowDialog.showModal();
+}
 async function openScene(type) {
   if (opening) return;
   opening = true;
   let run;
-  try { run = await SCENES[type](); } finally { opening = false; }
-  const quiz = QUIZZES[type];
+  try {
+    const [allowed, loaded] = await Promise.all([claimTry(type), SCENES[type]()]);
+    if (!allowed.ok) { slowDown(type, allowed.retryAt); return; }
+    run = loaded;
+  } finally { opening = false; }
+  const quiz = drawQuiz(type);
   if (dialog.open) dialog.close();
   music.setMuted(!musicOn);
   run({
@@ -512,7 +611,7 @@ async function openScene(type) {
 
 function open(type) {
   if (SCENES[type]) { openScene(type); return; }
-  const quiz = QUIZZES[type];
+  const quiz = drawQuiz(type);
   stopPatronus?.();
   // Shuffle the options of every question, remembering their original index.
   current = { type, quiz, answers: [], step: 0, order: quiz.questions.map((q) => shuffle(q.options.map((_, i) => i))) };

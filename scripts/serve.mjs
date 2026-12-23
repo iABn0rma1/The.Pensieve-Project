@@ -1,10 +1,11 @@
 // Tiny local server for previewing the site: no dependencies.
 // Supports byte ranges (video seeking) and answers form POSTs with the
-// form's action page, the way Netlify does.   npm run dev  [-- --port 5173]
+// form's action page, the way Netlify does, and runs the functions in api/
+// the way Vercel does.   npm run dev  [-- --port 5173]
 import { createServer } from 'node:http';
 import { createReadStream, statSync } from 'node:fs';
 import { extname, join, normalize, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const portArg = process.argv.indexOf('--port');
@@ -16,8 +17,34 @@ const types = {
   '.ttf': 'font/ttf', '.otf': 'font/otf',
 };
 
+// /api/<name> runs api/<name>.js: its exported GET/POST gets a web Request
+// and returns a Response, as on Vercel. The client address goes in
+// x-forwarded-for, as Vercel sets it.
+async function runFunction(req, res, name) {
+  const fn = join(root, 'api', `${name}.js`);
+  try { statSync(fn); } catch { res.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found'); return; }
+  const mod = await import(pathToFileURL(fn).href);
+  const handler = mod[req.method];
+  if (!handler) { res.writeHead(405).end(); return; }
+  const chunks = [];
+  for await (const c of req) chunks.push(c);
+  const headers = new Headers(Object.entries(req.headers).filter(([, v]) => typeof v === 'string'));
+  headers.set('x-forwarded-for', req.socket.remoteAddress || '');
+  const request = new Request(`http://localhost:${port}${req.url}`, {
+    method: req.method, headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks),
+  });
+  const response = await handler(request);
+  res.writeHead(response.status, Object.fromEntries(response.headers));
+  res.end(Buffer.from(await response.arrayBuffer()));
+}
+
 createServer((req, res) => {
   let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  const fnMatch = /^\/api\/([\w-]+)$/.exec(path);
+  if (fnMatch) {
+    runFunction(req, res, fnMatch[1]).catch((err) => { console.error(err); if (!res.headersSent) res.writeHead(500); res.end(); });
+    return;
+  }
   if (path.endsWith('/')) path += 'index.html';
   let file = normalize(join(root, path));
   // Clean URLs, as on Vercel: /restricted-section serves restricted-section.html.
